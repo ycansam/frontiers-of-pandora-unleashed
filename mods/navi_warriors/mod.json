@@ -33,6 +33,36 @@
           "value": "TRUE"
         }
       ]
+    },
+    {
+      "asset": "blue/game system data/juice/ai/npc/navi_temperate.mnpc",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myBehavior",
+          "value": "\"dlc3/game system data/juice/ai/behavior/navi_companion.mbehavior"
+        }
+      ]
+    },
+    {
+      "asset": "blue/game system data/juice/ai/npc/navi_rainforest.mnpc",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myBehavior",
+          "value": "\"dlc3/game system data/juice/ai/behavior/navi_companion.mbehavior"
+        }
+      ]
+    },
+    {
+      "asset": "blue/game system data/juice/ai/npc/navi_veldt.mnpc",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myBehavior",
+          "value": "\"dlc3/game system data/juice/ai/behavior/navi_companion.mbehavior"
+        }
+      ]
     }
   ]
 }
