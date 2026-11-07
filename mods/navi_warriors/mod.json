@@ -31,6 +31,16 @@
           "after": "myIsCoverThreatOnSpawn",
           "key": "myIsCombatant",
           "value": "TRUE"
+        },
+        {
+          "op": "set",
+          "key": "myHitbox",
+          "value": "\"blue/game system data/juice/agentcollision/npchitboxstates.juice"
+        },
+        {
+          "op": "set",
+          "key": "myTargetableDataUID",
+          "value": "09D2C6895E8C74D700004988A27B98A5"
         }
       ]
     },

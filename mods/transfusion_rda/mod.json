@@ -29,6 +29,36 @@
             "FactionRelations Navi",
             "FactionRelation Player"
           ]
+        },
+        {
+          "op": "insert_field",
+          "into": [
+            "FactionRelations Player",
+            "FactionRelation Navi"
+          ],
+          "after": "myFaction",
+          "key": "myRelation",
+          "value": "Aggressive"
+        },
+        {
+          "op": "insert_field",
+          "into": [
+            "FactionRelations Player",
+            "FactionRelation Resistance"
+          ],
+          "after": "myFaction",
+          "key": "myRelation",
+          "value": "Aggressive"
+        },
+        {
+          "op": "insert_field",
+          "into": [
+            "FactionRelations Resistance",
+            "FactionRelation Player"
+          ],
+          "after": "myFaction",
+          "key": "myRelation",
+          "value": "Aggressive"
         }
       ]
     }
