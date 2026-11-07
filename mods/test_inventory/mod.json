@@ -1,0 +1,240 @@
+{
+  "patches": [
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_001.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_001_ngplus.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_002.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_002_ngplus.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_003.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_003_ngplus.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_004.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_005.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_006.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_007.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_008.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_009.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_010.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_011.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_012.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_013.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_014.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_015.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_bespoke_weapon_base_assaultrifle_016.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_broken_weapon_base_assaultrifle_001.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_devtest_weapon_base_assaultrifle.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_loot_weapon_base_assaultrifle_001.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_loot_weapon_base_assaultrifle_002.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_001_0.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_001_a.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_001_b.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_001_c.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_002_a.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_002_b.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_002_c.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_003_a.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_003_b.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_003_c.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_004_a.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_max_weapon_assaultrifle_004_b.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_playerweapon_assaultrifle.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_store_weapon_base_assaultrifle_004.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_store_weapon_base_assaultrifle_015.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_000.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_001.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_002.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_003.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_a_001.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_a_001_pb19temp.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_a_002.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_a_003.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc1_003.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc1_004.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc1_005.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc1_006.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc1_007.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc2_001.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc2_002.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc2_003.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc2_004.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc2_005.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_dlc2_006.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "blue/game system data/juice/blueitem/item_weapon_base_assaultrifle_trailer.blueitemtype",
+      "label_prefix": "[MOD] "
+    },
+    {
+      "asset": "dlc3/game system data/juice/blueitem/item_max_weapon_assaultrifle_001_prologue.blueitemtype",
+      "label_prefix": "[MOD] "
+    }
+  ]
+}

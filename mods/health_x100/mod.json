@@ -1,0 +1,11 @@
+{
+  "patches": [
+    {
+      "asset": "blue/gameplay/item/stats/stat_core_base_tier1_health_gear.mstat",
+      "ops": [
+        {"op": "scale", "key": "myPartSlot1", "factor": 100},
+        {"op": "scale", "key": "myStatValue", "factor": 100}
+      ]
+    }
+  ]
+}

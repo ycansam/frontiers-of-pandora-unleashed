@@ -1,0 +1,78 @@
+{
+  "patches": [
+    {
+      "asset": "blue/game system data/juice/faction/factionrelationtable.juice",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myRelation",
+          "value": "Friendly",
+          "scope": [
+            "FactionRelations RDA",
+            "FactionRelation Player"
+          ]
+        },
+        {
+          "op": "set",
+          "key": "myRelation",
+          "value": "Friendly",
+          "scope": [
+            "FactionRelations Player",
+            "FactionRelation RDA"
+          ]
+        },
+        {
+          "op": "set",
+          "key": "myRelation",
+          "value": "Aggressive",
+          "scope": [
+            "FactionRelations Navi",
+            "FactionRelation Player"
+          ]
+        },
+        {
+          "op": "insert_block",
+          "into": [
+            "FactionRelations Player",
+            "myFactionRelations"
+          ],
+          "from": [
+            "FactionRelations Generic",
+            "FactionRelation Navi"
+          ],
+          "set": {
+            "myRelation": "Aggressive"
+          }
+        },
+        {
+          "op": "insert_block",
+          "into": [
+            "FactionRelations Player",
+            "myFactionRelations"
+          ],
+          "from": [
+            "FactionRelations Generic",
+            "FactionRelation Resistance"
+          ],
+          "set": {
+            "myRelation": "Aggressive"
+          }
+        },
+        {
+          "op": "insert_block",
+          "into": [
+            "FactionRelations Resistance",
+            "myFactionRelations"
+          ],
+          "from": [
+            "FactionRelations Generic",
+            "FactionRelation Player"
+          ],
+          "set": {
+            "myRelation": "Aggressive"
+          }
+        }
+      ]
+    }
+  ]
+}

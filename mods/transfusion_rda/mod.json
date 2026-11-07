@@ -1,0 +1,36 @@
+{
+  "patches": [
+    {
+      "asset": "blue/game system data/juice/faction/factionrelationtable.juice",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myRelation",
+          "value": "Friendly",
+          "scope": [
+            "FactionRelations RDA",
+            "FactionRelation Player"
+          ]
+        },
+        {
+          "op": "set",
+          "key": "myRelation",
+          "value": "Friendly",
+          "scope": [
+            "FactionRelations Player",
+            "FactionRelation RDA"
+          ]
+        },
+        {
+          "op": "set",
+          "key": "myRelation",
+          "value": "Aggressive",
+          "scope": [
+            "FactionRelations Navi",
+            "FactionRelation Player"
+          ]
+        }
+      ]
+    }
+  ]
+}

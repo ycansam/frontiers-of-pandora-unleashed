@@ -1,0 +1,21 @@
+# Datos locales y material del juego (nunca se versionan)
+work/
+_descargas/
+mods/*/out/
+
+# Compilaciones y cachés
+bin/
+obj/
+__pycache__/
+*.pyc
+
+# Binarios (el modloader y la DLL de Oodle se compilan desde fuente)
+*.dll
+*.exe
+*.zip
+
+# Herramientas de extracción de claves: no se publican (solo uso personal)
+tools/fop-keyfind/
+tools/scan_exe.py
+tools/scan_process.py
+tools/dump_module.py
