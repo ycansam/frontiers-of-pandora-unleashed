@@ -1,0 +1,3484 @@
+{
+ "patches": [
+  {
+   "asset": "blue/game system data/juice/blueitem/harvestable_hardenedresin_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/harvestable_mistresin_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/harvestable_yellowresin_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_fungusroot_harvestable_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_gp_ingredient_canned_animation_dragon_lever.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_aerialpredatoregg_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_aerialpredatoregg_mimetic_heavy.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_aerialroot_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_alistairpod_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_angelberry_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_anthoney_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_bamboostick_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_barfruit_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_bloodbark_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_bogegg_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_bogshell_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_bogstick_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_botraltmetal_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_brittlebone_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_canestalk_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_cenobiumcrystal_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_chainharvestfungi_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_chaseegg_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_chasefruit_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_clusterpinecone_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_crackedlizardbark_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_darkspottedbark_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_elderbushseed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_ethercrystal_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_fenmoss_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_firaseed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_fragilisfungi_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_fungusbark_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_gentleflower_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_ghostreed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_goldenfig_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_grabberstick_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_haleresin_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_heartymushroom_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_honeycomb_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_kinglorsilk_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_knotseed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_lakeshell_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_leopardpalm_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_lionberry_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_lithebone_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_luminousroot_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mangrovecone_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mangrovenectar_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_moonwood_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mysteriousbranch_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mysteriousegg_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mysteriousfiber_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mysteriousfig_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mysteriousnectar_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mysteriousreed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mysteriousseed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_mysteriousshell_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_nebuliumcrystal_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_nestegg_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_neuronroot_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_orange-spottedlichen_grab_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_orange-spottedlichen_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_overgrownexclusivefruit_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_parasiteroot_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_petrifiedbone_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_plainshoney_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_plainsseed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_purplelichen_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_quaqreed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_redmushroom_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_riverreed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_rivershell_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_seaweed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_seaweedtemperate_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_seaweedveldt_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_solsdelight_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_sorashell_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_springcone_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_stonybark_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_stripedbark_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_sycophantmoss_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_tempalistair_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_treecottonball_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_veldtseed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_verdantresin_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_watermoss_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_windsweptreed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_woodlandcone_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_youngwood_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvestable_zioniummetal_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_harvetable_moonjute_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_ld_ingredient_canned_animation_generic_lever.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_ld_ingredient_canned_animation_generic_valve.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_ld_ingredient_canned_animation_repair_point.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_ld_ingredient_canned_animation_sabotage_wires.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_mysteriousroot_harvestable_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_playerweapon_ar_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_playerweapon_ar_test.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_playerweapon_assaultrifle.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_playerweapon_machinegun_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_playerweapon_shotgun_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_remnant_planter_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_aerialpredatoregg_celebration_heavy.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_celebration_stungrenade.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_chromocado_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_fragilisfungi_harvestcelebration.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_mimetic_teapot_360.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_mimetic_template_break.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_mimetic_template_break_360.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_mimetic_template_grab.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_mimetic_template_lift.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_mimetic_template_lift_360.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_mimetic_template_pluck.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_mimetic_template_pluck_360.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestable_yellow_resin_canned_animation.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_acrylicstick.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_aerialpredatoregg.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_aerialroot.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_alistair.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_angelberry.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_anthoney.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_aquaresin.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_arrowstick.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_bajatickleracid.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_bamboostick.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_barkfruit.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_bloodbark.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_bogegg.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_bogshell.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_bogstick.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_botraltmetal.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_break.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_brittlebone.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_canestalk.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_cenobiummetal.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_chainharvestfungi.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_chaseegg.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_chasefruit.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_chromocado.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_clusterpinecone.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_crackedlizardbark.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_dapophet.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_darkspottedbark.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_elderbushseed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_ethermetal.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_fennmoss.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_fieldflower.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_firaseed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_fungusbark.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_fungusroot.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_gentleflower.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_ghostreed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_goldenfig.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_grabberstick.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_haleresin.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_hardenedresin.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_honeycomb.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_kinglorsilk.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_knotseed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_lakeshell.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_leopardpalm.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_lionberry.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_lithebone.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_luminousroot.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mangrovecone.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mangrovenectar.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mimetic_break.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mimetic_spin.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mimetic_sponge.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mimetic_twist.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mistresin.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_moonjute.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_moonwood.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mysteriousbranch.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mysteriousfiber.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mysteriousfig.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mysteriousnectar.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mysteriousreed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mysteriousroot.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_mysteriousseed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_nebuliumcrystal.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_nebuliummetal.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_nestegg.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_neuronroot.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_noisesac.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_orange-spottedlichen.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_overgrownexclusivefruit.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_parasiteroot.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_paterifiedbone.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_placeholder.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_plainshoney.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_plainshoneycomb.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_plainsseed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_pluck.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_pluck_cone.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_pluck_fruit.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_pluck_root.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_purplelichen.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_quaqreed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_redmushroom.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_riverreed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_rivershell.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_seaweed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_seaweed_temperate.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_seaweed_veldt.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_solsdelight.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_spongepull.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_sporesap.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_springcone.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_stonybark.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_stripedbark.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_sycophantmoss.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_tempalistair.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_template_grab.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_treecotton.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_treecottonball.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_veldtseed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_verdantresin.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_watermoss.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_wildliferepellent.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_windsweptreed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_woodlandcone.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_yellowresintest.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_youngwoodstick.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_harvestcelebration_zakrumilk.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_heartymushroom_harvestcelebration.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_mysteriousegg_celebration.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_mysteriousshell_celebration.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_tool_veldtegg_celebration.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/item_worldactivity_howler_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/temporaryweapon_item_powercell.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/temporaryweapon_item_rocketlauncher_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/tool_item_staffsling_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/tool_item_trapthrower_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_assaultrifle_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_assaultrifle_subgroup1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_assaultrifle_v1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_crossbow_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_dartgun.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_goldengun_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_handgun_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_handgun_subgroup1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_handgun_v1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_heavybow_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_longbow_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_longbow_subgroup1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_longbow_v1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_machinegun_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_machinegun_subgroup1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_machinegun_v1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_precisionrifle_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_precisionrifle_subgroup1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_precisionrifle_v1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_precisionrifle_v2.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_precisionrifle_v3.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_shortbow_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_shotgun_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_shotgun_subgroup1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_shotgun_v1.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_spearthrower_base.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "blue/game system data/juice/blueitem/weapon_item_throw.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/harvestable_dlc1_resin002_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_angelberry_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_anthoney_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_bark002_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_branch001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_cheese_mimetic_2.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_cone001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_egg001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_fiber001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_firaseed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_moss002_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_mushroom002_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_reed002_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_root001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_seaweed001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_shell002_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_harvestable_dlc1_spitseed001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestable_dlc1_bark002.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestable_dlc1_corvoseed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_branch001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_cheese_2.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_cone001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_corvoseed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_egg001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_fiber001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_firaseed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_fruit001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_herb001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_moss002.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_mushroom002.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_reed002.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_root001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_seaweed001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_shell002.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc1_spitseed001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestcelebration_dlc1_angelberry.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestcelebration_dlc1_anthoney.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc1/game system data/juice/blueitem/item_tool_harvestcelebration_dlc1_resin002.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/dlc2_gp_ingredient_wirehub_item_canned_animation_sabotage_wires.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/harvestable_dlc2_branch_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/harvestable_dlc2_resin_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/harvestable_dlc2_softstone_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/harvestable_dlc2_softstone_001_mimetic_horizon.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc12_seaweed_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_alistair_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_anthoney_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_bark_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_branch_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_cone_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_egg_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_egg_002_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_fiber_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_moss_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_mushroom_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_reed002_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_root_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_seed_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_shell001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_harvestable_dlc2_vine_001_mimetic.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_bark_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_branch_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_cone_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_egg_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_egg_002.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_fiber_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_moss_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_mushroom_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_reed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_root_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_seaweed.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_shell_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestablecelebration_dlc2_vine_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestcelebration_dlc2_alistair.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestcelebration_dlc2_anthoney.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestcelebration_dlc2_fruit_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestcelebration_dlc2_resin.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestcelebration_dlc2_seed_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc2/game system data/juice/blueitem/item_tool_harvestcelebration_dlc2_softstone_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc3/game system data/juice/blueitem/item_finisher_grenade.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc3/game system data/juice/blueitem/item_finisher_knife.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc3/game system data/juice/blueitem/item_ld_ingredient_canned_animation_morpheuslily_harvestable.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc3/game system data/juice/blueitem/item_tool_harvestcelebration_dlc3_fruit_001.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc3/game system data/juice/blueitem/temporaryweapon_item_heavymachinegun.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc3/game system data/juice/blueitem/temporaryweapon_item_heavymachinegun_pickup_prototype.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc3/game system data/juice/blueitem/temporaryweapon_item_rocketlauncher_dlc3.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  },
+  {
+   "asset": "dlc3/game system data/juice/blueitem/weapon_item_throw_maximus.blueitemtype",
+   "ops": [
+    {
+     "op": "insert_field",
+     "key": "myShouldIgnoreSafeZone",
+     "value": "TRUE"
+    }
+   ]
+  }
+ ]
+}

@@ -55,7 +55,22 @@ def _replace(text: str, op: dict) -> str:
     return text.replace(op["find"], op["with"]) if op.get("all") else text.replace(op["find"], op["with"], 1)
 
 
-_OPS = {"set": _set, "scale": _scale, "replace": _replace}
+def _insert_field(text: str, op: dict) -> str:
+    """Añade `\tclave valor` como primera línea del bloque principal (tras la primera `{` en columna 0).
+
+    op: {"op": "insert_field", "key": "myCampo", "value": "TRUE"}. Si el campo ya existe en el archivo no hace nada.
+    Conserva el salto de línea del archivo. El bloque debe empezar en una cabecera `Tipo nombre < uid=... >`.
+    """
+    if re.search(r"(?m)^\t" + re.escape(op["key"]) + r"\b", text):
+        return text
+    brace = re.search(r"(?m)^\{[ \t]*((?:\r?\n)+)", text)
+    if brace is None:
+        raise PatchError("bloque principal no encontrado")
+    nl = brace.group(1)
+    return text[:brace.end()] + f"\t{op['key']} {op['value']}" + nl + text[brace.end():]
+
+
+_OPS = {"set": _set, "scale": _scale, "replace": _replace, "insert_field": _insert_field}
 
 
 def read_text(data: bytes) -> str:
