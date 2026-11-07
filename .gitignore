@@ -19,3 +19,5 @@ tools/fop-keyfind/
 tools/scan_exe.py
 tools/scan_process.py
 tools/dump_module.py
+
+mods/*/files/

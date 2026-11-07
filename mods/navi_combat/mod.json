@@ -1,0 +1,14 @@
+{
+  "patches": [
+    {
+      "asset": "blue/game system data/juice/ai/npc/navi_base.mnpc",
+      "ops": [
+        {
+          "op": "replace_token",
+          "old": "\"blue/game system data/juice/blueaipersonality/navi_base.blueaipersonality",
+          "new": "\"dlc3/game system data/juice/blueaipersonality/navi_companion_base.blueaipersonality"
+        }
+      ]
+    }
+  ]
+}

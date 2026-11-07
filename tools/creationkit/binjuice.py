@@ -182,6 +182,12 @@ def apply_ops(data: bytes, ops: list[dict]) -> bytes:
         if kind == "insert_block":
             parts = insert_block(parts, op)
             continue
+        if kind == "replace_token":  # reemplaza una pieza exacta (p. ej. una ruta) en todo el archivo
+            old, new = op["old"].encode("latin-1"), op["new"].encode("latin-1")
+            if old not in parts:
+                raise PatchError(f"pieza no encontrada: {op['old'][:60]}")
+            parts = [new if p == old else p for p in parts]
+            continue
         if kind not in ("set", "scale"):
             raise PatchError(f"operación '{kind}' no soportada en binjuice (usa set, scale o insert_block)")
         target = key.encode("latin-1")
