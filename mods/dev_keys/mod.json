@@ -1,5 +1,7 @@
 {
   "files": {
     "snowdrop/faceman/keybinds.mkeybinds": "files/keybinds.mkeybinds"
-  }
+  },
+  "estado": "inutil",
+  "nota": "los atajos de desarrollo no responden en la version comercial"
 }

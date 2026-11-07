@@ -14,6 +14,11 @@
 - Pide una prueba al usuario solo cuando no haya forma de comprobarlo desde aquí, y di qué hipótesis descarta.
 - Un "no funciona" es un dato: cámbialo por una hipótesis y la siguiente prueba, hasta lograrlo o demostrar por qué es imposible.
 
+## Mods inútiles
+- Si deduces o compruebas que un mod no funciona (sin efecto, o rompe el juego), **márcalo como inútil**: `python -I tools\kit.py mark <mod> inutil "motivo"`. No lo dejes instalado.
+- Los marcados se eliminan después con `kit prune` (pide confirmación). Un mod "inútil" que solo es una prueba fallida también cuenta.
+- Al descartar una hipótesis, apunta el motivo en `docs/hallazgos.md` si aporta algo.
+
 ## Índice
 - Estructura y uso: `README.md`
 - Tabla del juego: `docs/mapa-del-juego.md`

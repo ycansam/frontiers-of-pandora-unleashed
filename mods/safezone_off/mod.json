@@ -40,5 +40,7 @@
         }
       ]
     }
-  ]
+  ],
+  "estado": "inutil",
+  "nota": "tipo de dato de las variables de pizarra: sin efecto en la zona segura"
 }

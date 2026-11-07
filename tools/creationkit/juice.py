@@ -70,7 +70,24 @@ def _insert_field(text: str, op: dict) -> str:
     return text[:brace.end()] + f"\t{op['key']} {op['value']}" + nl + text[brace.end():]
 
 
-_OPS = {"set": _set, "scale": _scale, "replace": _replace, "insert_field": _insert_field}
+def _deactivate_volume_type(text: str, op: dict) -> str:
+    """Capas de mapa en texto: pone `isActive = false` en todos los volúmenes (coreVolume) del tipo `type`.
+
+    op: {"op": "deactivate_volume_type", "type": "VolumeModifier_SafeZone"}. También acepta "also": {campo: valor}
+    para fijar otros booleanos del mismo volumen (p. ej. shouldHolsterWeapon).
+    """
+    quote = chr(34)
+    pattern = re.compile(r"(isActive = )true(,(?:(?!coreVolume).)*?type = " + quote + re.escape(op["type"]) + quote + ")", re.S)
+    new, count = pattern.subn(lambda m: m.group(1) + "false" + m.group(2), text)
+    if count == 0 and "isActive = false" not in text:
+        raise PatchError(f"no hay volúmenes activos del tipo {op['type']}")
+    for key, value in (op.get("also") or {}).items():
+        new = re.sub(r"(" + re.escape(key) + r" = )(true|false)", lambda m: m.group(1) + str(value), new)
+    return new
+
+
+_OPS = {"set": _set, "scale": _scale, "replace": _replace, "insert_field": _insert_field,
+        "deactivate_volume_type": _deactivate_volume_type}
 
 
 def read_text(data: bytes) -> str:

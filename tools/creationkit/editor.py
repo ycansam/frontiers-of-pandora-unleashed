@@ -51,11 +51,26 @@ class ModStore:
         self._save(mod, {"patches": []})
         get().ok("mod '%s' creado", mod)
 
+    def set_status(self, mod: str, status: str, note: str = "") -> None:
+        spec = self._load(mod)
+        spec["estado"] = status
+        if note:
+            spec["nota"] = note
+        self._save(mod, spec)
+        get().ok("mod '%s' marcado como %s%s", mod, status, f" ({note})" if note else "")
+
+    def status_of(self, mod: str) -> str:
+        return self._load(mod).get("estado", "")
+
+    def useless(self) -> list[str]:
+        return [m for m in self.names() if self.status_of(m) == "inutil"]
+
     def describe(self) -> str:
         rows = []
         for mod in self.names():
             spec = self._load(mod)
-            rows.append(f"{mod}: {len(spec.get('patches', []))} parche(s), {len(spec.get('strings', {}).get('set', {}))} texto(s)")
+            tag = f" [{spec['estado'].upper()}{': ' + spec['nota'] if spec.get('nota') else ''}]" if spec.get("estado") else ""
+            rows.append(f"{mod}{tag}: {len(spec.get('patches', []))} parche(s), {len(spec.get('strings', {}).get('set', {}))} texto(s)")
             patches = spec.get("patches", [])
             for patch in patches[:6]:
                 ops = ", ".join(o.get("key") or o.get("op", "?") for o in patch.get("ops", [])) or "renombrado"

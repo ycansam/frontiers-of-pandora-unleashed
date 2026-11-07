@@ -53,7 +53,13 @@ def _parser() -> argparse.ArgumentParser:
     rename = sub.add_parser("rename", help="renombra un objeto en el juego: rename <mod> <objeto> <nombre>")
     for arg in ("mod", "ref", "name"):
         rename.add_argument(arg)
-    sub.add_parser("mods", help="lista los mods con sus cambios")
+    sub.add_parser("mods", help="lista los mods con sus cambios y su estado")
+    mark = sub.add_parser("mark", help="marca un mod (p. ej. inutil): mark <mod> <estado> [nota]")
+    mark.add_argument("mod")
+    mark.add_argument("status")
+    mark.add_argument("note", nargs="?", default="")
+    prune = sub.add_parser("prune", help="elimina los mods marcados como inutil (sin --yes solo los lista)")
+    prune.add_argument("--yes", action="store_true")
     apply = sub.add_parser("apply", help="construye e instala un mod de una vez")
     apply.add_argument("mod")
     diff = sub.add_parser("diff", help="muestra qué cambia un mod respecto al original")
@@ -145,6 +151,23 @@ def main() -> int:
             if not guid:
                 raise LookupError(f"{entry.ident} no tiene nombre localizable")
             ModStore(cfg).set_string(args.mod, guid, args.name)
+        elif args.cmd == "mark":
+            ModStore(cfg).set_status(args.mod, args.status, args.note)
+            if args.status == "inutil" and args.mod in mods.status():
+                mods.uninstall(args.mod)  # un mod inútil no debe quedar instalado
+        elif args.cmd == "prune":
+            store = ModStore(cfg)
+            doomed = store.useless()
+            print("\n".join(f"  {m}" for m in doomed) or "(ningún mod inútil)")
+            if doomed and args.yes:
+                import shutil
+                for m in doomed:
+                    if m in mods.status():
+                        mods.uninstall(m)
+                    shutil.rmtree(cfg.mods / m)
+                    log.ok("mod '%s' eliminado", m)
+            elif doomed:
+                print("Añade --yes para eliminarlos.")
         elif args.cmd == "mods":
             print(ModStore(cfg).describe() or "(sin mods)")
         elif args.cmd == "apply":

@@ -74,5 +74,7 @@
         }
       ]
     }
-  ]
+  ],
+  "estado": "inutil",
+  "nota": "insert_block con UID nuevos cerraba el juego al arrancar"
 }
