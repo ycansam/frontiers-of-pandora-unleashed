@@ -1,0 +1,44 @@
+{
+  "patches": [
+    {
+      "asset": "blue/blackboard/variables/4b2f119d64af6c2200027c64fcce3ce6.mblackboardvariable",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "valueType = \"Bool\"",
+          "with": "valueType = \"Int\""
+        },
+        {
+          "op": "replace",
+          "find": "defaultValue = false",
+          "with": "defaultValue = 0"
+        }
+      ]
+    },
+    {
+      "asset": "blue/blackboard/variables/9e4fa9ef5c7d50990000117f98fff157.mblackboardvariable",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "valueType = \"Bool\"",
+          "with": "valueType = \"Int\""
+        },
+        {
+          "op": "replace",
+          "find": "defaultValue = false",
+          "with": "defaultValue = 0"
+        }
+      ]
+    },
+    {
+      "asset": "blue/blackboard/variables/4b2f119d64a65e230028b025788e0164.mblackboardvariable",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "defaultValue = 1 -1",
+          "with": "defaultValue = -1 -1"
+        }
+      ]
+    }
+  ]
+}
