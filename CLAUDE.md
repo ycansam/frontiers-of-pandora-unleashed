@@ -9,6 +9,11 @@
 - Documenta solo si es necesario: un descubrimiento real (formato, mecanismo, límite, error resuelto). Nada de crónica de lo que se hizo.
 - Hallazgos técnicos: una línea en `docs/hallazgos.md`, con qué es y cómo usarlo.
 
+## Proactividad
+- Si algo no funciona (atajos, consola, menú de desarrollo, un cambio que no se nota), **busca tú cómo activarlo**: analiza el binario o la memoria, los datos y los comandos. No lo des por imposible ni dejes la solución en manos de pruebas del usuario.
+- Pide una prueba al usuario solo cuando no haya forma de comprobarlo desde aquí, y di qué hipótesis descarta.
+- Un "no funciona" es un dato: cámbialo por una hipótesis y la siguiente prueba, hasta lograrlo o demostrar por qué es imposible.
+
 ## Índice
 - Estructura y uso: `README.md`
 - Tabla del juego: `docs/mapa-del-juego.md`
