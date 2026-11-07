@@ -1,0 +1,38 @@
+{
+  "patches": [
+    {
+      "asset": "blue/game system data/juice/ai/npc/navi_base.mnpc",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myDefaultImmortalityStatus",
+          "value": "Unprotected"
+        },
+        {
+          "op": "set",
+          "key": "myBehavior",
+          "value": "\"dlc3/game system data/juice/ai/behavior/navi_companion.mbehavior"
+        },
+        {
+          "op": "set",
+          "key": "myBehaviorPlannerAnimations",
+          "value": "dlc3/behaviorplanner/animations/animdata_navi_companion.bpanimations"
+        },
+        {
+          "op": "replace_token",
+          "old": "\"blue/game system data/juice/blueaipersonality/navi_base.blueaipersonality",
+          "new": "\"dlc3/game system data/juice/blueaipersonality/navi_companion_base.blueaipersonality"
+        },
+        {
+          "op": "insert_field",
+          "into": [
+            "NPC navi_base"
+          ],
+          "after": "myIsCoverThreatOnSpawn",
+          "key": "myIsCombatant",
+          "value": "TRUE"
+        }
+      ]
+    }
+  ]
+}

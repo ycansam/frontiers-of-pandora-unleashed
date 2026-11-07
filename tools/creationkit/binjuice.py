@@ -164,6 +164,26 @@ def insert_block(parts: list[bytes], op: dict) -> list[bytes]:
     return parts[:at] + [b""] * gap + clone + parts[at:]
 
 
+def insert_field(parts: list[bytes], op: dict) -> list[bytes]:
+    """Añade la línea `key value` justo después de la línea modelo `after` dentro del bloque `into`.
+
+    op: {"op": "insert_field", "into": [cabeceras], "after": "claveModelo", "key": "nueva", "value": "TRUE" | [piezas]}.
+    La línea nueva copia el separador NUL de la modelo (misma profundidad). `value` puede ser una lista de piezas.
+    """
+    scope = op.get("into") or []
+    model = next(((s, e) for s, e, path in _scoped_runs(parts)
+                  if parts[s] == op["after"].encode("latin-1") and _in_scope(path, scope)), None)
+    if model is None:
+        raise PatchError(f"línea modelo no encontrada: {op['after']}" + (f" en {' > '.join(scope)}" if scope else ""))
+    start, end = model
+    gap = 0
+    while start - gap - 1 >= 0 and parts[start - gap - 1] == b"":
+        gap += 1
+    value = op["value"] if isinstance(op["value"], list) else [op["value"]]
+    new_line = [op["key"].encode("latin-1")] + [str(v).encode("latin-1") for v in value]
+    return parts[:end] + [b""] * gap + new_line + parts[end:]
+
+
 def _in_scope(path: list[str], scope: list[str]) -> bool:
     """¿Aparecen las cabeceras de `scope`, en ese orden, en la ruta de bloques? (se pueden saltar niveles)"""
     remaining = iter(path)
@@ -181,6 +201,9 @@ def apply_ops(data: bytes, ops: list[dict]) -> bytes:
         kind, key = op.get("op"), op.get("key", "")
         if kind == "insert_block":
             parts = insert_block(parts, op)
+            continue
+        if kind == "insert_field":  # añade una línea `clave valor...` tras otra línea del mismo bloque (su modelo)
+            parts = insert_field(parts, op)
             continue
         if kind == "replace_token":  # reemplaza una pieza exacta (p. ej. una ruta) en todo el archivo
             old, new = op["old"].encode("latin-1"), op["new"].encode("latin-1")
