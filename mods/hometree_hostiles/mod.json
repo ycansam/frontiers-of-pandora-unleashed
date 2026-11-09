@@ -1,0 +1,399 @@
+{
+  "patches": [
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/070806325bdc48980002015b987d20dd/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/070806325c49b62f0001ad4acbb75d96/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/35f246135d9f2f7f0006b222071c9c9d/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_cap_test_moving.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/35f246135da4837b000080ba15ce6aa8/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_cap_test_moving.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/35f246135daf0fba000ba64fac55fb3f/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/35f246135db046590000a527efd868e9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/35f246135db0475f00006bcc1f5910eb/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/64bd58525c7fb81200000ec6cc04dce8/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/64bd58525d7f555500009cae12cb3ab2/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_cap_test_moving.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/64ca68465c763d66000037cb48205fba/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/64ca68465c868de60008b3a2174c27ff/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/8e39190962fcb734000df65eedaec37b/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_healer_neutral1.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/8e391909655789090007b9fe71c9a313/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_traveller_male.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/9e4fa9ef5b9a7de000001c6a536dcd62/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/a204316062a72b710002d86e09c688ca/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_hunter_female.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_hunter_male2.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_healer_neutral1.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_healer_female.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_hunter_male1.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_spinner_female1.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_musician_female.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_musician_neutral.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_gatherer_male2.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_healer_neutral2.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_spinner_female2.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_spinner_male.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/a204316062b2de9f000d6e9a65c4d8e7/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_healer_neutral1.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_healer_female.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_spinner_female2.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_spinner_female1.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_spinner_male.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_hunter_female.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_gatherer_female.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_gatherer_male1.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_gatherer_male2.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_hunter_male2.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_hunter_male1.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb5093000051761a054313/entities/bac0f04962bb11eb0005332fff6d0ba1/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_patroller_female.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc\"",
+          "all": true
+        },
+        {
+          "op": "replace",
+          "find": "F\"blue/game system data/juice/ai/npc/navi_rainforest_patroller_male.mnpc\"",
+          "with": "F\"dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc\"",
+          "all": true
+        }
+      ]
+    },
+    {
+      "asset": "dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_male1.mnpc",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myVisualGenerationFile",
+          "value": "\"blue/graph objects/gear/rnf_gen_01_m_npc.mgraphobject"
+        }
+      ]
+    },
+    {
+      "asset": "dlc3/game system data/juice/ai/npc/ash_grunt_ar_dlc3_veteran_v1_female1.mnpc",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myVisualGenerationFile",
+          "value": "\"blue/graph objects/gear/rnf_gen_01_f_npc.mgraphobject"
+        }
+      ]
+    }
+  ],
+  "nota": "el juego no pide las capas (layerdata.mlayer) como archivos sueltos: cambiar el NPC de los LandmarkNPCSlot no llega a la partida",
+  "estado": "inutil"
+}

@@ -1,0 +1,28 @@
+{
+  "patches": [
+    {
+      "asset": "blue/game system data/juice/faction/factions.juice",
+      "ops": [
+        {
+          "op": "set",
+          "key": "myIsPlayerFaction",
+          "value": "FALSE",
+          "scope": [
+            "Faction PlayerFaction"
+          ]
+        },
+        {
+          "op": "insert_field",
+          "into": [
+            "Faction RDAFaction"
+          ],
+          "after": "myName",
+          "key": "myIsPlayerFaction",
+          "value": "TRUE"
+        }
+      ]
+    }
+  ],
+  "nota": "probado en juego: mover myIsPlayerFaction a RDA no cambia la reacción de los Na'vi",
+  "estado": "inutil"
+}

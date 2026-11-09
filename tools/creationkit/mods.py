@@ -118,7 +118,8 @@ class ModManager:
             for parent in path.parents:  # limpia carpetas vacías sin salir de la carpeta del juego
                 if parent == self._c.game or parent.exists() and any(parent.iterdir()):
                     break
-                parent.rmdir()
+                if parent.exists():  # si ya no está (instalación a medias), sigue con la siguiente
+                    parent.rmdir()
         self._save_manifest(manifest)
         get().ok("mod '%s' desinstalado (%d archivo[s])", name, len(files))
         return files

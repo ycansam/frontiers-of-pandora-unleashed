@@ -1,0 +1,8 @@
+{
+  "patches": [
+    {"asset": "blue/game system data/juice/blueitem/item_projectile_ammo_assaultrifle_default.blueitemtype",
+     "ops": [{"op": "scale", "key": "myDefaultPickupAmmo", "factor": 20}]},
+    {"asset": "blue/game system data/juice/blueitem/item_projectile_ammo_assaultrifle_stagger.blueitemtype",
+     "ops": [{"op": "scale", "key": "myDefaultPickupAmmo", "factor": 20}]}
+  ]
+}

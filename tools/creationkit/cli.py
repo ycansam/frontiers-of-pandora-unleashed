@@ -2,9 +2,10 @@
 import argparse
 import traceback
 
-from . import catalog, config, doctor, fields, formats, refs
+from . import catalog, config, doctor, fields, formats, funciones_cli, indice_cli, refs, runtime_cli
 from .diff import mod_diff
 from .graph import Graph
+from .indice import Indice
 from .juice import PatchError, read_text
 from .editor import ModStore, parse_fields
 from .extractor import Extractor
@@ -79,7 +80,18 @@ def _parser() -> argparse.ArgumentParser:
                        ("uninstall", "quita el mod del juego")):
         cmd = sub.add_parser(name, help=text)
         cmd.add_argument("mod")
+    probe = sub.add_parser("probar", help="cierra el juego, instala el mod, lo lanza y dice si sigue vivo")
+    probe.add_argument("mod")
+    probe.add_argument("--espera", type=int, default=90, help="segundos a esperar (90)")
+    probe.add_argument("--sin", default="", help="omite operaciones por clave u op (p. ej. myPrimaryTool,insert_field) para localizar un fallo")
     sub.add_parser("status", help="mods instalados")
+    runtime_cli.add_parser(sub)
+    indice_cli.add_parser(sub)
+    funciones_cli.add_parser(sub)
+    npc = sub.add_parser("npc", help="valores efectivos de uno o dos NPC (.mnpc) recorriendo su herencia; con dos, sus diferencias")
+    npc.add_argument("nombres", nargs="+")
+    npc.add_argument("--clonar", metavar="MOD", help="con dos NPC (destino origen): genera mods/MOD copiando al destino el comportamiento del origen")
+    npc.add_argument("--campos", default="", help="con --clonar: campos a copiar separados por comas (por defecto, los de comportamiento)")
     return p
 
 
@@ -221,13 +233,32 @@ def main() -> int:
             print("\n".join(hits))
             log.info("búsqueda '%s': %d resultado(s)", args.text, len(hits))
         elif args.cmd == "get":
-            print(extractor.extract(args.asset, cfg.work / "originals"))
+            path = extractor.extract(args.asset, cfg.work / "originals")
+            Indice(cfg).agregar(path)  # todo lo extraído queda en work/indice.db
+            print(path)
         elif args.cmd == "build":
             mods.build(args.mod)
         elif args.cmd == "install":
             mods.install(args.mod)
         elif args.cmd == "uninstall":
             mods.uninstall(args.mod)
+        elif args.cmd == "probar":
+            from .probar import probar
+            skip = {s for s in args.sin.split(",") if s}
+            return 0 if probar(cfg, mods, args.mod, args.espera, skip or None) else 2
+        elif args.cmd == "indice":
+            return indice_cli.run(cfg, args)
+        elif args.cmd == "fn":
+            return funciones_cli.run(cfg, args)
+        elif args.cmd == "npc":
+            from .npc_efectivo import clonar, mostrar
+            if args.clonar:
+                if len(args.nombres) != 2:
+                    raise SystemExit("--clonar necesita dos NPC: destino y origen")
+                return clonar(cfg, args.nombres[0], args.nombres[1], args.clonar, [c for c in args.campos.split(",") if c])
+            return mostrar(cfg, args.nombres)
+        elif args.cmd == "rt":
+            return runtime_cli.run(cfg, args)
         elif args.cmd == "status":
             status = mods.status()
             print("\n".join(f"{m}: {len(f)} archivo(s)" for m, f in status.items()) or "ningún mod instalado")

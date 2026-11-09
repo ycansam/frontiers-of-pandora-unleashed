@@ -42,5 +42,5 @@
     }
   ],
   "estado": "inutil",
-  "nota": "tipo de dato de las variables de pizarra: sin efecto en la zona segura"
+  "nota": "variables de pizarra de zona segura: sin efecto; sustituido por el parche nativo ignorar_zona_segura"
 }

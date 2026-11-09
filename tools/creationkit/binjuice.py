@@ -202,6 +202,10 @@ def apply_ops(data: bytes, ops: list[dict]) -> bytes:
         if kind == "insert_block":
             parts = insert_block(parts, op)
             continue
+        if kind == "insert_include":  # añade `include "ruta` tras el último include de la cabecera
+            at = max(i for i, x in enumerate(parts) if x == b"include") + 4
+            parts = parts[:at] + [b"include", op["path"].encode("latin-1"), b"", b""] + parts[at:]
+            continue
         if kind == "insert_field":  # añade una línea `clave valor...` tras otra línea del mismo bloque (su modelo)
             parts = insert_field(parts, op)
             continue

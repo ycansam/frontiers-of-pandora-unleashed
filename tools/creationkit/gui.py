@@ -11,6 +11,8 @@ from .editor import ModStore, parse_fields
 from .juice import read_text
 from .localization import item_name_guid
 from .extractor import Extractor
+from .gui_herramientas import HerramientasPanel
+from .gui_runtime import RuntimePanel
 from .log import get
 from .mods import ModManager
 
@@ -45,6 +47,8 @@ class KitWindow:
             ttk.Button(left, text=text, command=lambda a=action: self._run_on_mod(a)).pack(fill="x", pady=2)
         self._state = ttk.Label(left, text="", wraplength=200)
         self._state.pack(pady=8)
+        RuntimePanel(left, self._c).pack(fill="x", pady=(8, 0))
+        HerramientasPanel(left, self._c, self._probar_mod).pack(fill="both", expand=True, pady=(8, 0))
 
         mid = ttk.LabelFrame(top, text="Buscar assets", padding=6)
         mid.pack(side="left", fill="both", expand=True, padx=8)
@@ -92,6 +96,11 @@ class KitWindow:
     def _selected_mod(self) -> str | None:
         selection = self._mod_list.curselection()
         return self._mod_list.get(selection[0]).split("  ")[0] if selection else None
+
+    def _probar_mod(self, name: str) -> None:
+        from .probar import probar
+        if name:
+            probar(self._c, self._m, name)
 
     def _run_on_mod(self, action) -> None:
         name = self._selected_mod()

@@ -62,5 +62,7 @@
         }
       ]
     }
-  ]
+  ],
+  "estado": "inutil",
+  "nota": "relaciones de facción por datos: sin efecto en los Na'vi (probado con player_as_rda)"
 }

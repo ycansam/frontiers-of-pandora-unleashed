@@ -15,6 +15,10 @@ class Config:
     iv: str
 
     @property
+    def runtime_dir(self) -> Path:
+        return ROOT / "runtime"
+
+    @property
     def index_file(self) -> Path:
         return self.work / "assets.txt"
 

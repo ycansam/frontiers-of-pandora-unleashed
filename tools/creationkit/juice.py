@@ -86,8 +86,21 @@ def _deactivate_volume_type(text: str, op: dict) -> str:
     return new
 
 
+def _remove_volume_modifier(text: str, op: dict) -> str:
+    """Capas de mapa en texto: quita de `modifiers` la entrada `{ type = "<type>", ... }` (el volumen queda sin ese efecto, active o no).
+
+    op: {"op": "remove_volume_modifier", "type": "VolumeModifier_NarrativeEncounterSafeZone"}.
+    """
+    quote = chr(34)
+    pattern = re.compile(r"\{\s*type = " + quote + re.escape(op["type"]) + quote + r",?[^{}]*\},?")
+    new, count = pattern.subn("", text)
+    if count == 0:
+        raise PatchError(f"no hay modificadores del tipo {op['type']}")
+    return new
+
+
 _OPS = {"set": _set, "scale": _scale, "replace": _replace, "insert_field": _insert_field,
-        "deactivate_volume_type": _deactivate_volume_type}
+        "deactivate_volume_type": _deactivate_volume_type, "remove_volume_modifier": _remove_volume_modifier}
 
 
 def read_text(data: bytes) -> str:

@@ -11,6 +11,10 @@ def _running(name: str) -> bool:
     return name.lower() in out.lower()
 
 
+def game_running() -> bool:
+    return _running("afop.exe")
+
+
 def run(config: Config) -> int:
     log = get()
     problems = 0

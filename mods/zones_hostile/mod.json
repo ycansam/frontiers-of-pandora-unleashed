@@ -1,0 +1,294 @@
+{
+  "patches": [
+    {
+      "asset": "blue/templates/4b2f119d613b2aa1000c8df6dff1b474/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d61419dfb0000d6975b96cdea/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6141a6260000da27d068ee4f/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6141a8480000dde0ba6d1318/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6194ba2f00005d5d4e5451ed/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d61adad450000572d48578d16/entities/4b2bcda061a9c2ef0007ec4bd6507b5d/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d61c2f9240000be528897f4e2/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d61c2fe710000c29b51cbdc15/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d62426eae001852911daf45b9/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6242dc3f000126f3fd86d0e0/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6242dea60001277bfd69a8ac/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6243f42100012aa67ce34d59/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6244258700012dec1c1bfe8d/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6244287600012ec3f5762497/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d62442c0c00012fe65a795e44/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d62442d6100013028cc637831/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d6302ec1d000249a3fe00e244/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d630c287a0011590f982f97e7/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63be707b0001072402d41c50/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63c7c2a50000a85619bc5f66/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec3be6000987988c6f9489/entities/4b2f119d63ec87110001cb090826e8e0/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec3f0d000987cc3e89c268/entities/4b2f119d63ec840c0001ca17eeab32b6/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec401f000988434d5e7e09/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec426e000988699246a24d/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec42af0009886a6d2003f1/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec42c80009886bf4ccc834/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec42eb0009886c12ba34b2/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec43080009886db549a862/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/4b2f119d63ec452c0000762a55f4116c/entities/4b2f119d60d3f3bd00007f11c635b8f9/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_NarrativeEncounterSafeZone"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb255a00002bb4d118e8cf/entities/be6abc7661fa58d4000c612d30204980/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_MeleeRestrictedArea"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/bf9a4e0b5bbb255a00002bb4d118e8cf/entities/be6abc7662b2de9900084b91cc808bc7/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_MeleeRestrictedArea"
+        }
+      ]
+    },
+    {
+      "asset": "blue/templates/c81047826181144a00004812c840c071/entities/42a8ce0561a610c6000312cc9c89eb71/layerdata.mlayer",
+      "ops": [
+        {
+          "op": "remove_volume_modifier",
+          "type": "VolumeModifier_MeleeRestrictedArea"
+        }
+      ]
+    }
+  ],
+  "estado": "inutil",
+  "nota": "quitar volúmenes narrativos/melé: los Na'vi siguen sin reaccionar; la zona segura se resuelve con el parche nativo"
+}

@@ -74,5 +74,7 @@
         }
       ]
     }
-  ]
+  ],
+  "estado": "inutil",
+  "nota": "probado en juego: los Na'vi no reaccionan, no reciben daño y son inmortales; el motor ignora estos campos de datos"
 }
