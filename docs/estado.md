@@ -1,33 +1,33 @@
-# Estado del proyecto (2026-11-09)
+# Estado del proyecto (2026-11-11)
 
-Objetivo: jugar *Avatar: Frontiers of Pandora* como RDA (solo un jugador): disparar en zonas seguras, munición ilimitada y Na'vi hostiles.
+Objetivo: jugar *Avatar: Frontiers of Pandora* como RDA (un jugador): disparar en zonas seguras,
+munición ilimitada y Na'vi hostiles.
 
-| Objetivo | Estado | Cómo |
-|---|---|---|
-| Disparar y apuntar en zonas seguras | **Hecho, probado** | DLL: `ignorar_zona_segura` (`arma+0xd6=1`) y `zona_segura_falso` |
-| Munición ilimitada (reserva y cargador) | **Hecho, probado** | DLL: `balas_reserva_real`, `balas_cargador_real` |
-| Na'vi hostiles que te atacan | **Hecho (probado), con defectos** | Mod `navi_hostiles` v14 (clon del Na'vi Ash soldado); ver `hallazgos/navi-hostiles.md`. Pendiente: arma visible y animación de disparo |
-| Na'vi como enemigos en el mapa y dañables | **Hecho, probado** | Mod `navi_hostiles` (relaciones de facción, hitbox, `Unprotected`) |
-| Vida infinita | **No conseguido** | Ver `hallazgos/jugador.md` |
-| Crear/respawnear NPC desde la DLL | **No conseguido** | Función de creación de agente sin localizar; no hace falta con el clon por datos |
-| Capas del mapa (puntos de aparición) por datos | **Descartado** | El juego no pide las capas como archivos sueltos |
+| Objetivo | Estado | Cómo | Doc |
+|---|---|---|---|
+| Disparar y apuntar en zonas seguras | Hecho, probado | DLL: `ignorar_zona_segura`, `zona_segura_falso` | `jugador/zona-segura.md` |
+| Munición ilimitada (reserva y cargador) | Hecho, probado | DLL: `balas_reserva_real`, `balas_cargador_real` | `jugador/armas-y-municion.md` |
+| Na'vi enemigos en el mapa y dañables | Hecho, probado | Mod `navi_hostiles` (facción, hitbox, `Unprotected`) | `npc/facciones.md` |
+| Na'vi que atacan con arco y animación | Hecho, probado (v32) | Mod `navi_hostiles` (clon del Ash + animsys del Ash) | `npc/mod-navi-hostiles.md` |
+| Vida infinita | No conseguido | Falta localizar la resta de vida | `jugador/vida.md` |
+| Consola / menú de trampas | No conseguido | Datos presentes; despachador protegido | `motor/consola-y-atajos.md` |
+| Crear NPC desde la DLL | No conseguido | Función de creación sin localizar; no hace falta | `npc/datos.md` |
+| Cambiar puestos de aldea por capas | Descartado | El juego no pide las capas como archivo suelto | `npc/datos.md` |
 
 ## Qué hay instalado
-- **DLL `version.dll`** (proxy, `kit rt`): 6 parches activos (zona segura x2, balas x2, y los registrados como inutil quedan desactivados). Catálogo `runtime/patches.json`, historial `runtime/historial.md`.
-- **Cargador `dbgcore.dll`** (modloader) con tabla de redirecciones `afop_redirect.ini` (vacía).
-- **Mods activos:** `navi_hostiles`, `health_x100`, `rifle_ammo`, `test_inventory`. Los demás están marcados `inutil` (ver `kit mods`).
-
-## Herramientas del kit (consola; ventana con panel de parches de DLL)
-`kit fn list|script` (funciones del motor y registrador de Frida) · `kit npc <a> <b> --clonar <mod>` (clona comportamiento) · `kit probar <mod> [--sin clave]` (instala, lanza, dice si el juego vive) · `kit npc <a> [b]` (campos efectivos y diferencias) · `kit indice buscar|build|contar|stats` (búsqueda en todo lo extraído, `work/indice.db`) · `kit rt …` (parches de memoria) · `tools/exe.py` (análisis del exe: `str/to/fn/dis/vt/ptr/node/hex/sig`) · `kit get/find/show/diff/apply` (mods de datos).
+- **DLL `version.dll`** (`kit rt`): 4 parches activos de 9 (catálogo en `motor/parches-memoria.md`).
+- **Cargador `dbgcore.dll`** (modloader) con `afop_redirect.ini` vacío.
+- **Mods instalados:** `navi_hostiles`, `health_x100`, `rifle_ammo`, `test_inventory`.
+- **Sin marcar y sin instalar:** `navi_gen_copia` (vacío). El resto está marcado `inutil` (`kit mods`).
 
 ## Qué falta
-1. Que el arma de los Na'vi hostiles se vea y tenga animación de disparo (v14 usa el fusil del jefe; si no basta, copiar también el visual o la lista de equipo del Ash).
-2. Vida infinita: localizar la resta de vida del jugador (otro camino que `base+0x9a5e60`).
-3. Variantes: que los cazadores, curanderas y demás tipos de Na'vi (otros 64 puestos) también hereden el clon; hoy lo hacen los que heredan de `navi_base` y los hijos con comportamiento pasivo parcheados.
-4. Comprobar el panel de la ventana (`RuntimePanel`) con la DLL instalada y añadir un panel para `kit npc`/`kit indice` (regla: todo comando tiene ventana).
+1. Na'vi arqueros: medir el daño, niños, limitar el efecto global (lista en `npc/mod-navi-hostiles.md`).
+2. Vida infinita: localizar la resta de vida del jugador (no es `base+0x9a5e60`).
+3. Ventana: comprobar el panel `RuntimePanel` con la DLL instalada (regla: todo comando tiene ventana).
+4. BV2: descifrar UID y referencias entre nodos de la cola para poder añadir estados o nodos.
+5. Avatar: The Game: lector de `.xbg` y paquetes de idioma (`juegos/avatar-the-game.md`).
 
-## Lecciones que ahorran tiempo
-- Un NPC que no se comporta como otro: `kit npc` los compara y se copia **todo** el conjunto (comportamiento, animación, módulos, personalidad, amenaza, foco, arma con `include`).
-- Un mod que no cambia nada: medir en el motor con la partida cargada (Frida, conteos) antes de seguir; en el menú todo da cero.
-- Un cierre del juego al cargar: `kit probar <mod> --sin clave`; suele ser un `include` duplicado/ausente o un `replace_token` que renombra una definición.
-- No barrer la memoria viva ni extraer en masa a ciegas: índice (`kit indice`), volcado (`tools/exe.py`) y extracción puntual.
+## Limitaciones conocidas
+- No se añaden tipos de contenido que el juego no tenga.
+- El usuario no tiene el DLC3: faltan sus mallas y texturas; datos, animsys y clips sí cargan.
+- El modloader es de 2023; un parche del juego puede romperlo, y los RVA de este repo dejan de valer.

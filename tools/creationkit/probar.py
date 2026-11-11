@@ -18,8 +18,9 @@ def _stop_game() -> None:
     subprocess.run(["taskkill", "/IM", "afop.exe", "/F"], capture_output=True)
     for _ in range(20):
         if not game_running():
-            return
+            break
         time.sleep(0.5)
+    time.sleep(25)  # enfriamiento: lanzar justo después de cerrar hace que el juego muera a los ~10 s (falso cierre)
 
 
 def _filtered_copy(config: Config, name: str, skip: set[str]) -> str:
@@ -48,8 +49,8 @@ def probar(config: Config, mods: ModManager, name: str, wait: int = 90, skip: se
     was_installed = name in mods.status()
     target = _filtered_copy(config, name, skip) if skip else name
     try:
+        mods.build(target)  # antes de cerrar el juego: si el mod no se construye, el juego sigue abierto
         _stop_game()
-        mods.build(target)
         mods.install(target)
         subprocess.run(["cmd", "/c", "start", "", STEAM_URL], capture_output=True)
         start, seen, gone = time.time(), None, None

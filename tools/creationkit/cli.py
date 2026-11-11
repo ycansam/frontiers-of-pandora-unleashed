@@ -2,7 +2,7 @@
 import argparse
 import traceback
 
-from . import catalog, config, doctor, fields, formats, funciones_cli, indice_cli, refs, runtime_cli
+from . import bv2_cli, catalog, config, doctor, fields, formats, funciones_cli, indice_cli, refs, runtime_cli
 from .diff import mod_diff
 from .graph import Graph
 from .indice import Indice
@@ -88,6 +88,7 @@ def _parser() -> argparse.ArgumentParser:
     runtime_cli.add_parser(sub)
     indice_cli.add_parser(sub)
     funciones_cli.add_parser(sub)
+    bv2_cli.add_parser(sub)
     npc = sub.add_parser("npc", help="valores efectivos de uno o dos NPC (.mnpc) recorriendo su herencia; con dos, sus diferencias")
     npc.add_argument("nombres", nargs="+")
     npc.add_argument("--clonar", metavar="MOD", help="con dos NPC (destino origen): genera mods/MOD copiando al destino el comportamiento del origen")
@@ -250,6 +251,8 @@ def main() -> int:
             return indice_cli.run(cfg, args)
         elif args.cmd == "fn":
             return funciones_cli.run(cfg, args)
+        elif args.cmd == "bv2":
+            return bv2_cli.run(cfg, extractor, args)
         elif args.cmd == "npc":
             from .npc_efectivo import clonar, mostrar
             if args.clonar:

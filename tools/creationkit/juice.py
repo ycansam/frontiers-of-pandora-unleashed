@@ -117,9 +117,14 @@ def read_text(data: bytes) -> str:
 
 
 def apply_ops(data: bytes, ops: list[dict]) -> bytes:
-    from . import binjuice
+    from . import binjuice, bv2
     if binjuice.is_binjuice(data):
         return binjuice.apply_ops(data, ops)
+    if bv2.is_bv2(data):
+        try:
+            return bv2.apply_ops(data, ops)
+        except bv2.Bv2Error as error:
+            raise PatchError(str(error)) from error
     text = data.decode("latin-1")
     for op in ops:
         handler = _OPS.get(op.get("op"))

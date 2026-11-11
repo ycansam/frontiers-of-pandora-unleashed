@@ -1,7 +1,7 @@
 """Ciclo de vida de un mod: construir -> instalar -> desinstalar.
 
 Un mod es la carpeta mods/<nombre>/ con mod.json:
-  {"patches": [{"asset": "blue/...", "ops": [...]}], "files": {"blue/...": "ruta/relativa/al/mod"}}
+  {"patches": [{"asset": "blue/...", "ops": [...], "to": "ruta de destino opcional"}], "files": {"blue/...": "ruta/relativa/al/mod"}}
 """
 import json
 import shutil
@@ -50,7 +50,7 @@ class ModManager:
         for patch in spec.get("patches", []):
             asset = patch["asset"]
             source = self._x.extract(asset, originals)
-            target = out / asset
+            target = out / patch.get("to", asset)  # "to": el resultado se instala en otra ruta del juego
             target.parent.mkdir(parents=True, exist_ok=True)
             before = source.read_bytes()
             if "label_prefix" in patch:  # renombra el objeto en el juego (los textos viven en la localización)
@@ -70,7 +70,7 @@ class ModManager:
                 continue
             target.write_bytes(after)
             log.ok("parcheado %s: %d operación(es), %d -> %d bytes", asset, len(patch["ops"]), len(before), len(after))
-            built.append(asset)
+            built.append(patch.get("to", asset))
         for asset, relative in spec.get("files", {}).items():
             target = out / asset
             target.parent.mkdir(parents=True, exist_ok=True)
