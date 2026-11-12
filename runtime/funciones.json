@@ -1,21 +1,92 @@
 {
   "funciones": [
-    {"nombre": "IsHostile_relacion", "rva": "0x1daba90", "caliente": true, "nota": "Relación de facción entre dos agentes ([agente+0x488]+0x30 -> tabla); hostil si >= 3. Cientos de miles de llamadas por minuto."},
-    {"nombre": "IsHostile_slot268", "rva": "0xd13100", "caliente": true, "nota": "IsHostile(a,b) de la clase de percepción; llama a la anterior y descarta si comparten grupo ([agente+0x690]+0x27b0)."},
-    {"nombre": "AgentIsHostileNode", "rva": "0xccf780", "nota": "Nodo BT 'Agent Is Hostile'. No lo ejecutan los Na'vi."},
-    {"nombre": "ClosestValidHostile", "rva": "0xcceeb0", "nota": "Nodo BT AgentGetClosestValidHostile: manda petición a 0x2a4c070. Sirve de control: da cientos/segundo si la IA de combate corre."},
-    {"nombre": "HasAgentTarget", "rva": "0xcd4f90", "nota": "Condición BT 'tengo objetivo'. 0 = el NPC no ha elegido objetivo."},
-    {"nombre": "DetectionHitRegistered", "rva": "0xcce4a0", "nota": "Evento de detección registrada. 0 = el NPC no percibe al jugador."},
-    {"nombre": "SetAlertLevel", "rva": "0xc1bd20", "nota": "Nodo Blue SetAlertLevel (slot 82 de su vtable)."},
-    {"nombre": "ClearHostileTarget", "rva": "0xc86700", "nota": "Nodo que borra el objetivo hostil (slot 80)."},
-    {"nombre": "VAHasPlayCAPOrder", "rva": "0x11d7ce0", "nota": "Condición de orden de actividad del agente virtual (árbol navi_settlements). Alto = Na'vi civiles."},
-    {"nombre": "VAHasAnyMoveBaseOrders", "rva": "0x11f4720", "nota": "Condición de órdenes de movimiento base (árbol navi_settlements)."},
-    {"nombre": "VAHandleAllMoveBaseOrders", "rva": "0x1278030", "nota": "Gestor de órdenes: pone Passive y borra objetivo hostil."},
-    {"nombre": "Impacto_9a5e60", "rva": "0x9a5e60", "nota": "Procesa un registro de impacto (llamador único 0x9ed509). Sale sin efecto si [obj+0x4d8]!=0, [obj+0x514]!=2 o zona segura. No resta la vida del jugador."},
-    {"nombre": "IsInSafeZone", "rva": "0x1daabd0", "nota": "[ent+0x5d8] > 0. Parcheado a 0 en la DLL (zona_segura_falso). No se puede enganchar con Frida si está parcheado."},
-    {"nombre": "Municion_reserva", "rva": "0x27beb30", "nota": "Reserva por (componente, moneda, tipo) = min(capacidad, cartera); parche balas_reserva_real en 0x27bec0c."},
-    {"nombre": "Municion_cargador", "rva": "0x27a8ca0", "nota": "Cargador por (componente, moneda, tipo); parche balas_cargador_real en 0x27a8ce2."},
-    {"nombre": "SpawnNPCNode", "rva": "0x11e8800", "nota": "Execute del nodo Script:SpawnNPCNode. No lo usan los Na'vi de aldea (0 ejecuciones)."},
-    {"nombre": "AgentSpawnedFromVirtualListener", "rva": "0x22adf30", "caliente": true, "nota": "Nodo de escucha, ~1.400/s; no es la creación del agente."}
+    {
+      "nombre": "IsHostile_relacion",
+      "rva": "0x1daba90",
+      "caliente": true,
+      "nota": "Relación de facción entre dos agentes ([agente+0x488]+0x30 -> tabla); hostil si >= 3. Cientos de miles de llamadas por minuto."
+    },
+    {
+      "nombre": "IsHostile_slot268",
+      "rva": "0xd13100",
+      "caliente": true,
+      "nota": "IsHostile(a,b) de la clase de percepción; llama a la anterior y descarta si comparten grupo ([agente+0x690]+0x27b0)."
+    },
+    {
+      "nombre": "AgentIsHostileNode",
+      "rva": "0xccf780",
+      "nota": "Nodo BT 'Agent Is Hostile'. No lo ejecutan los Na'vi."
+    },
+    {
+      "nombre": "ClosestValidHostile",
+      "rva": "0xcceeb0",
+      "nota": "Nodo BT AgentGetClosestValidHostile: manda petición a 0x2a4c070. Sirve de control: da cientos/segundo si la IA de combate corre."
+    },
+    {
+      "nombre": "HasAgentTarget",
+      "rva": "0xcd4f90",
+      "nota": "Condición BT 'tengo objetivo'. 0 = el NPC no ha elegido objetivo."
+    },
+    {
+      "nombre": "DetectionHitRegistered",
+      "rva": "0xcce4a0",
+      "nota": "Evento de detección registrada. 0 = el NPC no percibe al jugador."
+    },
+    {
+      "nombre": "SetAlertLevel",
+      "rva": "0xc1bd20",
+      "nota": "Nodo Blue SetAlertLevel (slot 82 de su vtable)."
+    },
+    {
+      "nombre": "ClearHostileTarget",
+      "rva": "0xc86700",
+      "nota": "Nodo que borra el objetivo hostil (slot 80)."
+    },
+    {
+      "nombre": "VAHasPlayCAPOrder",
+      "rva": "0x11d7ce0",
+      "nota": "Condición de orden de actividad del agente virtual (árbol navi_settlements). Alto = Na'vi civiles."
+    },
+    {
+      "nombre": "VAHasAnyMoveBaseOrders",
+      "rva": "0x11f4720",
+      "nota": "Condición de órdenes de movimiento base (árbol navi_settlements)."
+    },
+    {
+      "nombre": "VAHandleAllMoveBaseOrders",
+      "rva": "0x1278030",
+      "nota": "Gestor de órdenes: pone Passive y borra objetivo hostil."
+    },
+    {
+      "nombre": "IsInSafeZone",
+      "rva": "0x1daabd0",
+      "nota": "[ent+0x5d8] > 0. Parcheado a 0 en la DLL (zona_segura_falso). No se puede enganchar con Frida si está parcheado."
+    },
+    {
+      "nombre": "Municion_reserva",
+      "rva": "0x27beb30",
+      "nota": "Reserva por (componente, moneda, tipo) = min(capacidad, cartera); parche balas_reserva_real en 0x27bec0c."
+    },
+    {
+      "nombre": "Municion_cargador",
+      "rva": "0x27a8ca0",
+      "nota": "Cargador por (componente, moneda, tipo); parche balas_cargador_real en 0x27a8ce2."
+    },
+    {
+      "nombre": "SpawnNPCNode",
+      "rva": "0x11e8800",
+      "nota": "Execute del nodo Script:SpawnNPCNode. No lo usan los Na'vi de aldea (0 ejecuciones)."
+    },
+    {
+      "nombre": "AgentSpawnedFromVirtualListener",
+      "rva": "0x22adf30",
+      "caliente": true,
+      "nota": "Nodo de escucha, ~1.400/s; no es la creación del agente."
+    },
+    {
+      "nombre": "Impacto_9a5e60",
+      "rva": "0x9a5e60",
+      "nota": "Disparo del jugador: una llamada por disparo (~10/s con fusil), rdx = tirador ([+0x514]==2 jugador). Sale si [+0x4d8]!=0, [+0x514]!=2 o zona segura. No es el impacto recibido ni resta vida."
+    }
   ]
 }

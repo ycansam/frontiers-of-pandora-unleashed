@@ -3,11 +3,9 @@
 Estado: **vida infinita no conseguida**. Falta localizar dónde se resta la vida.
 
 ## Qué se sabe
-- `base+0x9a5e60` procesa un registro de impacto (único llamador `0x9ed509`, que recorre registros de
-  0x1f0 bytes). Sale sin efecto si `[objetivo+0x4d8] != 0`, si `[objetivo+0x514] != 2` o en zona segura.
-- **Solo gestiona la reacción al impacto, no la resta de vida.** Un gancho que salía cuando la facción
-  del objetivo (`[agente+0x488]` -> byte `+0x25`) era la del jugador se ejecutó bien (84 impactos,
-  facción `Player`) y la vida siguió bajando.
+- `base+0x9a5e60` es el **disparo del jugador**, no el impacto recibido: se llama una vez por disparo
+  (unas 10/s con fusil) con el tirador en rdx (`[+0x514] == 2`, el jugador); nunca con un NPC. Sale si
+  `[tirador+0x4d8] != 0`, si `[+0x514] != 2` o en zona segura sin arma que la ignore. Engancharlo no toca la vida.
 - Escribir `+0x4d8 = 1` en la entidad del jugador desde Frida cerró el juego: sin resultado fiable.
 - Parches `vida_cueva` y `vida_infinita`: en el catálogo como `inutil`, desactivados.
 

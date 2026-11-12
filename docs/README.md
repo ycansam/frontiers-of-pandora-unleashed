@@ -15,6 +15,8 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 ## NPC
 - [npc/acciones.md](npc/acciones.md) — comportamiento e IA: árbol, módulos, perfiles, qué hace que ataque.
 - [npc/animaciones.md](npc/animaciones.md) — cadena de animación, sistemas, clips, arma y títere; cómo parchear.
+- [npc/arquero-ash.md](npc/arquero-ash.md) — campos del arquero Ash: `.mnpc`, arco, flecha, árbol; qué copia el mod.
+- [npc/punteria-y-dano.md](npc/punteria-y-dano.md) — puntería de NPC (perfiles, fallo del árbol) y daño de sus armas; vida del jugador.
 - [npc/facciones.md](npc/facciones.md) — bandos, tabla de relaciones, facción del jugador, inmortalidad.
 - [npc/datos.md](npc/datos.md) — el `.mnpc`: bloques de campos, lista de verificación, reglas de carga, puestos.
 - [npc/mod-navi-hostiles.md](npc/mod-navi-hostiles.md) — receta vigente del mod (Na'vi arqueros) y pendientes.

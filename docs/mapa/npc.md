@@ -12,8 +12,12 @@ Una fila por elemento. `…` = `*/game system data/juice`. Mecanismos: `docs/npc
 | Perfiles de amenaza | `…/ai/threatprofiles/threatprofiles.juice` | Juice texto | Cómo puntúa objetivos | Sí (referencia `= Nombre`) | probado |
 | Perfiles de detección | `…/ai/detectionprofiles/*.juice` | Juice texto | Umbrales de detección; no combatientes | Sí | probado |
 | Personalidad | `…/blueaipersonality/*.blueaipersonality` | — | Percepción y carácter (`navi_base`, `ash_elite`) | Referencia desde el `.mnpc` | probado |
-| Perfiles de puntería | `dlc3/gameplay/ai/aimprofiles/aimprofilesdlc3.maiaimprofile` | — | `Ash_MidRangeAim`, `Ash_LongRangeAim` | Referencia + `include` | probado |
-| Estados de hitbox | `npchitboxstates.juice` | Juice | Hace dañable al NPC (`myHitbox`) | Referencia | probado |
+| Perfiles de puntería | `*/gameplay/ai/aimprofiles/aimprofiles{main,dlc3}.maiaimprofile` | Juice texto | Precisión, curvas y radio de fallo (`RDA_Grunt_*`, `Ash_*`) | Referencia; `main` ya incluido | probado |
+| Estados de hitbox | `…/agentcollision/*hitboxstates.juice` | binjuice | Cajas de impacto por estado y parte del cuerpo (`myHitbox`) | Referencia | probado |
+| Armaduras | `blue/gameplay/armor/armorsettings.juice` | binjuice | Multiplicadores de daño por `myArmorType` | Referencia | visto |
+| Arquetipos | `…/ai/archetypes/npcarchetypes.juice` | binjuice | `myArchetype` y su `myLegacyArchetype` (`Civilian`, `Grunt`) | Referencia | visto |
+| Atributos | `blue/…/attribute/dictionary/base_dictionary.mdict` | binjuice | Fórmulas de vida y daño (`HealthBase`, `MaxSoldier_*`, `RankMult*`) | Sí | visto |
+| Progresión de atributos | `*/…/attribute/progression/*.mattrib` | binjuice | Vida (`Health`) y alcance por arma (`mySpecializations`) de un NPC (`myAttributeProgression`) | Sí (`set` con `scope`) | probado |
 | Tabla de relaciones | `blue/…/faction/factionrelationtable.juice` | binjuice | Relación entre 13 bandos | Sí (celdas con `scope`, `insert_field`) | probado |
 | Facciones | `blue/…/faction/factions.juice` | binjuice | Bandos; `myIsPlayerFaction` | Sí; moverla no cambia nada | probado |
 | UID de facciones | `blue/uiddata/factions/alluids.factionsinfo` | — | Registro de uid de facciones | — | visto |
@@ -28,3 +32,5 @@ Una fila por elemento. `…` = `*/game system data/juice`. Mecanismos: `docs/npc
 | Armas de NPC | `…/blueitem/*.blueitemtype` (`BlueItemTypeAIToolProjectileLauncher`) | Juice texto | Grafo, títere, grupo, proyectil, daño | Sí | probado |
 | Clips | `blue/baked/snowdrop/animation/*.anim` (+ `.serveranim`, `.manimevent`) | binario | Animaciones; incluye `ash_bow_st_*` | No | visto |
 | Mallas de arma Na'vi | `blue/baked/weapon/npc/navi/wpn_npc_*/*.mmb` + `_d/_n/_m.dds` | MMB / DDS | Arcos base de NPC | No | probado |
+| Flechas de NPC | `…/blueitem/*projectile_ammo*.blueitemtype` (`BlueItemTypeProjectile`) + `graph objects/weapon/wpn_npc_max_ammo_*.mgraphobject` | Juice texto / BV2 | Vida en vuelo, rotura, efectos y malla de la flecha (el daño va en el arma) | Sí; grafo por cadenas | probado |
+| Configuración Ash | `dlc3/…/ashelite/**/*.masheliteconfig`, `*.mashelitelongrangeconfig` | Juice texto | Emboscada, ataque especial y flechas del ataque pesado del arquero | Sí | probado |

@@ -7,7 +7,7 @@ Ante un bloqueo parecido, aplica la misma idea antes de variar campos.
 | Un cambio de datos no se nota | Probar campo tras campo | Preguntar **quién decide** y bajar de capa (p. ej. el `.manimsysbin`, no el planificador) |
 | «No carga, es imposible» | Generalizar desde un dato | **Comprobar en disco** qué existe (`kit find`, `kit get`); sustituir solo lo que falta |
 | Formato binario «intocable» | Darlo por imposible | **Construir la herramienta** con ida y vuelta idéntica (`kit bv2`, `bv2.py`) |
-| «¿Lo ves en la partida?» | Depender del usuario | **Verificarse solo**: captura `PrintWindow`, log `[OVERRIDE]`, juego vivo N s |
+| «¿Lo ves en la partida?» | Depender del usuario | **Verificarse solo lo medible**: log `[OVERRIDE]`, juego vivo N s, conteos; lo visual lo prueba el usuario (sin capturas) |
 | Cierre a ~10 s tras cada prueba | Bisectar un mod válido | Falso cierre: relanzar justo tras cerrar mata el juego; `kit probar` espera 25 s |
 | Cambiar una pieza no mejora | Copiar piezas sueltas | Copiar el **conjunto** coherente del objeto de referencia (`kit npc a b`) |
 | El mod carga y el juego no cambia | Seguir variando datos | **Medir en el motor** con y sin el mod (`kit fn script`), partida cargada |
@@ -37,8 +37,8 @@ Ante un bloqueo parecido, aplica la misma idea antes de variar campos.
 - Trabajo largo e iterativo: agente con prompt completo (objetivo, estado, hechos, reglas, entrega).
 
 ## Verificación sin el usuario
-- Imagen: `PrintWindow(hwnd, dc, 2)` sobre la ventana de clase `AFOPClass`; funciona en segundo plano
-  (la captura de escritorio sale con otras ventanas encima).
+- Imagen: no se usa; las pruebas visuales y de juego las hace el usuario (decisión suya). Técnica disponible
+  si cambia: `PrintWindow(hwnd, dc, 2)` sobre la ventana de clase `AFOPClass`.
 - Carga: `modloader_log.txt` con `[OVERRIDE]` de cada archivo del mod.
 - Motor: conteos de Frida en `work/medir_resultado.txt` (ver `motor/exe.md`).
 - Estabilidad: juego vivo más de 100 s con la partida cargada.

@@ -17,22 +17,24 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Estructura y uso: `READM
 
 ## Proactividad
 - Si algo no funciona, **busca tú cómo**: datos, exe, memoria, comandos. No lo des por imposible.
-- No pidas pruebas al usuario si se puede medir: `kit probar`, conteos de Frida, captura de la ventana
-  con `PrintWindow`, log `[OVERRIDE]`. Si hay que pedirla, di qué hipótesis descarta.
+- No pidas pruebas al usuario si se puede medir: `kit probar`, conteos de Frida, log `[OVERRIDE]`.
+  **No hagas capturas de pantalla** para comprobar: las pruebas visuales y de juego las hace el usuario;
+  al entregar, dile exactamente qué observar y qué hipótesis descarta.
 - Un «no funciona» es un dato: hipótesis y siguiente prueba. Si piden algo grande, investiga y avanza.
 
 ## Reglas
 - **No tocar `afop.exe` en disco.** Lógica nativa: probar con `kit rt script`, registrar con `kit rt add`.
 - **Solo un jugador.**
-- **Modelos, armas y animaciones: juego base `blue/`.** El usuario no tiene el DLC3: faltan sus mallas
-  y texturas; datos, comportamientos, animsys y clips del DLC3 sí cargan.
+- **Mallas, texturas y animaciones: `blue/`.** Sin DLC3 faltan sus mallas y texturas; sus datos, animsys y
+  clips sí cargan.
+- **Referencias de NPC: soldados base, nunca jefes ni élites** (vida, atributos, armadura, aturdimiento,
+  puntería, daño). Del Ash solo lo que no tiene equivalente base (árbol, animsys, arco).
 - **Mods inútiles:** sin efecto o que rompe el juego -> `python -I tools\kit.py mark <mod> inutil "motivo"`
   y desinstalar; `kit prune` los borra.
 - **Mod o DLL:** datos que el juego lee tal cual -> mod; conducta del motor, estado del jugador y valores
   vivos -> DLL. `[OVERRIDE]` en el log y el juego no cambia tras dos variantes -> DLL.
 - **Exe:** analiza el volcado con `python -I tools\exe.py`; no barras la memoria viva.
-- **Frida:** hooks de conteo y escrituras de datos sí; Stalker no (cierra el juego). Medir con la partida
-  cargada.
+- **Frida:** hooks de conteo y escrituras sí; Stalker no (cierra el juego). Medir con la partida cargada.
 - **Lo extraído está indexado:** antes de extraer o barrer, `kit indice buscar`; tras extraer en masa,
   `kit indice build`.
 - Toda función de la ventana existe como comando y viceversa (`python -I tools\kit.py -h`).
@@ -48,6 +50,7 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Estructura y uso: `READM
 | Buscar qué archivo controla algo | `docs/mapa/datos.md`, `docs/mapa/npc.md`, `docs/mapa/memoria.md` |
 | Cambiar la conducta o el combate de un NPC | `docs/npc/acciones.md` |
 | Animación, arma visible o postura de un NPC | `docs/npc/animaciones.md` |
+| Arco, flecha y campos de un arquero | `docs/npc/arquero-ash.md` |
 | Bandos, hostilidad, NPC dañable | `docs/npc/facciones.md` |
 | Crear, clonar o convertir un NPC; cierre al cargar | `docs/npc/datos.md` |
 | Tocar el mod `navi_hostiles` | `docs/npc/mod-navi-hostiles.md` |

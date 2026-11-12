@@ -32,6 +32,8 @@ def _filtered_copy(config: Config, name: str, skip: set[str]) -> str:
     probe = f"{name}_probe"
     folder = config.mods / probe
     folder.mkdir(exist_ok=True)
+    if (config.mods / name / "files").is_dir():  # archivos propios ("files"): la copia los necesita
+        shutil.copytree(config.mods / name / "files", folder / "files", dirs_exist_ok=True)
     (folder / "mod.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     return probe
 

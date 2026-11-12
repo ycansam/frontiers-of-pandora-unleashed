@@ -1,1 +1,1322 @@
-{"patches": [{"ops": [{"key": "myDefaultImmortalityStatus", "op": "set", "value": "Unprotected"}, {"key": "myIsCombatant", "into": ["NPC navi_base"], "op": "insert_field", "value": "TRUE", "after": "myIsCoverThreatOnSpawn"}, {"op": "set", "key": "myHitbox", "value": "\"blue/game system data/juice/agentcollision/npchitboxstates.juice"}, {"op": "set", "key": "myTargetableDataUID", "value": "09D2C6895E8C74D700004988A27B98A5"}, {"op": "insert_field", "into": ["NPC navi_base"], "after": "myIsCoverThreatOnSpawn", "key": "mySensorProfile", "value": "\"blue/game system data/juice/SensorProfiles/default_hostile_npc.juice"}, {"op": "set", "key": "myMaximumAllowedAILOD", "value": "AI_LOD_0_IMMEDIATE_COMBAT_FOCUS"}, {"op": "set", "key": "myCullingMode", "value": "NeverCulled"}, {"op": "set", "key": "myIsCoverThreatOnSpawn", "value": "FALSE"}, {"op": "replace_token", "old": "Navi_Unarmed", "new": "Human_Rifle"}, {"op": "replace_token", "old": "IgnoreZoneChecks", "new": "IgnoreFireteamChecks"}, {"op": "insert_field", "into": ["NPC navi_base"], "after": "myIsCoverThreatOnSpawn", "key": "myMinimumForcedAILOD", "value": "AI_LOD_2_RESPONSIVE_CLOSE_BY"}, {"op": "insert_field", "into": ["NPC navi_base"], "after": "myIsCoverThreatOnSpawn", "key": "myBaseThreatProfile", "value": ["=", "RusherThreatProfile"]}, {"op": "insert_field", "into": ["NPC navi_base"], "after": "myIsCoverThreatOnSpawn", "key": "myActionThreatProfile", "value": ["=", "RusherActionThreatProfile"]}, {"op": "replace_token", "old": "FriendlyNPCFocusProfile", "new": "RDAGroundFocusProfile"}, {"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}, {"op": "set", "key": "myBehaviorPlannerAnimations", "value": "dlc3/behaviorplanner/animations/animdata_navi_ash_grunt.bpanimations"}, {"op": "insert_field", "into": ["NPC navi_base"], "after": "myIsCoverThreatOnSpawn", "key": "myBehaviorModules", "value": "\"dlc3/game system data/juice/ai/npc/ash_navi_ar_rookie.mbehaviormodules"}, {"op": "set", "key": "myPersonalityPackageFile", "value": "\"dlc3/game system data/juice/blueaipersonality/ash_elite.blueaipersonality"}, {"op": "set", "key": "myAgentLODSettingsUID", "value": "9D1F35FC6177C4A000004443712BD1D5"}, {"op": "insert_include", "path": "dlc3/gameplay/ai/aimprofiles/aimprofilesdlc3.maiaimprofile"}, {"op": "insert_field", "into": ["NPC navi_base"], "after": "myIsCoverThreatOnSpawn", "key": "myAimProfile", "value": ["<", "uid", "AF0A1CE0A1000001000000000000B002", ">", "=", "Ash_MidRangeAim", "D8A8C484683EBC530002C619DBAA2377"]}, {"op": "insert_include", "path": "\"dlc3/game system data/juice/blueitem/dlc3_navi_companion_bow.blueitemtype"}, {"op": "insert_field", "into": ["NPC navi_base"], "after": "myIsCoverThreatOnSpawn", "key": "myPrimaryTool", "value": ["<", "uid", "AF0A1CE0A1000001000000000000B003", ">", "=", "dlc3_navi_companion_bow", "3EFBBDDB674EF5B90001031028D4950D"]}], "asset": "blue/game system data/juice/ai/npc/navi_base.mnpc"}, {"ops": [{"scope": ["FactionRelations Navi", "FactionRelation Player"], "key": "myRelation", "op": "set", "value": "Aggressive"}, {"op": "insert_field", "into": ["FactionRelations Player", "FactionRelation Navi"], "after": "myFaction", "key": "myRelation", "value": "Aggressive"}], "asset": "blue/game system data/juice/faction/factionrelationtable.juice"}, {"ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}], "asset": "blue/game system data/juice/ai/npc/navi_temperate.mnpc"}, {"ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}], "asset": "blue/game system data/juice/ai/npc/navi_rainforest.mnpc"}, {"ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}], "asset": "blue/game system data/juice/ai/npc/navi_veldt.mnpc"}, {"asset": "blue/game system data/juice/ai/npc/aleyma.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "dlc3/game system data/juice/ai/npc/dlc3_navi_rainforest_etuwa.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "dlc3/game system data/juice/ai/npc/dlc3_navi_rainforest_etuwa_mqc160.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "dlc3/game system data/juice/ai/npc/dlc3_navi_rainforest_nefeka_mqc160.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_cap_test.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_nor_sleepwear.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_nor_uniform.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_rinela_sleepwear.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_rinela_uniform.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_sister_sleepwear.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_sister_uniform.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_tap_01.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_tap_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_tap_03.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_tap_04.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_teylan_sleepwear.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_child_teylan_uniform.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "dlc3/game system data/juice/ai/npc/navi_dlc3_sarentu_sister.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_gen_f_02_vs_falling_branch_reaction.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_gen_m_02_constantlookat.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_gen_m_02_vs_falling_branch_reaction.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_homeclan.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_homeclan_second_front.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_homeclan_songcords.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_quest_giver.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainf_takrra.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_child.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_child_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_child_03.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_etuwa.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_itu.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_itu_injured.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_itu_with_headgear.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_kayi.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_leyta.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_lurei.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_nawuk.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_nefeka.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_neytu.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_nilngan.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_taheywu.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_rainforest_vefiyu.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_resistance.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_resistance_female.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_resistance_male.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_resistance_neutral.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_01.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_03.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_amq02_01.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_amq02_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_amq02_03.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_amq02_04.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_sarentu_sister.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_special_services_vendor.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_temperate_child_01.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_temperate_child_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_temperate_child_03.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_archetype_caretaker.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_archetype_rider.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_archetype_scout.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_athlete_male.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_caretaker_male.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_child_01.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_child_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_child_03.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_faiu.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_farahun.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_kin.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_male_basket.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_musician_male.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_niwin.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_rider_male1.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_rider_male2.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_veldt_yafka.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_vendor.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_vendor_02.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_vendor_03.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/navi_visualization_npc_child.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/neyan.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "blue/game system data/juice/ai/npc/neyan_event_vendor.mnpc", "ops": [{"op": "set", "key": "myBehavior", "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"}]}, {"asset": "dlc3/game system data/juice/blueitem/dlc3_navi_companion_bow.blueitemtype", "ops": [{"op": "set", "key": "myImpactDamage", "value": "150.0"}, {"op": "replace", "find": "= item_projectile_ammo_heavybow_default 3842910661814D5F0000B26074B2B78E", "with": "= item_projectile_ammo_bow_default 4CE36DAC5FA2C2AD0001622171EC1464"}]}, {"asset": "dlc3/graph objects/weapon/wpn_npc_max_longbow_01.mgraphobject", "ops": [{"op": "replace_string", "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_longbow_01/wpn_npc_max_longbow_01.mmb", "new": "blue/baked/weapon/npc/navi/wpn_npc_rnf_longBow_01/wpn_npc_rnf_longbow_01.mmb"}, {"op": "replace_string", "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_longbow_01/wpn_npc_max_longbow_01_d.dds", "new": "blue/baked/weapon/npc/navi/wpn_npc_rnf_longBow_01/wpn_npc_rnf_longBow_01_d.dds"}, {"op": "replace_string", "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_longbow_01/wpn_npc_max_longbow_01_n.dds", "new": "blue/baked/weapon/npc/navi/wpn_npc_rnf_longBow_01/wpn_npc_rnf_longBow_01_n.dds"}, {"op": "replace_string", "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_longbow_01/wpn_npc_max_longbow_01_m.dds", "new": "blue/baked/weapon/npc/navi/wpn_npc_rnf_longBow_01/wpn_npc_rnf_longBow_01_m.dds"}]}], "nota": "v32: v31 + flecha de arco largo (item_projectile_ammo_bow_default) en vez de la pesada", "files": {"baked_animsys/blue/animation/npc_navi_body_animsystem.mbakedaniminfo": "files/ash_body.mbakedaniminfo", "baked_animsys/blue/animation/npc_navi_body_animsystem.manimsysbin": "files/ash_body.manimsysbin"}}
+{
+    "patches": [
+        {
+            "ops": [
+                {
+                    "key": "myDefaultImmortalityStatus",
+                    "op": "set",
+                    "value": "Unprotected"
+                },
+                {
+                    "key": "myIsCombatant",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "op": "insert_field",
+                    "value": "TRUE",
+                    "after": "myIsCoverThreatOnSpawn"
+                },
+                {
+                    "op": "set",
+                    "key": "myTargetableDataUID",
+                    "value": "09D2C6895E8C74D700004988A27B98A5"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "mySensorProfile",
+                    "value": "\"blue/game system data/juice/SensorProfiles/default_hostile_npc.juice"
+                },
+                {
+                    "op": "set",
+                    "key": "myMaximumAllowedAILOD",
+                    "value": "AI_LOD_0_IMMEDIATE_COMBAT_FOCUS"
+                },
+                {
+                    "op": "set",
+                    "key": "myCullingMode",
+                    "value": "NeverCulled"
+                },
+                {
+                    "op": "set",
+                    "key": "myIsCoverThreatOnSpawn",
+                    "value": "FALSE"
+                },
+                {
+                    "op": "replace_token",
+                    "old": "Navi_Unarmed",
+                    "new": "Human_Rifle"
+                },
+                {
+                    "op": "replace_token",
+                    "old": "NaviNavigationConfig",
+                    "new": "DLC3NaviNavigationConfig"
+                },
+                {
+                    "op": "replace_token",
+                    "old": "IgnoreZoneChecks",
+                    "new": "IgnoreFireteamChecks"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myMinimumForcedAILOD",
+                    "value": "AI_LOD_2_RESPONSIVE_CLOSE_BY"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myBaseThreatProfile",
+                    "value": [
+                        "=",
+                        "RusherThreatProfile"
+                    ]
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myActionThreatProfile",
+                    "value": [
+                        "=",
+                        "RusherActionThreatProfile"
+                    ]
+                },
+                {
+                    "op": "replace_token",
+                    "old": "FriendlyNPCFocusProfile",
+                    "new": "RDAGroundFocusProfile"
+                },
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                },
+                {
+                    "op": "set",
+                    "key": "myBehaviorPlannerAnimations",
+                    "value": "dlc3/behaviorplanner/animations/animdata_navi_ash_grunt.bpanimations"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myBehaviorModules",
+                    "value": "\"blue/game system data/juice/ai/npc/rda_soldier_rifleman.mbehaviormodules"
+                },
+                {
+                    "op": "set",
+                    "key": "myPersonalityPackageFile",
+                    "value": "\"dlc3/game system data/juice/blueaipersonality/ash_elite.blueaipersonality"
+                },
+                {
+                    "op": "set",
+                    "key": "myAgentLODSettingsUID",
+                    "value": "9D1F35FC6177C4A000004443712BD1D5"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myAimProfile",
+                    "value": [
+                        "<",
+                        "uid",
+                        "AF0A1CE0A1000001000000000000B002",
+                        ">",
+                        "=",
+                        "RDA_Grunt_Starter",
+                        "814C097864F58C38000183ECC59DAB35"
+                    ]
+                },
+                {
+                    "op": "insert_include",
+                    "path": "\"dlc3/game system data/juice/blueitem/wpn_ash_elite_bow_weakened_bow.blueitemtype"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myPrimaryTool",
+                    "value": [
+                        "<",
+                        "uid",
+                        "AF0A1CE0A1000001000000000000B003",
+                        ">",
+                        "=",
+                        "wpn_ash_elite_bow_weakened_bow",
+                        "42A5C8C568BAE6BE00013B719B9DBC0E"
+                    ]
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myAshEliteLongRangeConfig",
+                    "value": "\"dlc3/game system data/juice/ashelite/ash elite long range configs/dlc3_ash_elite_long_range_config_base.mashelitelongrangeconfig"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myAshEliteConfig",
+                    "value": "\"dlc3/game system data/juice/ashelite/ash elite configs/ash_elite_config_base.masheliteconfig"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myAllowCoverUseOnSpawn",
+                    "value": "TRUE"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myClaimsPositionsDuringMovement",
+                    "value": "TRUE"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myEquipToolOnSpawn",
+                    "value": "TRUE"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myAgentRadius",
+                    "value": "0.75"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myDisplayHealthbar",
+                    "value": "TRUE"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myHealthbarOffset",
+                    "value": "0.0;3.0;0.0"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myHealthbarBone",
+                    "value": "Head"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myIsClientDrivenOnDeath",
+                    "value": "TRUE"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myFullRagdollOnDeath",
+                    "value": "FALSE"
+                },
+                {
+                    "op": "insert_include",
+                    "path": "\"dlc3/game system data/juice/attribute/progression/ash_elite_long_range_dlc3_attribute_progression.mattrib"
+                },
+                {
+                    "op": "replace_token",
+                    "old": "navi_base_attribute_progression",
+                    "new": "ash_elite_long_range_dlc3_attribute_progression"
+                },
+                {
+                    "op": "replace_token",
+                    "old": "6B97B20259C1393B00000D8FC11FF8EC",
+                    "new": "2D92BCDA67CACCB900019BEE96ECA93B"
+                },
+                {
+                    "op": "set",
+                    "key": "myMotionPatternProfile",
+                    "value": "dlc3/gameplay/ai/motion/motionpatternprofiles/pattern_profile_navi_ash.mmotionpatternprofile"
+                },
+                {
+                    "op": "insert_include",
+                    "path": "\"dlc3/game system data/juice/animation/metrics_ash_dlc3.manimmetrics"
+                },
+                {
+                    "op": "replace_token",
+                    "old": "metrics_navi",
+                    "new": "metrics_ash_dlc3"
+                },
+                {
+                    "op": "replace_token",
+                    "old": "EBF2233C5D8076AF0000682BDFD136A9",
+                    "new": "2D92BCDA67891FD40000C16C531DFF8A"
+                },
+                {
+                    "op": "set",
+                    "key": "myHitbox",
+                    "value": "\"dlc3/game system data/juice/agentcollision/ash_elite_base_hitboxstates.juice"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myArmorType",
+                    "value": "RDA_Flesh"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "NPC navi_base"
+                    ],
+                    "after": "myIsCoverThreatOnSpawn",
+                    "key": "myStaggerGaugeTypeName",
+                    "value": "EasyTestStagger"
+                }
+            ],
+            "asset": "blue/game system data/juice/ai/npc/navi_base.mnpc"
+        },
+        {
+            "ops": [
+                {
+                    "scope": [
+                        "FactionRelations Navi",
+                        "FactionRelation Player"
+                    ],
+                    "key": "myRelation",
+                    "op": "set",
+                    "value": "Aggressive"
+                },
+                {
+                    "op": "insert_field",
+                    "into": [
+                        "FactionRelations Player",
+                        "FactionRelation Navi"
+                    ],
+                    "after": "myFaction",
+                    "key": "myRelation",
+                    "value": "Aggressive"
+                }
+            ],
+            "asset": "blue/game system data/juice/faction/factionrelationtable.juice"
+        },
+        {
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ],
+            "asset": "blue/game system data/juice/ai/npc/navi_temperate.mnpc"
+        },
+        {
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ],
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest.mnpc"
+        },
+        {
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ],
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt.mnpc"
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/aleyma.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "dlc3/game system data/juice/ai/npc/dlc3_navi_rainforest_etuwa.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "dlc3/game system data/juice/ai/npc/dlc3_navi_rainforest_etuwa_mqc160.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "dlc3/game system data/juice/ai/npc/dlc3_navi_rainforest_nefeka_mqc160.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_cap_test.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_nor_sleepwear.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_nor_uniform.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_rinela_sleepwear.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_rinela_uniform.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_sister_sleepwear.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_sister_uniform.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_tap_01.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_tap_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_tap_03.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_tap_04.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_teylan_sleepwear.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_child_teylan_uniform.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "dlc3/game system data/juice/ai/npc/navi_dlc3_sarentu_sister.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_gen_f_02_vs_falling_branch_reaction.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_gen_m_02_constantlookat.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_gen_m_02_vs_falling_branch_reaction.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_homeclan.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_homeclan_second_front.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_homeclan_songcords.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_quest_giver.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainf_takrra.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_child.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_child_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_child_03.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_etuwa.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_itu.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_itu_injured.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_itu_with_headgear.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_kayi.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_leyta.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_lurei.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_nawuk.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_nefeka.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_neytu.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_nilngan.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_taheywu.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_rainforest_vefiyu.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_resistance.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_resistance_female.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_resistance_male.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_resistance_neutral.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_01.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_03.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_amq02_01.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_amq02_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_amq02_03.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_sarentu_child_amq02_04.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_sarentu_sister.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_special_services_vendor.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_temperate_child_01.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_temperate_child_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_temperate_child_03.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_archetype_caretaker.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_archetype_rider.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_archetype_scout.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_athlete_male.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_caretaker_male.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_child_01.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_child_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_child_03.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_faiu.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_farahun.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_kin.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_male_basket.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_musician_male.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_niwin.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_rider_male1.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_rider_male2.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_veldt_yafka.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_vendor.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_vendor_02.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_vendor_03.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/navi_visualization_npc_child.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/neyan.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "blue/game system data/juice/ai/npc/neyan_event_vendor.mnpc",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myBehavior",
+                    "value": "\"dlc3/game system data/juice/ai/behavior/asj_grunt_dlc3_01.mbehavior"
+                }
+            ]
+        },
+        {
+            "asset": "dlc3/graph objects/weapon/wpn_npc_max_longbow_01.mgraphobject",
+            "ops": [
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_longbow_01/wpn_npc_max_longbow_01.mmb",
+                    "new": "blue/baked/weapon/npc/navi/wpn_npc_rnf_longBow_01/wpn_npc_rnf_longbow_01.mmb"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_longbow_01/wpn_npc_max_longbow_01_d.dds",
+                    "new": "blue/baked/weapon/npc/navi/wpn_npc_rnf_longBow_01/wpn_npc_rnf_longBow_01_d.dds"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_longbow_01/wpn_npc_max_longbow_01_n.dds",
+                    "new": "blue/baked/weapon/npc/navi/wpn_npc_rnf_longBow_01/wpn_npc_rnf_longBow_01_n.dds"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_longbow_01/wpn_npc_max_longbow_01_m.dds",
+                    "new": "blue/baked/weapon/npc/navi/wpn_npc_rnf_longBow_01/wpn_npc_rnf_longBow_01_m.dds"
+                }
+            ]
+        },
+        {
+            "asset": "dlc3/game system data/juice/blueitem/wpn_ash_elite_bow_weakened_bow.blueitemtype",
+            "ops": [
+                {
+                    "op": "set",
+                    "key": "myGearGraphFilename",
+                    "value": "\"dlc3/graph objects/weapon/wpn_npc_max_longbow_01.mgraphobject\""
+                },
+                {
+                    "op": "set",
+                    "key": "myInitialSpeed",
+                    "value": "50.0"
+                },
+                {
+                    "op": "set",
+                    "key": "myImpactDamage",
+                    "value": "10.0"
+                }
+            ]
+        },
+        {
+            "asset": "dlc3/graph objects/weapon/wpn_npc_max_ammo_shortbow_hunting_01.mgraphobject",
+            "ops": [
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_ammo/wpn_npc_max_ammo_shortbow_hunting_01.mmb",
+                    "new": "blue/baked/weapon/player/ammo/bow/wpn_p_ammo_bow_hunting_01/wpn_p_ammo_bow_hunting_01.mmb"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_ammo/wpn_npc_max_ammo_shortbow_hunting_01_d.dds",
+                    "new": "blue/baked/weapon/player/ammo/bow/wpn_p_ammo_bow_hunting_01/textures/wpn_p_ammo_bow_hunting_01_d.dds"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_ammo/wpn_npc_max_ammo_shortbow_hunting_01_m.dds",
+                    "new": "blue/baked/weapon/player/ammo/bow/wpn_p_ammo_bow_hunting_01/textures/wpn_p_ammo_bow_hunting_01_m.dds"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_ammo/wpn_npc_max_ammo_shortbow_hunting_01_n.dds",
+                    "new": "blue/baked/weapon/player/ammo/bow/wpn_p_ammo_bow_hunting_01/textures/wpn_p_ammo_bow_hunting_01_n.dds"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_ammo/wpn_npc_max_ammo_shortbow_hunting_01_fletching_d.dds",
+                    "new": "blue/baked/weapon/player/ammo/bow/wpn_p_ammo_bow_hunting_01/textures/wpn_p_ammo_bow_hunting_01_fletch_d.dds"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_ammo/wpn_npc_max_ammo_shortbow_hunting_01_fletching_m.dds",
+                    "new": "blue/baked/weapon/player/ammo/bow/wpn_p_ammo_bow_hunting_01/textures/wpn_p_ammo_bow_hunting_01_fletch_m.dds"
+                },
+                {
+                    "op": "replace_string",
+                    "old": "dlc3/baked/art/weapon/npc/wpn_npc_max_ammo/wpn_npc_max_ammo_shortbow_hunting_01_fletching_n.dds",
+                    "new": "blue/baked/weapon/player/ammo/bow/wpn_p_ammo_bow_hunting_01/textures/wpn_p_ammo_bow_hunting_01_fletch_n.dds"
+                }
+            ]
+        },
+        {
+            "asset": "dlc3/game system data/juice/attribute/progression/ash_elite_long_range_dlc3_attribute_progression.mattrib",
+            "ops": [
+                {
+                    "op": "set",
+                    "scope": [
+                        "AttributeProgressionData Health"
+                    ],
+                    "key": "myBaseValue",
+                    "value": "8.0*RankMultSoldierHealthFinal"
+                },
+                {
+                    "op": "set",
+                    "scope": [
+                        "AttributeProgressionData PoisonMod"
+                    ],
+                    "key": "myBaseValue",
+                    "value": "10.0"
+                }
+            ]
+        }
+    ],
+    "nota": "v41: v39 (vida/armadura/aturdimiento de soldado RDA base, Unprotected) + progresion del arquero Ash recuperada solo por su BowSpecialization (alcances del arco 100/100/50) con Health=8.0*RankMultSoldierHealthFinal y PoisonMod 10 (valores de human_soldier_attribute_progression). Hipotesis: sin la especializacion de arco el dano por alcance es 0 y el arbol no espera al apuntar.",
+    "files": {
+        "baked_animsys/blue/animation/npc_navi_body_animsystem.mbakedaniminfo": "files/ash_body.mbakedaniminfo",
+        "baked_animsys/blue/animation/npc_navi_body_animsystem.manimsysbin": "files/ash_body.manimsysbin"
+    }
+}

@@ -15,7 +15,8 @@ Funciones con nombre: `docs/motor/exe.md`. Parches: `docs/motor/parches-memoria.
 | Soporte | `+0x3e74` | Tipo de munición | — | probado |
 | Agente | `+0x488` | Puntero a su facción; relación en `+0x30` (hostil si >= 3) | — | probado |
 | Facción | `+0x25` / `+0x24` | Es facción del jugador / facción por defecto | — | probado |
-| Objetivo de impacto | `+0x4d8`, `+0x514` | El impacto se ignora si `+0x4d8 != 0` o `+0x514 != 2` | Escribir `+0x4d8 = 1` cerró el juego | sin fiabilidad |
+| Entidad | `+0x514` | Tipo: 2 = jugador, 1 = NPC (86 agentes medidos) | — | probado |
+| Entidad | `+0x4d8` | `0x9a5e60` sale si `!= 0` | Escribir 1 cerró el juego | sin fiabilidad |
 | Objeto de animación | `+0x2808` / `+0x2828` | Variables `InSafeZone` / `ShouldIgnoreSafeZone` | Las escribe código nativo | visto |
 | Registro de impacto | 0x1f0 bytes | Elemento que recorre `0x9ed509` | — | visto |
 

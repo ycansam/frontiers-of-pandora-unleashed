@@ -49,7 +49,7 @@
 | `VAHandleAllMoveBaseOrders` | `0x1278030` | Pone `Passive` y borra el objetivo hostil |
 | `SpawnNPCNode` | `0x11e8800` | No lo usan los Na'vi de aldea |
 | `AgentSpawnedFromVirtualListener` | `0x22adf30` | Escucha, ~1.400/s. Caliente |
-| Impacto | `0x9a5e60` | Llamador único `0x9ed509` (`docs/jugador/vida.md`) |
+| Disparo del jugador | `0x9a5e60` | Una llamada por disparo (rdx = tirador, `[+0x514]==2`); llamador `0x9ed509` |
 | `IsInSafeZone` | `0x1daabd0` | `[ent+0x5d8] > 0` |
 | Entrada / salida de zona | `0x1e0b750` / `0x1e0e670` | Rellena la lista: `0x1e09040` |
 | Getter `myShouldIgnoreSafeZone` | `0x2831320` | Lee `arma+0xd6` |
