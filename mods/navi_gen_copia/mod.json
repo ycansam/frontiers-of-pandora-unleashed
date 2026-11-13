@@ -1,8 +1,0 @@
-{
-  "patches": [],
-  "files": {
-    "blue/game system data/juice/ai/npc/navi_gen_m_02.mnpc": "files/navi_gen_m_02.mnpc",
-    "blue/game system data/juice/ai/npc/navi_gen_f_02.mnpc": "files/navi_gen_f_02.mnpc"
-  },
-  "nota": "navi_gen_m_02/f_02 sustituidos por copia del guerrero Ash (nombre y uid del original, piel Na'vi original). Sin probar."
-}

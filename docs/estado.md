@@ -19,7 +19,7 @@ munición ilimitada y Na'vi hostiles.
 - **DLL `version.dll`** (`kit rt`): 4 parches activos de 9 (catálogo en `motor/parches-memoria.md`).
 - **Cargador `dbgcore.dll`** (modloader) con `afop_redirect.ini` vacío.
 - **Mods instalados:** `navi_hostiles`, `rifle_ammo`, `test_inventory`.
-- **Sin marcar y sin instalar:** `navi_gen_copia` (vacío), `health_x100` (desinstalado para ver el daño). El resto está marcado `inutil` (`kit mods`).
+- **Sin instalar:** `health_x100` (desinstalado para ver el daño). El resto está marcado `inutil` (`kit mods`).
 
 ## Qué falta
 1. Na'vi arqueros (`mods/navi-hostiles.md`). Instalado: vida, armadura, aturdimiento e inmortalidad de soldado RDA base +
