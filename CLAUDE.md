@@ -1,7 +1,6 @@
 # CLAUDE.md — avatar-fop-mod
 
-Modding de *Avatar: Frontiers of Pandora* (un jugador). Estructura y uso: `README.md`.
-Índice de la documentación: `docs/README.md`. Estado y pendientes: `docs/estado.md`.
+Modding de *Avatar: Frontiers of Pandora* (un jugador). Uso: `README.md`; índice: `docs/README.md`; estado y pendientes: `docs/estado.md`.
 
 ## Documentación obligatoria
 - Documenta **lo que hay en el juego** (qué es, cómo funciona, estado vigente), no lo que se hizo.
@@ -50,10 +49,12 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Estructura y uso: `READM
 | Buscar qué archivo controla algo | `docs/mapa/datos.md`, `docs/mapa/npc.md`, `docs/mapa/memoria.md` |
 | Cambiar la conducta o el combate de un NPC | `docs/npc/acciones.md` |
 | Animación, arma visible o postura de un NPC | `docs/npc/animaciones.md` |
-| Arco, flecha y campos de un arquero | `docs/npc/arquero-ash.md` |
-| Bandos, hostilidad, NPC dañable | `docs/npc/facciones.md` |
+| Arco, flecha y campos de un arquero (ficha Ash) | `docs/combate/arquero-ash.md` |
+| Puntería de un NPC | `docs/combate/punteria.md` |
+| Daño, vida, armadura y muerte de un NPC | `docs/combate/dano-y-vida.md` |
+| Bandos y hostilidad | `docs/npc/facciones.md` |
 | Crear, clonar o convertir un NPC; cierre al cargar | `docs/npc/datos.md` |
-| Tocar el mod `navi_hostiles` | `docs/npc/mod-navi-hostiles.md` |
+| Tocar el mod `navi_hostiles` | `docs/mods/navi-hostiles.md` |
 | Zonas seguras | `docs/jugador/zona-segura.md` |
 | Armas o munición del jugador | `docs/jugador/armas-y-municion.md` |
 | Vida o modo dios | `docs/jugador/vida.md` |

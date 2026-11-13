@@ -1,6 +1,6 @@
 # Mapa: NPC, IA, facciones y animación
 
-Una fila por elemento. `…` = `*/game system data/juice`. Mecanismos: `docs/npc/`.
+Una fila por elemento. `…` = `*/game system data/juice`. Mecanismos: `docs/npc/`, `docs/combate/`.
 
 | Elemento | Ruta / patrón | Formato | Qué controla | Se puede cambiar | Estado |
 |---|---|---|---|---|---|

@@ -42,6 +42,4 @@ de abrirlos.** Mod `dev_keys` (atajos): inútil, no responden.
 - Conclusión: el despachador existe, su ejecución está protegida; llamarlo a ciegas desde la DLL es
   arriesgado.
 
-## Por resolver
-Cómo se abre el menú o la consola en la versión comercial (tecla, bandera de arranque o ajuste) y cómo
-invocar un comando sin pasar por la región virtualizada.
+Pendiente (cómo abrir el menú o invocar un comando): `docs/estado.md`.

@@ -4,7 +4,7 @@ Un archivo = un tema del juego o del kit, con su estado vigente. Sin crónica.
 Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo comprueba junto con los enlaces).
 
 ## General
-- [estado.md](estado.md) — objetivos, qué está instalado y qué falta. Leer al empezar una sesión.
+- [estado.md](estado.md) — objetivos, qué está instalado y qué falta (todos los pendientes). Leer al empezar una sesión.
 - [metodo.md](metodo.md) — problema -> técnica que lo resolvió; mod o DLL; cómo medir. Leer cuando algo no responde.
 
 ## Mapa del juego (tabla de elementos: ruta, formato, qué controla, estado)
@@ -12,19 +12,24 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 - [mapa/npc.md](mapa/npc.md) — archivos de NPC, IA, facciones y animación.
 - [mapa/memoria.md](mapa/memoria.md) — campos de objetos en memoria y funciones de `afop.exe`.
 
-## NPC
+## NPC (mecanismos)
 - [npc/acciones.md](npc/acciones.md) — comportamiento e IA: árbol, módulos, perfiles, qué hace que ataque.
 - [npc/animaciones.md](npc/animaciones.md) — cadena de animación, sistemas, clips, arma y títere; cómo parchear.
-- [npc/arquero-ash.md](npc/arquero-ash.md) — campos del arquero Ash: `.mnpc`, arco, flecha, árbol; qué copia el mod.
-- [npc/punteria-y-dano.md](npc/punteria-y-dano.md) — puntería de NPC (perfiles, fallo del árbol) y daño de sus armas; vida del jugador.
-- [npc/facciones.md](npc/facciones.md) — bandos, tabla de relaciones, facción del jugador, inmortalidad.
+- [npc/facciones.md](npc/facciones.md) — bandos, tabla de relaciones, facción del jugador.
 - [npc/datos.md](npc/datos.md) — el `.mnpc`: bloques de campos, lista de verificación, reglas de carga, puestos.
-- [npc/mod-navi-hostiles.md](npc/mod-navi-hostiles.md) — receta vigente del mod (Na'vi arqueros) y pendientes.
+
+## Combate de NPC
+- [combate/punteria.md](combate/punteria.md) — perfiles de puntería y fallo propio del árbol.
+- [combate/dano-y-vida.md](combate/dano-y-vida.md) — daño y alcance del arma; vida, armadura, aturdimiento, inmortalidad y muerte.
+- [combate/arquero-ash.md](combate/arquero-ash.md) — ficha del arquero Ash: `.mnpc`, arco, flecha, árbol.
+
+## Mods (recetas vigentes)
+- [mods/navi-hostiles.md](mods/navi-hostiles.md) — mod `navi_hostiles` (Na'vi arqueros): qué cambia cada campo.
 
 ## Jugador
 - [jugador/zona-segura.md](jugador/zona-segura.md) — cómo funciona la zona segura y el parche que la anula.
 - [jugador/armas-y-municion.md](jugador/armas-y-municion.md) — armas modulares, munición como moneda, parches.
-- [jugador/vida.md](jugador/vida.md) — vida, modo dios: qué se sabe y qué no funciona.
+- [jugador/vida.md](jugador/vida.md) — vida del jugador, modo dios: qué se sabe y qué no funciona.
 
 ## Motor (`afop.exe`)
 - [motor/exe.md](motor/exe.md) — análisis del volcado, Frida, tabla de funciones (RVA).

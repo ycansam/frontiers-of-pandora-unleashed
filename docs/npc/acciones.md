@@ -7,7 +7,7 @@ Qué decide lo que hace un NPC. Campos del `.mnpc`: `docs/npc/datos.md`. Animaci
 |---|---|---|
 | Árbol de comportamiento | `myBehavior` (`.mbehavior`, BV2, nodos `BT:*`) | Decide moverse, `BT:UseTool` (disparar), esperar animación. El disparo es lógica: sale proyectil aunque no haya animación |
 | Módulos | `myBehaviorModules` (`.mbehaviormodules`) | `RDAModuleCombat/Alert/Reaction/Target/Cover…`, granadas, melé, actividades. Sin ellos no hay combate ni alerta |
-| Personalidad | `myPersonalityPackageFile` | `navi_base` solo define percepción; `ash_elite` es de soldado |
+| Personalidad | `myPersonalityPackageFile` | `navi_base` solo define percepción; `ash_elite` hereda `Navi_Base` y añade grupos de amenaza |
 | Amenaza | `myBaseThreatProfile`, `myActionThreatProfile` | Cómo puntúa objetivos (`RusherThreatProfile`, `RusherActionThreatProfile`) |
 | Foco | `myFocusProfile` | A dónde mira. Solo ataca si el perfil tiene punto `Hostile` |
 | Sensor / detección | `mySensorProfile` | `default_hostile_npc.juice` para hostiles |
@@ -34,7 +34,7 @@ Qué decide lo que hace un NPC. Campos del `.mnpc`: `docs/npc/datos.md`. Animaci
 ## Qué hace falta para que un civil ataque
 `IsHostile` ya da verdadero con las facciones en `Aggressive`; lo que bloquea es la falta de **módulos de
 combate y alerta**, de **perfil de foco con punto `Hostile`** y de **personalidad de soldado**. Con solo
-comportamiento, arma, LOD o personalidad no reaccionan. Receta completa: `docs/npc/mod-navi-hostiles.md`.
+comportamiento, arma, LOD o personalidad no reaccionan. Receta completa: `docs/mods/navi-hostiles.md`.
 - No poner `myIgnoreThreats TRUE` (es del jefe Ash; salta el sistema de amenazas del soldado).
 
 ## Medición en el motor (Frida, conteos, partida cargada)
@@ -52,3 +52,4 @@ Un mod de datos **sí cambia el árbol que corre el motor**. RVA y uso: `docs/mo
 - Parchear `AgentIsHostile`, `ClearHostileTarget` o `SetAlertLevel` en memoria.
 - Nodos de aparición de guion (`SpawnNPCNode` y similares): no se ejecutan para los puestos de aldea.
 - Zona segura: no es lo que impide que los civiles ataquen (ver `docs/jugador/zona-segura.md`).
+- Todo humano (`animdata_human`, `human_infantry_flanker`, fusil RDA) sobre un Na'vi: arranca, pero dejan de atacar.

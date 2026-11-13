@@ -42,7 +42,7 @@ Cadena del soldado Ash: `default_npc > human_base > … > rda_soldier_grunt > as
 ## Puestos de población (aparición)
 - Los Na'vi de aldea son entidades de capa `LandmarkNPCSlot` (`resource` = `.mnpc`) atadas a huecos
   `type = "CAP"` con `.mcapscript`. 596 capas; Árbol Madre = 49 capas (`Hometree` en la ruta), 140 puestos,
-  21 tipos (sobre todo `navi_gen_m_02` / `f_02`). 87 hijos de `navi_base` fijan su propio `myBehavior`.
+  21 tipos (sobre todo `navi_gen_m_02` / `f_02`). 86 hijos de `navi_base` fijan su propio `myBehavior`.
 - **El juego no pide `layerdata.mlayer` como archivo suelto**: cambiar `resource` no llega a la partida.
 - Son agentes «ligeros» / virtuales (`mySwitchToLightweightNPC` en los módulos de actividades).
 - El `.mnpc` se pide por ruta muchas veces: es carga de definiciones, no creación de instancia.

@@ -30,7 +30,7 @@ Ante un bloqueo parecido, aplica la misma idea antes de variar campos.
 - Un cambio = una hipótesis; probar de uno en uno. Si hay que preguntar al usuario, pedir tres
   observaciones fijas: movimiento, arma visible / de dónde sale el disparo, comportamiento.
 - Medir en el menú da ceros: siempre con la partida cargada (60-90 s tras arrancar; entra sola).
-- Respaldo por variante (`%TEMP%\<mod>_vNN.json`); dejar instalada la última que funciona.
+- La historia de variantes la guarda git; dejar instalada la última que funciona.
 - No barrer la memoria viva ni extraer en masa: índice (`kit indice`), volcado (`tools/exe.py`),
   extracción puntual (`kit get`).
 - Antes de programar un extractor, buscar si ya existe para el juego, el motor o el formato.

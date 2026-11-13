@@ -38,5 +38,5 @@ Valen para el arma en mano y permiten disparar con 0 balas.
   llamadas con Frida para saber cuál usa el juego (`docs/motor/exe.md`).
 
 ## Otros mods del jugador
-- `health_x100`: `stat_core_base_tier1_health_gear.mstat` x100 (vida de equipo). Instalado.
+- `health_x100` (vida de equipo): `docs/jugador/vida.md`.
 - `test_inventory`: 59 parches de prueba de inventario. Instalado.

@@ -49,3 +49,13 @@ Están en disco: datos, comportamientos, `.manimsysbin`, clips `.anim` (también
 - No se pueden añadir estados ni capas: la cola de BV2 no está descifrada del todo (`docs/formatos/bv2.md`).
 - Limitar el cambio a un cuerpo: `replace_string` del `filename`/`assetname` del `prefab:AnimSys` en su
   grafo de personaje, en vez de sustituir el `.manimsysbin` compartido.
+
+## No funciona
+| Combinación | Resultado |
+|---|---|
+| Planificador del Ash sobre el animsys civil | Teletransportes: pide estados inexistentes (`StartStrafeLope`, `HeavyFlinch`…) |
+| Planificador del jefe (`animdata_navi_ash_beast_master`) | Estatuas |
+| Planificador del compañero (`animdata_navi_companion`) | Algunos corren muy rápido |
+| Planificador civil + receta de combate | Movimiento normal y atacan; sin posturas de arquero |
+| Arma del Ash con malla DLC3 (fusil, fusil del jefe) | Invisible; sin animación de disparo |
+| Arco con grafo base `wpn_npc_rnf_longbow_01` | Visible, mal colocado, sin tensar (animsys del jugador, sin títere) |

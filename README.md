@@ -48,6 +48,6 @@ tocan los originales; no se versionan ni copian archivos del juego.
 | `tools/` | `kit.py` (consola), `creationkit/` (paquete), `exe.py` (análisis del exe), `fop-extract`, `oodle-shim`, `check_docs.py` |
 | `mods/` | Un mod por carpeta: `mod.json` (+ `files/`, `out/` sin versionar) |
 | `runtime/` | Parches de memoria: `patches.json`, `funciones.json`, `dll/afopkit.c`, `historial.md` (automático) |
-| `docs/` | Documentación por tema: `mapa/`, `npc/`, `jugador/`, `motor/`, `formatos/`, `herramientas/`, `juegos/` |
+| `docs/` | Documentación por tema: `mapa/`, `npc/`, `combate/`, `mods/`, `jugador/`, `motor/`, `formatos/`, `herramientas/`, `juegos/` |
 | `work/` | Datos locales: clave, extracciones, índice, volcado (ignorado) |
 | `_descargas/` | Código de terceros revisado (ignorado) |

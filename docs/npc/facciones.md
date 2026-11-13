@@ -1,4 +1,4 @@
-# NPC: facciones, relaciones y vulnerabilidad
+# NPC: facciones y relaciones
 
 ## Tabla de relaciones
 - `blue/…/faction/factionrelationtable.juice` (binjuice, única copia) + `factions.juice`; se lee al arrancar.
@@ -21,37 +21,14 @@
 - `myDefaultFaction = PlayerFaction` hace «amistoso» a un NPC: lo llevan `rda_*_no_aggro` (soldado,
   ampsuit, general, villano) y las monturas `mq330_wildlife_banshee_mount_trytobond_*`.
 - Uso: `RDAFaction` 502 archivos (incluidos los Ash del DLC3), `NaviFaction` 84.
-- En memoria: `[agente+0x488]` = facción; `+0x25` = es la del jugador; relación en `+0x30`, hostil si >= 3.
 - Nodos y variables: `BT:AgentIsHostileNode`, `Blue:SetFaction`, `RClient_LocalPlayerAgentIsHostile`,
-  `RClient_LocalPlayerPlayerIsHostileToAgent`.
+  `RClient_LocalPlayerPlayerIsHostileToAgent`. Memoria y funciones (`[agente+0x488]`, `IsHostile`):
+  `docs/mapa/memoria.md`, `docs/motor/exe.md`.
 
 ## Na'vi como enemigos (por datos)
 1. Celdas `Navi->Player` y `Player->Navi` en `Aggressive`: salen como enemigos en el mapa (probado).
-2. Que el jugador pueda apuntarles: `myTargetableDataUID 09D2C6895E8C74D700004988A27B98A5` y un
-   `myHitbox`; sin ellos sale la X de «no puedes dañar».
-3. Que ataquen exige comportamiento: `docs/npc/acciones.md`.
-
-## Daño recibido, aturdimiento e inmortalidad (campos del `.mnpc`)
-- `myDefaultImmortalityStatus` (`VirtualAgentImmortalityStatus`): `Unprotected`, `Protected`,
-  `Protected_NoDowned`, `Immune`. Defecto del esquema `Unprotected` (soldados RDA: mueren); `navi_base`
-  `Immune`; Ash y jefes `Protected_NoDowned`: a 0 de vida no mueren, quedan de rodillas en bucle
-  (`ash_downed_kneeled_cycle_01`, animsys del Ash) esperando el remate del jugador
-  (`tppl_ash_player_st_finisher_*`, `myFinisherGameplayTargetType AshElite`) y siguen en el radar (probado).
-  Nodos de guion `VirtualAgentSetImmortalityStatus`: solo en misiones.
-- `myHitbox`: defecto del esquema `playerHitboxStates.juice` (tamaño Na'vi, partes `Player_*`);
-  `npchitboxstates.juice` (humano, cabeza a 1,65 m); `dlc3/…/ash_elite_base_hitboxstates.juice` (tamaño
-  Na'vi, sin partes). El juego carga todos los `agentcollision/*hitboxstates.juice` al arrancar.
-- `myArmorType` (enum, defecto `NONE`): fila de `blue/gameplay/armor/armorsettings.juice`
-  (multiplicadores por perforación y tipo de daño). Soldado `RDA_Flesh`; Ash `RDA_AshNavi_Grunts`.
-- Aturdimiento: `myStaggerGaugeTypeName` (defecto `DefaultStaggerGauge`), `myHitReactionAnimTiming`
-  (250), `myStaggerShouldTriggerHardInterrupt` (interrumpe la acción en curso), cooldowns de stagger y
-  `HeavyFlinch`. Muerte: `myIsClientDrivenOnDeath` (defecto `FALSE`; soldado `TRUE`), `myFullRagdollOnDeath`
-  (defecto `TRUE`, ragdoll dinámico; soldado y Ash `FALSE`: lo controla el animsys), `myRagdollInducingDamageTypes`.
-- `myArchetype`: `NPCA_Navi` tiene `myLegacyArchetype Civilian`; `NPCA_Ash_Navi` y `NPCA_Soldier`,
-  `Grunt` (`…/ai/archetypes/npcarchetypes.juice`). Efecto en el daño sin comprobar.
-- `myIncomingDamageBalanceConfig`: multiplica el daño entre NPC según el arquetipo del atacante
-  (`blue/gameplay/incomingdamagebalanceconfig/`); no afecta al jugador.
-- Receta probada en el mod y su estado: `docs/npc/mod-navi-hostiles.md`.
+2. Que el jugador pueda apuntarles y reciban daño: `docs/combate/dano-y-vida.md`.
+3. Que ataquen exige comportamiento: `docs/npc/acciones.md`. Receta: `docs/mods/navi-hostiles.md`.
 
 ## No funciona
 - Solo relaciones de facción: los Na'vi no cambian de conducta (mod `transfusion_rda`, inútil).
