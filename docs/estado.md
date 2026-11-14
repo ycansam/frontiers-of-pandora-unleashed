@@ -38,6 +38,16 @@ munición ilimitada y Na'vi hostiles.
 5. BV2: descifrar UID y referencias entre nodos de la cola para poder añadir estados o nodos.
 6. Avatar: The Game: lector de `.xbg` y paquetes de idioma (`juegos/avatar-the-game.md`).
 
+7. Jugador como soldado RDA (`mods/jugador_humano`: solo velocidad y cápsula; la altura de cámara de 1ª persona no cambia por datos).
+   Cambiar solo la malla del cuerpo (`gear/p_body_01_f`) cuelga la carga al 18 %. Vía elegida: animsys propio de RDA para el
+   jugador, copiando animaciones de los NPC RDA (`rda_animsystem`, esqueleto `hmn_body_01_m`; sin cola ni pelo) y cambiando
+   rig, reflex, esqueleto y piezas a la vez. Alternativa: escalar el cuerpo con DLL (`jugador/vida.md`, `mapa/memoria.md`).
+
+## Jugador RDA, en curso (2026-11-14)
+- Descubierto: el rig del jugador (`p_body_01_m_rig`) carga la partida con el esqueleto y el reflex humanos (medido en `modloader_log`); los clips `.anim` se enlazan por nombre de hueso y guardan las longitudes de hueso como float sin comprimir (ACL), y la cámara de 1ª persona sigue el hueso `CameraMarker` del esqueleto de 3ª persona.
+- Ahora: `tools/gen_jugador_rda.py` reescribe los ~1.200 clips `tpp*` del jugador con proporciones humanas (mismos estados y animsys), renombra la pista de cámara a un nodo del esqueleto humano y cambia las mallas del cuerpo por las del soldado.
+- Medido: todas las variantes arrancan y el log avanza, pero `kit probar` no abre la partida; con el mod completo el usuario ve «Continuar» atascado. Instalado: solo clips + rig + animsys (`--sin cuerpo,cabeza,pelo,equipo,hitbox,camara3`). Sigue: bisecar con «Continuar» (`mods/jugador-rda.md`). Tablas: `mapa/jugador.md`, `mapa/jugador-rig.md`.
+
 ## Limitaciones conocidas
 - No se añaden tipos de contenido que el juego no tenga.
 - El usuario no tiene el DLC3: faltan sus mallas y texturas; datos, animsys y clips sí cargan.

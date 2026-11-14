@@ -10,6 +10,8 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 ## Mapa del juego (tabla de elementos: ruta, formato, qué controla, estado)
 - [mapa/datos.md](mapa/datos.md) — paquetes, objetos, textos, misiones, guiones, arte, audio.
 - [mapa/npc.md](mapa/npc.md) — archivos de NPC, IA, facciones y animación.
+- [mapa/jugador.md](mapa/jugador.md) — grafos, animsys, reflex y controlador del jugador; equivalentes del soldado RDA.
+- [mapa/jugador-rig.md](mapa/jugador-rig.md) — esqueletos, huesos, longitudes y familias de clips (jugador y RDA).
 - [mapa/memoria.md](mapa/memoria.md) — campos de objetos en memoria y funciones de `afop.exe`.
 
 ## NPC (mecanismos)
@@ -25,8 +27,10 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 
 ## Mods (recetas vigentes)
 - [mods/navi-hostiles.md](mods/navi-hostiles.md) — mod `navi_hostiles` (Na'vi arqueros): qué cambia cada campo.
+- [mods/jugador-rda.md](mods/jugador-rda.md) — mods `jugador_rda` y `jugador_humano` (jugador como soldado RDA): qué cambia cada bloque.
 
 ## Jugador
+- [jugador/modelo.md](jugador/modelo.md) — cómo se monta el cuerpo del jugador: rig, piezas, animsys, cámara, cápsula e hitbox.
 - [jugador/zona-segura.md](jugador/zona-segura.md) — cómo funciona la zona segura y el parche que la anula.
 - [jugador/armas-y-municion.md](jugador/armas-y-municion.md) — armas modulares, munición como moneda, parches.
 - [jugador/vida.md](jugador/vida.md) — vida del jugador, modo dios: qué se sabe y qué no funciona.
@@ -40,6 +44,7 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 - [formatos/paquetes.md](formatos/paquetes.md) — SDF, clave, Galanthus, extractor, modloader y `[OVERRIDE]`.
 - [formatos/juice.md](formatos/juice.md) — Juice de texto, binjuice, capas Lua y variables de pizarra.
 - [formatos/bv2.md](formatos/bv2.md) — binario BV2: cabecera, cadenas, cola, qué se puede editar.
+- [formatos/anim.md](formatos/anim.md) — clip `.anim` (ACL: constantes y rangos editables) y nodos del `.mmb`.
 - [formatos/otros.md](formatos/otros.md) — localización (`.locpackbin`) y resto de binarios.
 
 ## Herramientas

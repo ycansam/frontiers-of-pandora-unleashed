@@ -1,0 +1,49 @@
+{
+ "nota": "Velocidad y capsula de humano; rig y mallas del jugador intactos",
+ "patches": [
+  {
+   "asset": "blue/game system data/juice/controller/controllersettings.juice",
+   "ops": [
+    {
+     "op": "set",
+     "key": "myStandHeight",
+     "value": "1.85"
+    },
+    {
+     "op": "set",
+     "key": "myCrouchHeight",
+     "value": "1.0"
+    },
+    {
+     "op": "set",
+     "key": "myCharacterRadius",
+     "value": "0.3"
+    },
+    {
+     "op": "scale",
+     "key": "mySpeed",
+     "factor": 0.7,
+     "scope": [
+      "myOnGroundWalkMovementSpeedSettings"
+     ]
+    },
+    {
+     "op": "scale",
+     "key": "mySpeed",
+     "factor": 0.7,
+     "scope": [
+      "myOnGroundFastSprintMovementSpeedSettings"
+     ]
+    },
+    {
+     "op": "scale",
+     "key": "mySpeed",
+     "factor": 0.7,
+     "scope": [
+      "myOnGroundSlowSprintMovementSpeedSettings"
+     ]
+    }
+   ]
+  }
+ ]
+}
