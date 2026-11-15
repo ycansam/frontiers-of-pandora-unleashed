@@ -46,8 +46,8 @@ def _world_y(skel: dict, name: str) -> float:
 class Retargeter:
     """Pasa un clip del esqueleto Na'vi a proporciones humanas sin tocar las rotaciones."""
 
-    def __init__(self, navi: dict, human: dict):
-        self.navi, self.human = navi, human
+    def __init__(self, navi: dict, human: dict, keep_names: bool = False):
+        self.navi, self.human, self.keep_names = navi, human, keep_names
         self.k = human["C_pelvis"][0][1] / navi["C_pelvis"][0][1]
         self.cam = (_world_y(human, "C_head") + EYE_ABOVE_HEAD) / navi[CAMERA_BONE][0][1]
 
@@ -88,7 +88,7 @@ class Retargeter:
                 stats["exact"] += 1
             else:
                 stats["scaled" if self._scale(clip, track, self._ratio(name)) else "skipped"] += 1
-        stats["camera"] = rename_camera(clip, self.human)
+        stats["camera"] = "navi" if self.keep_names else rename_camera(clip, self.human)
         return stats
 
 
@@ -121,7 +121,7 @@ def rename_camera(clip: A.Clip, human: dict) -> str:
 def clip_ops_and_files(navi: dict, human: dict) -> tuple[list[dict], dict, dict]:
     strings = bv2.strings((ORIG / TP_ANIMSYS).read_bytes())
     shared = {s.lower() for s in bv2.strings((ORIG / ASH_ANIMSYS).read_bytes()) if s.lower().endswith(".anim")}
-    rt, files, report = Retargeter(navi, human), {}, {"ok": 0, "otro_rig": 0, "falta": 0, "compartido": 0,
+    rt, files, report = Retargeter(navi, human, "--navi" in sys.argv), {}, {"ok": 0, "otro_rig": 0, "falta": 0, "compartido": 0,
                                                        "error": 0, "camara_ok": 0, "camara_sin_hueco": 0, "pista_sin_rango": 0}
     out_dir = MOD / "files" / "anim"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -401,6 +401,14 @@ def main() -> int:
     }
     equipment, gear_report = equipment_patches()
     spec["patches"] += equipment
+    if "--navi" in sys.argv:   # rig y animsys Na'vi intactos
+        spec["patches"] = [p for p in spec["patches"] if not p["asset"].endswith("p_body_01_m_rig.mgraphobject")
+                           and p["asset"] != TP_ANIMSYS]
+    if "--invisible" in sys.argv:   # cuerpo Na'vi invisible: solo cambia los shaders
+        for p in spec["patches"]:
+            if p["asset"].rsplit("/", 1)[-1] in ("p_body_01_f.mgraphobject", "p_body_01_m.mgraphobject"):
+                p["ops"] = [rs("blue/shaders/px_character_skin_player.mshader", "blue/shaders/px_invisible.mshader"),
+                            rs("blue/shaders/px_hair2_3color_tousle.mshader", "blue/shaders/px_invisible.mshader")]
     report.update(gear_report, cabezas=len(head_patches()))
     skip = set(sys.argv[sys.argv.index("--sin") + 1].split(",")) if "--sin" in sys.argv else set()
     if skip:   # variantes de prueba: quitar un bloque para localizar el que cuelga la carga
@@ -426,11 +434,12 @@ def main() -> int:
                 n = p["asset"].rsplit("/", 1)[-1]
                 if n.startswith("p_body_01_") and "rig" not in n:
                     p["ops"] = [o for o in p["ops"] if not o["old"].endswith((".mshader", ".dds"))]
-        if "cabeza" in skip:
-            rig_ops = spec["patches"][0]["ops"]
-            spec["patches"][0]["ops"] = [o for o in rig_ops if "head" not in o["new"].lower() and "rlcdc" not in o["new"]]
-        if "reflex" in skip:
-            rig = spec["patches"][0]
+        rigs = [p for p in spec["patches"] if p["asset"].endswith("p_body_01_m_rig.mgraphobject")]
+        if "cabeza" in skip and rigs:
+            rig_ops = rigs[0]["ops"]
+            rigs[0]["ops"] = [o for o in rig_ops if "head" not in o["new"].lower() and "rlcdc" not in o["new"]]
+        if "reflex" in skip and rigs:
+            rig = rigs[0]
             rig["ops"] = [o for o in rig["ops"] if "Human_Reflex" not in o["new"]]
         if "hitbox" in skip:
             files.pop(HITBOX, None)

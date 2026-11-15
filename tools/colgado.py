@@ -377,13 +377,93 @@ def cmd_ahora(args):
         k32.CloseHandle(h)
     infos.sort(key=lambda t: (t["kind"] != "bloqueado", not t["afop"], t["tid"]))
     now = datetime.now()
-    out = WORK / f"colgado_{now:%Y%m%d_%H%M%S}.txt"
+    tag = f"{args.etiqueta}_" if getattr(args, "etiqueta", "") else ""
+    out = WORK / f"colgado_{tag}{now:%Y%m%d_%H%M%S}.txt"
     lines = [f"pid={pid} base={args.proc}@0x{mods.main_base():x} hora={now:%Y-%m-%d %H:%M:%S} hilos={len(tids)}", ""]
     lines += [format_thread(t) + "\n" for t in infos]
     lines += ["== cola modloader_log.txt (40)"] + tail_log()
     out.write_text("\n".join(lines), encoding="utf-8")
     k32.CloseHandle(hproc)
     print(f"Captura: {out}")
+    return 0
+
+
+# ---------- marcas / serie / comparar ----------
+MARCAS = ["p_body_01_m_rig", "player_third_person_animsystem", r"gear/p_body_01_f\.mgraphobject",
+          r"(p_head_\d+_[fm]|hmn_head_\d+_[fm])\.mdna", r"(player_third_person|human)_reflex\.mreflex",
+          "player_first_person_reflex", r"g_res_waist_base_01_f_reflex|rnf_songcord_01\.mreflex"]
+
+
+def cmd_marcas(args):
+    lines = Path(args.log).read_text(encoding="utf-8", errors="replace").splitlines()
+    rows = [(int(m.group(1)), m.group(3)) for m in map(LOG_RE.match, lines) if m]
+    fp = next((t for t, p in rows if re.search("player_first_person_animsystem", p, re.I)), None)
+    seen = []
+    for pat in MARCAS:
+        rx, hit = re.compile(pat, re.I), None
+        for t, p in rows:
+            if rx.search(p):
+                if pat == MARCAS[4] and fp is not None and t > fp + 15000:
+                    break
+                hit = t
+                break
+        print(f"{pat}: " + (f"t={hit}" if hit is not None else "NO"))
+        if hit is not None:
+            seen.append((hit, pat))
+    print("baked_maps layers: %d" % sum(bool(re.search(r"baked_maps/.+/layers/", p)) for _, p in rows))
+    if any("first_person_reflex" in pat for _, pat in seen):
+        print("LISTO")
+    else:
+        last = max(seen)[1] if seen else "(nada)"
+        names = {MARCAS[4]: "human_reflex" if any("human_reflex" in p.lower() for _, p in rows) else "reflex_tercera"}
+        print("ATASCADO tras " + names.get(last, last))
+    return 0
+
+
+def log_has(text):
+    try:
+        return text.lower() in LOG.read_text(encoding="utf-8", errors="replace").lower()
+    except OSError:
+        return False
+
+
+def cmd_serie(args):
+    print(f"Esperando '{args.desde}' en el log...")
+    while not log_has(args.desde):
+        time.sleep(1)
+    end = time.time() + args.durante
+    while time.time() < end:
+        cmd_ahora(argparse.Namespace(proc="afop.exe", muestras=20, intervalo=0.1, suspender=False, etiqueta=args.etiqueta))
+        time.sleep(max(0, args.cada - 2))
+    return 0
+
+
+def _blocks(path):
+    out, cur = {}, None
+    for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("== hilo"):
+            m = re.match(r'== hilo \d+ "(.*?)" inicio=(\S+)', line)
+            cur = (m.group(1), m.group(2)) if m else None
+            if cur:
+                out.setdefault(cur, []).append([])
+        elif line.startswith("== cola"):
+            cur = None
+        elif cur and line.startswith("   ") and "afop" in line.lower() and not line.startswith("   RIP"):
+            out[cur][-1].append(line.strip())
+    return {k: sorted(tuple(x) for x in v) for k, v in out.items()}
+
+
+def cmd_comparar(args):
+    a, b = _blocks(args.a), _blocks(args.b)
+    n = 0
+    for k in sorted(set(a) | set(b)):
+        if a.get(k) != b.get(k):
+            n += 1
+            print(f'== "{k[0]}" inicio={k[1]}')
+            for tag, d in (("A", a), ("B", b)):
+                for fr in d.get(k, [()]):
+                    print(f"  {tag}: " + (" < ".join(fr[:4]) or "(sin marcos afop)"))
+    print(f"{n} grupos distintos")
     return 0
 
 
@@ -460,7 +540,21 @@ def build_parser():
     a.add_argument("--muestras", type=int, default=20)
     a.add_argument("--intervalo", type=float, default=0.1)
     a.add_argument("--suspender", action="store_true")
+    a.add_argument("--etiqueta", default="")
     a.set_defaults(fn=cmd_ahora)
+    m = sub.add_parser("marcas", help="marcadores de carga en el log")
+    m.add_argument("--log", default=str(LOG))
+    m.set_defaults(fn=cmd_marcas)
+    se = sub.add_parser("serie", help="capturas periodicas desde que aparece un texto en el log")
+    se.add_argument("--cada", type=int, default=10)
+    se.add_argument("--durante", type=int, default=60)
+    se.add_argument("--desde", default="player_third_person_animsystem")
+    se.add_argument("--etiqueta", default="serie")
+    se.set_defaults(fn=cmd_serie)
+    c = sub.add_parser("comparar", help="hilos con marcos de afop distintos entre dos capturas")
+    c.add_argument("a")
+    c.add_argument("b")
+    c.set_defaults(fn=cmd_comparar)
     v = sub.add_parser("vigilar", help="captura automatica si el log se queda quieto")
     v.add_argument("--quieto", type=int, default=20)
     v.add_argument("--max", type=int, default=3)

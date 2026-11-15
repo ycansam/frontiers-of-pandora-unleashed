@@ -20,7 +20,7 @@ Mecanismo: `docs/jugador/modelo.md`. `jugador_rda` lo genera `python -I tools\ge
 Con el mod completo «Continuar» se quedaba en la carga. Variantes (`--sin`), siempre `gen` -> `kit build` -> `kit install`:
 V1 `clips,animsys,cuerpo,cabeza,pelo,equipo,hitbox,camara3`; V2 `clips,cuerpo,cabeza,pelo,equipo,hitbox,camara3`;
 V3 `cuerpo,cabeza,pelo,equipo,hitbox,camara3`; V4 `cabeza,pelo,equipo,hitbox,camara3`; V5 `pelo,equipo,hitbox,camara3`;
-V6 `equipo,hitbox,camara3`; V7 `hitbox,camara3`; V8 sin `--sin`. V1 y V2 cargan la partida (medido); V8 se queda al 18 %.
+V6 `equipo,hitbox,camara3`; V7 `hitbox,camara3`; V8 sin `--sin`. V8 se queda al 18 %. Corrección: de V1/V2 solo se midió el log hasta el reflex, sin verificar que cargaran la partida.
 El jugador es una chica: la cabeza es `hmn_head_01_f` (el log de V8 no abría ningún `.mdna` de cabeza del jugador). El torso f RDA
 (`g_rda_tro_upperbody_02_f.mmb`) solo tiene `Body`, `Vest_Mesh`, `Accesories` (sin `Body_mesh`): se sigue con el torso `_m`.
 Variantes de aislamiento (siempre gen -> build -> install): P1 `--sin cuerpo,cabeza,pelo,equipo` (si no carga, `--sin clips,cuerpo,cabeza,pelo,equipo`);
@@ -30,3 +30,9 @@ Secuencia de aislamiento del cuelgue al 18 % (P2 cuelga; el hilo principal sonde
 -> si carga, P2a `--sin cabeza,pelo,equipo,cuerpo_mat` (`cuerpo_mat` deja la malla del cuerpo y quita `.mshader`/`.dds`):
 carga = el material del cuerpo es el culpable, cuelga = la malla. Después, shader frente a texturas.
 Si P1 cuelga, el culpable es clips/hitbox/camara3: probar `--sin clips,cuerpo,cabeza,pelo,equipo` y `--sin hitbox,camara3,cuerpo,cabeza,pelo,equipo`.
+Idea N (rig/animsys Na'vi intactos, clips con proporciones humanas, cuerpo Na'vi invisible, RDA encima): todo cambio del rig del
+jugador dejaba «Continuar» al 18 %. `--navi` quita los parches del rig y del animsys y deja los nombres de hueso Na'vi
+(`camara_ok` 0); `--invisible` deja en `p_body_01_{f,m}` solo los shaders `px_invisible.mshader`. Variantes (gen -> build -> install):
+N1 `--navi --invisible --sin cabeza,pelo,equipo` (instalada); N2 `--navi --sin cabeza,pelo,equipo`; N3 `--navi --sin cabeza,pelo,equipo,cuerpo_mat`
+(N2 y N3 generan sin error). Veredicto de carga sin arrancar nada: `python -I tools\colgado.py marcas [--log RUTA]` (LISTO / ATASCADO tras X);
+`serie` y `comparar` para capturas de hilos.
