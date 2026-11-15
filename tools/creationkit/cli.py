@@ -84,6 +84,10 @@ def _parser() -> argparse.ArgumentParser:
     probe.add_argument("mod")
     probe.add_argument("--espera", type=int, default=90, help="segundos a esperar (90)")
     probe.add_argument("--sin", default="", help="omite operaciones por clave u op (p. ej. myPrimaryTool,insert_field) para localizar un fallo")
+    probe.add_argument("--cargar", action="store_true", help="tras arrancar, pulsa Continuar y dice si la carga termina")
+    cont = sub.add_parser("continuar", help="cierra el juego, lo lanza, pulsa Continuar y dice si la carga terminó")
+    cont.add_argument("--sin-lanzar", action="store_true", help="usa el juego ya abierto en el menú")
+    cont.add_argument("--vigilar", type=int, default=150, help="segundos vigilando la carga (150)")
     sub.add_parser("status", help="mods instalados")
     runtime_cli.add_parser(sub)
     indice_cli.add_parser(sub)
@@ -246,7 +250,13 @@ def main() -> int:
         elif args.cmd == "probar":
             from .probar import probar
             skip = {s for s in args.sin.split(",") if s}
-            return 0 if probar(cfg, mods, args.mod, args.espera, skip or None) else 2
+            return 0 if probar(cfg, mods, args.mod, args.espera, skip or None, args.cargar) else 2
+        elif args.cmd == "continuar":
+            from .continuar import cargar
+            from .probar import _stop_game
+            if not args.sin_lanzar:
+                _stop_game()
+            return 0 if cargar(cfg, not args.sin_lanzar, vigilar=args.vigilar)["estado"] == "TERMINO" else 2
         elif args.cmd == "indice":
             return indice_cli.run(cfg, args)
         elif args.cmd == "fn":

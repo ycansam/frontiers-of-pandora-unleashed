@@ -12,7 +12,7 @@ Mecanismo: `docs/jugador/modelo.md`. `jugador_rda` lo genera `python -I tools\ge
 | animsys | animsys de 3ª persona: `CameraMarker` -> `Do_Not_Delete` y solver IK humano | solo con `Do_Not_Delete`, carga la partida (medido); con solver humano, sin medir |
 | cuerpo | `p_body_01_{f,m}`: mallas del tronco RDA (`Body_mesh`, `Vest_Mesh`, `Accesories`) | clips + rig medido hasta V3 sin colgar; cuerpo sin medir |
 | hitbox, camara3 | `playerhitboxstates.juice` y `camerapresetsettings.juice` escalados al factor 0,635 | arrancan (`[OVERRIDE]` visto) |
-| cabeza | `p_head_NN`: cabeza humana + facial humano en el rig | arranca (`[OVERRIDE]` de `p_head_01_f`) |
+| cabeza | `p_head_NN`: cabeza humana FEMENINA (`hmn_head_01_f`) + facial humano en el rig; ni el rig ni `p_head_NN` citan un `.mdna` (el `.mdna` hermano de la malla lo abre el motor) | arranca; carga sin medir |
 | pelo, equipo | grafos de equipo por ranura (mallas `Body_mesh`/`Vest_Mesh`): `_torso_`/`_arm_` -> torso RDA, `_legs_`/`_waist_`/resto -> piernas RDA, `_hair_`/`_head_` -> `hmn_hair_04`; `equipo_parcial` quita el resto | arranca; carga de partida no confirmada |
 | `jugador_humano` | `controllersettings.juice`: cápsula y velocidad humanas | instalado |
 
@@ -20,5 +20,9 @@ Mecanismo: `docs/jugador/modelo.md`. `jugador_rda` lo genera `python -I tools\ge
 Con el mod completo «Continuar» se quedaba en la carga. Variantes (`--sin`), siempre `gen` -> `kit build` -> `kit install`:
 V1 `clips,animsys,cuerpo,cabeza,pelo,equipo,hitbox,camara3`; V2 `clips,cuerpo,cabeza,pelo,equipo,hitbox,camara3`;
 V3 `cuerpo,cabeza,pelo,equipo,hitbox,camara3`; V4 `cabeza,pelo,equipo,hitbox,camara3`; V5 `pelo,equipo,hitbox,camara3`;
-V6 `equipo,hitbox,camara3`; V7 `hitbox,camara3`; V8 sin `--sin`. V1 y V2 cargan la partida (medido).
+V6 `equipo,hitbox,camara3`; V7 `hitbox,camara3`; V8 sin `--sin`. V1 y V2 cargan la partida (medido); V8 se queda al 18 %.
+El jugador es una chica: la cabeza es `hmn_head_01_f` (el log de V8 no abría ningún `.mdna` de cabeza del jugador). El torso f RDA
+(`g_rda_tro_upperbody_02_f.mmb`) solo tiene `Body`, `Vest_Mesh`, `Accesories` (sin `Body_mesh`): se sigue con el torso `_m`.
+Variantes de aislamiento (siempre gen -> build -> install): P1 `--sin cuerpo,cabeza,pelo,equipo` (si no carga, `--sin clips,cuerpo,cabeza,pelo,equipo`);
+P2 `--sin cabeza,pelo,equipo` (+cuerpo); P3 `--sin cabeza` (+pelo y equipo; si no carga, `--sin cabeza,equipo`); P4 sin `--sin` (cabeza f).
 Comprobación sin arrancar: `python -I tools\check_jugador_rda.py` (mallas, huesos, clips, animsys, ragdoll, cabeza).

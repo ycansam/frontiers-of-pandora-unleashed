@@ -45,7 +45,8 @@ def _tail(path: Path, count: int) -> list[str]:
     return [x[:140] for x in lines[-count:]]
 
 
-def probar(config: Config, mods: ModManager, name: str, wait: int = 90, skip: set[str] | None = None) -> bool:
+def probar(config: Config, mods: ModManager, name: str, wait: int = 90, skip: set[str] | None = None,
+           cargar: bool = False) -> bool:
     """True si el juego sigue vivo tras `wait` segundos."""
     log = get()
     was_installed = name in mods.status()
@@ -55,6 +56,9 @@ def probar(config: Config, mods: ModManager, name: str, wait: int = 90, skip: se
         _stop_game()
         mods.install(target)
         subprocess.run(["cmd", "/c", "start", "", STEAM_URL], capture_output=True)
+        if cargar:  # lanza, pulsa Continuar y juzga la carga real
+            from .continuar import cargar as cargar_partida
+            return cargar_partida(config, lanzar=False)["estado"] == "TERMINO"
         start, seen, gone = time.time(), None, None
         while time.time() - start < wait:
             if game_running():

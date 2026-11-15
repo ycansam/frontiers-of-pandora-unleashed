@@ -25,7 +25,7 @@ TP = "baked_animsys/blue/animation/player_third_person_animsystem.manimsysbin"
 RIGS = "blue/baked/animation/rigs/"
 SKIN_MMBS = [ART + "gear/npc/rda/trooper/upperbody/g_rda_tro_upperbody_02/g_rda_tro_upperbody_02_m.mmb",
              ART + "gear/npc/rda/trooper/lowerbody/g_rda_tro_lowerbody_02/g_rda_tro_lowerbody_02_m.mmb",
-             ART + "npc/human/head/male/hmn_head_01_m/hmn_head_01_m.mmb",
+             ART + "npc/human/head/female/hmn_head_01_f/hmn_head_01_f.mmb",
              ART + "npc/human/hair/hmn_hair_04/hmn_hair_04.mmb",
              ART + "npc/rnf/default/body/male/rnf_body_01_m/rnf_body_01_m.mmb",
              ART + "npc/rnf/default/body/female/rnf_body_01_f/rnf_body_01_f.mmb"]

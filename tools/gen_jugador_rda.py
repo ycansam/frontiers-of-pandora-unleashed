@@ -184,9 +184,9 @@ def graph_patches() -> list[dict]:
         tex = f"blue/baked/characterart/Player/body/{'female' if sex == 'f' else 'male'}/p_body_01_{sex}/textures/p_body_01_{sex}_"
         ops = [
             rs(ART + f"npc/rnf/default/body/{'female' if sex == 'f' else 'male'}/rnf_body_01_{sex}/rnf_body_01_{sex}.mmb",
-               upper + "g_rda_tro_upperbody_02_m.mmb"),
+               UPPER_MMB),
             rs("Body", "Body_mesh"), rs("Tailhair", "Vest_Mesh"), rs("KuruLowpoly", "Accesories"),
-            rs("blue/baked/characterart/Player/hair/Shared/kuru_lowpoly_01.mmb", upper + "g_rda_tro_upperbody_02_m.mmb"),
+            rs("blue/baked/characterart/Player/hair/Shared/kuru_lowpoly_01.mmb", UPPER_MMB),
             rs("blue/shaders/px_character_skin_player.mshader", rda_shader),
             rs("blue/shaders/px_hair2_3color_tousle.mshader", rda_shader),
             rs(tex + "d.dds", upper + "Textures/g_rda_tro_upperbody_02_d.dds"),
@@ -197,7 +197,7 @@ def graph_patches() -> list[dict]:
         ]
         if sex == "m":   # el grafo masculino usa la malla femenina para Tailhair
             ops.insert(1, rs(ART + "npc/rnf/default/body/female/rnf_body_01_f/rnf_body_01_f.mmb",
-                             upper + "g_rda_tro_upperbody_02_m.mmb"))
+                             UPPER_MMB))
         bodies.append({"asset": f"blue/graph objects/gear/p_body_01_{sex}.mgraphobject", "ops": ops})
     return [rig, animsys, *bodies]
 
@@ -208,11 +208,12 @@ LOWER_MMB = LOWER + "g_rda_tro_lowerbody_02_m.mmb"
 LOWER_MESH = "g_rda_tro_lowerbody_02"
 RDA_SHADER = "blue/shaders/PX_Character_RDA_Human.mshader"
 UPPER = ART + "gear/npc/rda/trooper/upperbody/g_rda_tro_upperbody_02/"
+UPPER_MMB = UPPER + "g_rda_tro_upperbody_02_m.mmb"
 HAIR_DIR = ART + "NPC/human/hair/hmn_hair_04/"
 # ranura -> (malla .mmb, nombre de malla, prefijo de texturas, sufijo de la malla) segun el nombre del grafo
 SLOTS = {
-    "upper": (UPPER + "g_rda_tro_upperbody_02_m.mmb", "Body_mesh", UPPER + "Textures/g_rda_tro_upperbody_02_"),
-    "arms": (UPPER + "g_rda_tro_upperbody_02_m.mmb", "Vest_Mesh", UPPER + "Textures/g_rda_tro_upperbody_02_"),
+    "upper": (UPPER_MMB, "Body_mesh", UPPER + "Textures/g_rda_tro_upperbody_02_"),
+    "arms": (UPPER_MMB, "Vest_Mesh", UPPER + "Textures/g_rda_tro_upperbody_02_"),
     "lower": (LOWER_MMB, LOWER_MESH, LOWER + "textures/g_rda_tro_lowerbody_02_"),
     "hair": (HAIR_DIR + "hmn_hair_04.mmb", "hmn_hair_04", None),
 }
@@ -226,7 +227,7 @@ def slot_of(name: str) -> str:
     if "_arm_" in name:
         return "arms"
     return "lower"   # _legs_, _waist_ y el resto
-HEAD_MMB = ART + "NPC/human/head/male/hmn_head_01_m/hmn_head_01_m.mmb"
+HEAD_MMB = ART + "NPC/human/head/female/hmn_head_01_f/hmn_head_01_f.mmb"
 HEAD_RULES = [   # (expresion sobre la cadena en minusculas, sustituto)
     (r"/p_head_\d+_[mf]\.mmb$", HEAD_MMB),
     (r"px_character_navi_face\.mshader$", "blue/shaders/px_character_skin_human_face.mshader"),
