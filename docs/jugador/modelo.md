@@ -32,9 +32,13 @@ Mod vigente: `docs/mods/jugador-rda.md`.
 | Visibilidad del cuerpo en 1ª persona | Compuesto `third person visibility` dentro de cada grafo de pieza | Se conserva si la pieza se cambia por cadenas, no si se sustituye el archivo |
 
 ## Reglas comprobadas
-- El rig carga con el esqueleto y el reflex humanos (`hmn_body_01_m.mmb`, `Human_Reflex`): la partida entra
-  y el juego sigue vivo. Los huesos que el humano no tiene (pelo, cola, dedos del pie) se ignoran: ni el
-  solver IK ni las trenzas PBD del rig cierran el juego.
+- Solo el rig (esqueleto y reflex humanos: `hmn_body_01_m.mmb`, `Human_Reflex`) y el rig + animsys con
+  `Do_Not_Delete` cargan la partida (log medido: tras el animsys siguen `gear/p_body_01_f`, el reflex y el
+  mundo). El resto de variantes no están medidas. El ragdoll y `player_bionik_solver_rig.biksolver` del
+  jugador citan 142 y 13 huesos Na'vi (`C_hair_*`...) que el esqueleto humano no tiene; el animsys se
+  parchea al solver `human_bionik_solver_rig`, cuyos huesos son todos humanos.
+- Los nombres de malla del `.mmb` del torso RDA son `Body_mesh`, `Vest_Mesh` y `Accesories`; un grafo que
+  pida otro nombre (p. ej. `Upperbody`) no encuentra malla.
 - Un clip Na'vi sobre el esqueleto humano estira el cuerpo a proporciones Na'vi. Con las traslaciones
   cambiadas por las del humano y las rotaciones intactas, el clip sirve para el humano (misma orientación
   de articulaciones).

@@ -22,6 +22,7 @@ ART = "blue/baked/characterart/"
 CLIPS = "blue/baked/snowdrop/animation/"
 NAVI_MMB = ART + "npc/rnf/default/body/male/rnf_body_01_m/rnf_body_01_m.mmb"
 HUMAN_MMB = ART + "npc/human/body/male/hmn_body_01_m/hmn_body_01_m.mmb"
+RIGS = "blue/baked/animation/rigs/"
 TP_ANIMSYS = "baked_animsys/blue/animation/player_third_person_animsystem.manimsysbin"
 ASH_ANIMSYS = "baked_animsys/dlc3/animation/npc_navi_ash_body_animsystem.manimsysbin"
 CAMERA_BONE = "CameraMarker"      # hueso de camara del esqueleto Na'vi
@@ -176,7 +177,8 @@ def graph_patches() -> list[dict]:
         rs("blue/gameplay/animation/facialanimation/control_driver_config_player.rlcdc",
            "blue/gameplay/animation/facialanimation/control_driver_config_human.rlcdc"),
     ]}
-    animsys = {"asset": TP_ANIMSYS, "ops": [rs(CAMERA_BONE, CAMERA_HUMAN)]}
+    animsys = {"asset": TP_ANIMSYS, "ops": [rs(CAMERA_BONE, CAMERA_HUMAN),
+        rs(RIGS + "player/third_person/player_bionik_solver_rig.biksolver", RIGS + "human/human_bionik_solver_rig.biksolver")]}
     bodies = []
     for sex in ("f", "m"):
         tex = f"blue/baked/characterart/Player/body/{'female' if sex == 'f' else 'male'}/p_body_01_{sex}/textures/p_body_01_{sex}_"
@@ -209,8 +211,8 @@ UPPER = ART + "gear/npc/rda/trooper/upperbody/g_rda_tro_upperbody_02/"
 HAIR_DIR = ART + "NPC/human/hair/hmn_hair_04/"
 # ranura -> (malla .mmb, nombre de malla, prefijo de texturas, sufijo de la malla) segun el nombre del grafo
 SLOTS = {
-    "upper": (UPPER + "g_rda_tro_upperbody_02_m.mmb", "Upperbody", UPPER + "Textures/g_rda_tro_upperbody_02_"),
-    "arms": (UPPER + "g_rda_tro_upperbody_02_m.mmb", "Upperbody_Arms", UPPER + "Textures/g_rda_tro_upperbody_02_"),
+    "upper": (UPPER + "g_rda_tro_upperbody_02_m.mmb", "Body_mesh", UPPER + "Textures/g_rda_tro_upperbody_02_"),
+    "arms": (UPPER + "g_rda_tro_upperbody_02_m.mmb", "Vest_Mesh", UPPER + "Textures/g_rda_tro_upperbody_02_"),
     "lower": (LOWER_MMB, LOWER_MESH, LOWER + "textures/g_rda_tro_lowerbody_02_"),
     "hair": (HAIR_DIR + "hmn_hair_04.mmb", "hmn_hair_04", None),
 }
@@ -403,6 +405,8 @@ def main() -> int:
     if skip:   # variantes de prueba: quitar un bloque para localizar el que cuelga la carga
         def keep(patch: dict) -> bool:
             name = patch["asset"].rsplit("/", 1)[-1]
+            if "animsys" in skip and patch["asset"] == TP_ANIMSYS:
+                return False
             if "cabeza" in skip and name.startswith("p_head"):
                 return False
             if "pelo" in skip and "_hair_" in name:
@@ -419,6 +423,9 @@ def main() -> int:
         if "cabeza" in skip:
             rig_ops = spec["patches"][0]["ops"]
             spec["patches"][0]["ops"] = [o for o in rig_ops if "head" not in o["new"].lower() and "rlcdc" not in o["new"]]
+        if "reflex" in skip:
+            rig = spec["patches"][0]
+            rig["ops"] = [o for o in rig["ops"] if "Human_Reflex" not in o["new"]]
         if "hitbox" in skip:
             files.pop(HITBOX, None)
         if "camara3" in skip:

@@ -37,7 +37,7 @@ formatos `.mmb` / `.anim`: `docs/mapa/jugador-rig.md`.
 | Generación visual | `GO/gear/rda_soldier_d_m_npc.mgraphobject` | `filepath` -> `human_character_01` + `g_rda_tro_upperbody_02_m`, `g_rda_tro_lowerbody_02_m`, `g_rst_upperbody_01_*_m`, `hmn_hair_*`, `g_hmn_mask_04_forced` |
 | Animsys | `baked_animsys/blue/animation/rda_animsystem.manimsysbin` (1,9 MB) | 533 clips `rda_*`; solver `human_bionik_solver_rig`, ragdoll `Human_Ragdoll.mragdoll` |
 | Reflex | `blue/baked/Animation/Rigs/human/Human_Reflex.mreflex` | Huesos secundarios del humano |
-| Mallas | `blue/baked/characterart/gear/npc/rda/trooper/{upperbody,lowerbody}/…_m.mmb`, `…/npc/human/head/male/hmn_head_01_m.mmb` | Mallas `Upperbody`, `Upperbody_Arms`, `Upperbody_Glass`, `Upperbody_Accessories`, `Lowerbody` |
+| Mallas | `blue/baked/characterart/gear/npc/rda/trooper/{upperbody,lowerbody}/…_m.mmb`, `…/npc/human/head/male/hmn_head_01_m.mmb` | Torso: `Body_mesh`, `Vest_Mesh`, `Accesories`; piernas: `g_rda_tro_lowerbody_02`; pelo: `hmn_hair_04` |
 
 ## Medición
 `modloader_log.txt` (carpeta del juego) registra **cada archivo que abre el juego**, no solo los `[OVERRIDE]`:
