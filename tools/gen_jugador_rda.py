@@ -421,6 +421,11 @@ def main() -> int:
                 return False
             return True
         spec["patches"] = [p for p in spec["patches"] if keep(p)]
+        if "cuerpo_mat" in skip:   # deja la malla del cuerpo y quita shader/texturas
+            for p in spec["patches"]:
+                n = p["asset"].rsplit("/", 1)[-1]
+                if n.startswith("p_body_01_") and "rig" not in n:
+                    p["ops"] = [o for o in p["ops"] if not o["old"].endswith((".mshader", ".dds"))]
         if "cabeza" in skip:
             rig_ops = spec["patches"][0]["ops"]
             spec["patches"][0]["ops"] = [o for o in rig_ops if "head" not in o["new"].lower() and "rlcdc" not in o["new"]]

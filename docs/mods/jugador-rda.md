@@ -26,3 +26,7 @@ El jugador es una chica: la cabeza es `hmn_head_01_f` (el log de V8 no abría ni
 Variantes de aislamiento (siempre gen -> build -> install): P1 `--sin cuerpo,cabeza,pelo,equipo` (si no carga, `--sin clips,cuerpo,cabeza,pelo,equipo`);
 P2 `--sin cabeza,pelo,equipo` (+cuerpo); P3 `--sin cabeza` (+pelo y equipo; si no carga, `--sin cabeza,equipo`); P4 sin `--sin` (cabeza f).
 Comprobación sin arrancar: `python -I tools\check_jugador_rda.py` (mallas, huesos, clips, animsys, ragdoll, cabeza).
+Secuencia de aislamiento del cuelgue al 18 % (P2 cuelga; el hilo principal sondea y nadie carga): P1 `--sin cuerpo,cabeza,pelo,equipo`
+-> si carga, P2a `--sin cabeza,pelo,equipo,cuerpo_mat` (`cuerpo_mat` deja la malla del cuerpo y quita `.mshader`/`.dds`):
+carga = el material del cuerpo es el culpable, cuelga = la malla. Después, shader frente a texturas.
+Si P1 cuelga, el culpable es clips/hitbox/camara3: probar `--sin clips,cuerpo,cabeza,pelo,equipo` y `--sin hitbox,camara3,cuerpo,cabeza,pelo,equipo`.
