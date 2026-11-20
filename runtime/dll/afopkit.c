@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "patches.h"
 
@@ -37,6 +38,140 @@ static int readable(const void *p, size_t n) {
     if (!VirtualQuery(p, &mbi, sizeof mbi)) return 0;
     if (mbi.State != MEM_COMMIT || (mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD))) return 0;
     return (const BYTE *)p + n <= (const BYTE *)mbi.BaseAddress + mbi.RegionSize;
+}
+
+/* ---- Jugador RDA con teclas (replica tools/frida_vivo.js, sin Frida) ----
+   El hilo worker solo lee teclas y pone banderas; la maquina de estados corre en el hilo del juego
+   a traves de stubs puestos en 8 ranuras de la vtable del personaje (rda_tick). */
+#define RDA_VT_RVA 0x6193a80u
+#define RDA_NSLOTS 8
+void *g_orig[RDA_NSLOTS];
+static const int RDA_SLOTS[RDA_NSLOTS] = {8, 20, 21, 22, 24, 32, 37, 38};
+static BYTE *g_base;
+static void *volatile g_P;
+static volatile LONG g_want_rda, g_want_navi, g_busy;
+static int g_phase;
+static ULONGLONG g_deadline;
+static DWORD g_wait_ms = 16000;
+static int g_tv[8];
+static char g_out16[16];
+typedef void (*SetTypeFn)(void *, int *);
+typedef void *(*StrFn)(void *, const char *);
+
+void rda_tick(void *self);
+#define RDA_STUB(n, off) __asm__(".text\n.globl rda_stub" #n "\nrda_stub" #n ":\n" \
+    "\tpushq %rcx\n\tpushq %rdx\n\tpushq %r8\n\tpushq %r9\n\tsubq $104,%rsp\n" \
+    "\tmovups %xmm0,32(%rsp)\n\tmovups %xmm1,48(%rsp)\n\tmovups %xmm2,64(%rsp)\n\tmovups %xmm3,80(%rsp)\n" \
+    "\tcall rda_tick\n" \
+    "\tmovups 32(%rsp),%xmm0\n\tmovups 48(%rsp),%xmm1\n\tmovups 64(%rsp),%xmm2\n\tmovups 80(%rsp),%xmm3\n" \
+    "\taddq $104,%rsp\n\tpopq %r9\n\tpopq %r8\n\tpopq %rdx\n\tpopq %rcx\n" \
+    "\tjmp *g_orig+" #off "(%rip)\n");
+RDA_STUB(0, 0) RDA_STUB(1, 8) RDA_STUB(2, 16) RDA_STUB(3, 24)
+RDA_STUB(4, 32) RDA_STUB(5, 40) RDA_STUB(6, 48) RDA_STUB(7, 56)
+extern void rda_stub0(void), rda_stub1(void), rda_stub2(void), rda_stub3(void),
+            rda_stub4(void), rda_stub5(void), rda_stub6(void), rda_stub7(void);
+static void (*const RDA_STUBS[RDA_NSLOTS])(void) = {rda_stub0, rda_stub1, rda_stub2, rda_stub3,
+                                                    rda_stub4, rda_stub5, rda_stub6, rda_stub7};
+
+static int rda_poke(BYTE *at, const void *src, size_t n) {
+    DWORD old;
+    if (!VirtualProtect(at, n, PAGE_EXECUTE_READWRITE, &old)) { say("rda: VirtualProtect fallo (%lu) en %p", GetLastError(), (void *)at); return 0; }
+    memcpy(at, src, n);
+    VirtualProtect(at, n, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), at, n);
+    return 1;
+}
+
+static void rda_set_type(int t) {
+    void *P = g_P;
+    g_tv[t & 7] = t;
+    ((SetTypeFn)(g_base + 0x3819ef0))(P, &g_tv[t & 7]);
+    say("rda: SetCharacterType(%d) -> +0x200=%d", t, *(int *)((BYTE *)P + 0x200));
+}
+
+static void rda_navi_on(void) {
+    static const BYTE on[8] = {0x8b, 0x02, 0x48, 0x8b, 0xfa, 0x48, 0x8b, 0xd9};
+    if (rda_poke(g_base + 0x3819efa, on, 8)) say("rda: navi on");
+}
+
+static void rda_set_graph(void) {
+    static const char path[] = "blue/graph objects/character/rda_amp_pilot_01_m.mgraphobject";
+    BYTE *g = *(BYTE **)(g_base + 0x98adbb8);
+    if (!g || !readable(g + 0xd0, 8)) { say("rda: ajustes no disponibles (global nulo)"); return; }
+    BYTE *aj = *(BYTE **)(g + 0xd0);
+    if (!aj || !readable(aj + 0xf08, 0x280)) { say("rda: ajustes no disponibles"); return; }
+    ((StrFn)(g_base + 0x32906c0))(g_out16, path);
+    memcpy(aj + 0xf08 + 0x260, g_out16, 16);
+    say("rda: grafo perfil 6 = %s", path);
+}
+
+void rda_tick(void *self) {
+    if (g_P == NULL) {
+        if (!readable(self, 0x208) || *(void **)self != (void *)(g_base + RDA_VT_RVA)) return;
+        int tp = *(int *)((BYTE *)self + 0x200);
+        if (tp == 1 || tp == 2 || tp == 6) { g_P = self; say("rda: PERSONAJE %p tipo=%d", self, tp); }
+        else return;
+    }
+    if (InterlockedExchange(&g_busy, 1)) return; /* sin reentrada */
+    if (InterlockedExchange(&g_want_rda, 0)) {
+        say("rda: F7 secuencia RDA (tipo actual=%d)", *(int *)((BYTE *)g_P + 0x200));
+        rda_navi_on();
+        rda_set_type(1);
+        g_phase = 1;
+        g_deadline = GetTickCount64() + g_wait_ms;
+    } else if (InterlockedExchange(&g_want_navi, 0)) {
+        say("rda: F8 Na'vi (tipo actual=%d)", *(int *)((BYTE *)g_P + 0x200));
+        g_phase = 0;
+        rda_navi_on();
+        rda_set_type(1);
+    } else if (g_phase == 1 && GetTickCount64() >= g_deadline) {
+        static const BYTE six = 0x06;
+        g_phase = 0;
+        if (rda_poke(g_base + 0x36a833d, &six, 1)) say("rda: poke base+0x36a833d = 06");
+        rda_set_graph();
+        rda_set_type(6);
+    }
+    InterlockedExchange(&g_busy, 0);
+}
+
+static int rda_ini_key(const char *name, int def, const char *ini) {
+    char b[32];
+    GetPrivateProfileStringA("rda", name, "", b, sizeof b, ini);
+    return b[0] ? (int)strtol(b, NULL, 0) : def;
+}
+
+static void rda_start(BYTE *base, const char *ini) {
+    g_base = base;
+    int k_rda = rda_ini_key("tecla_rda", 0x76, ini), k_navi = rda_ini_key("tecla_navi", 0x77, ini);
+    g_wait_ms = (DWORD)rda_ini_key("espera_ms", 16000, ini);
+    say("rda: teclas rda=0x%X navi=0x%X espera=%lu ms", k_rda, k_navi, g_wait_ms);
+    BYTE *vt = base + RDA_VT_RVA;
+    int hooked = 0;
+    for (int tries = 0; tries < WAIT_TRIES && !hooked; tries++) {
+        int ok = 1;
+        for (int i = 0; i < RDA_NSLOTS && ok; i++) {
+            void *f;
+            if (!readable(vt + 8 * RDA_SLOTS[i], 8)) { ok = 0; break; }
+            f = *(void **)(vt + 8 * RDA_SLOTS[i]);
+            if (!f || !readable(f, 1)) ok = 0;
+        }
+        if (!ok) { Sleep(500); continue; }
+        for (int i = 0; i < RDA_NSLOTS; i++) g_orig[i] = *(void **)(vt + 8 * RDA_SLOTS[i]);
+        for (int i = 0; i < RDA_NSLOTS; i++) {
+            void *stub = (void *)RDA_STUBS[i];
+            if (rda_poke(vt + 8 * RDA_SLOTS[i], &stub, 8)) say("rda: ranura %d enganchada (orig %p)", RDA_SLOTS[i], g_orig[i]);
+        }
+        hooked = 1;
+    }
+    if (!hooked) { say("rda: vtable no valida, sin gancho"); return; }
+    int d_rda = 0, d_navi = 0;
+    for (;;) {
+        int a = (GetAsyncKeyState(k_rda) & 0x8000) != 0, b = (GetAsyncKeyState(k_navi) & 0x8000) != 0;
+        if (a && !d_rda) { say("rda: tecla RDA%s", g_P ? "" : " (esperando al personaje)"); InterlockedExchange(&g_want_rda, 1); }
+        if (b && !d_navi) { say("rda: tecla Na'vi%s", g_P ? "" : " (esperando al personaje)"); InterlockedExchange(&g_want_navi, 1); }
+        d_rda = a; d_navi = b;
+        Sleep(100);
+    }
 }
 
 static DWORD WINAPI worker(LPVOID unused) {
@@ -78,6 +213,7 @@ static DWORD WINAPI worker(LPVOID unused) {
     }
     for (int i = 0; i < PATCH_COUNT; i++)
         if (!done[i]) say("%s: los bytes de base+0x%X no coinciden (otra version del juego?)", PATCHES[i].name, PATCHES[i].rva);
+    rda_start(base, ini);
     return 0;
 }
 

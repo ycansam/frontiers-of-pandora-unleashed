@@ -10,8 +10,8 @@ cerrar el juego. El jugador se crea siempre como tipo 1; el RDA es un cambio en 
 | Grafo | `blue/graph objects/character/rda_amp_pilot_01_m.mgraphobject` (hoy se escribe con Frida; por datos: `set myGraphObject` en el bloque `myNPCMaleSettings` de `global_character_settings.juice`, sin hacer) |
 | Parche `tipo6_limite` | `0x3819fdf` `05 -> 06` (`cmp eax,5` de la tabla de saltos de `SetCharacterType`) |
 | Parche `tipo6_tabla` | `0x381a03c` `cc cc cc cc -> fd 9f 81 03`: entrada 6 = `0x3819ffd` (descriptor del adulto `cfg+0xaf8`, sin montar piezas) |
-| Parche `tipo6_equipo` | `0x36a833d` `02 -> 06` (`cmp [r15+0x200],2` de `0x36a8336`): el equipo Na'vi de la partida deja de dibujarse |
-| Cambio | `work/frida_vivo3.js`: `tipo 1`, espera ~14 s, `tipo 6` (y `tipo 1` para volver); para tipo 1 real `navi on` si hay parches `tipo2_*` |
+| Parche `tipo6_equipo` | `0x36a833d` `02 -> 06`: el equipo Na'vi deja de dibujarse; lo escribe la DLL en F7 tras llegar a Na'vi real (en el arranque como Polilla impide ver el RDA) |
+| Cambio | DLL (`runtime/dll/afopkit.c`, sección `[rda]`): **F7** = RDA, **F8** = Na'vi. F7 hace `navi on`, tipo 1, espera 16 s, `poke 0x36a833d 06`, grafo del piloto y tipo 6; no pulsar otra tecla en ~25 s. Por Frida: `tools/frida_vivo.js` (`rda`, `navi!`) |
 
 ## Qué grafo vale como jugador (probado)
 | Grafo | Resultado |
@@ -32,3 +32,4 @@ cerrar el juego. El jugador se crea siempre como tipo 1; el RDA es un cambio en 
 - Cambio de tipo solo desde Frida (falta una tecla en la DLL). Cabeza: sin malla de cabeza en el grafo del piloto.
 - Intentos descartados: pieza `hmn_head_*` / `cus_03_head` como pieza del perfil (no se dibuja), `cueva` que omite
   `0x3817e60`/`0x3737ff0` (no quita el equipo: las 7 entradas `+0xd2=1` de la apariencia son texturas de personalización).
+- La pieza de cabeza humana por `myAdditionalGraphObjects` no carga: `0x36f09d0` solo registra nombres de pieza. Orden obligatorio Polilla -> Na'vi real -> RDA; el montaje (`tabla6 mount`) contamina la sesión.

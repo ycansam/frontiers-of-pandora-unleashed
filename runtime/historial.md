@@ -53,3 +53,15 @@ Una línea por cambio: fecha · evento. Lo escribe `kit rt` solo (añadir, cambi
 - 2026-11-18 22:20 · AÑADIDO `tipo2_set_cueva` base+0x340B720 [sin probar] 
 - 2026-11-18 22:21 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=1, tipo2_sitio=1, tipo2_set_cueva=1, tipo2_set_sitio=1
 - 2026-11-20 23:03 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=0, tipo2_sitio=0, tipo2_set_cueva=0, tipo2_set_sitio=0, tipo6_limite=1, tipo6_tabla=1, tipo6_equipo=1
+- 2026-11-20 23:23 · CAMBIADO `tipo2_cueva`: status=sin probar, note=el juego nace como Polilla (tipo 2); de ahí se cambia a RDA (tipo 6) o Na'vi (tipo 1) en vivo
+- 2026-11-20 23:23 · CAMBIADO `tipo2_cueva`: enabled=True
+- 2026-11-20 23:23 · CAMBIADO `tipo2_sitio`: status=sin probar, note=el juego nace como Polilla (tipo 2); de ahí se cambia a RDA (tipo 6) o Na'vi (tipo 1) en vivo
+- 2026-11-20 23:23 · CAMBIADO `tipo2_sitio`: enabled=True
+- 2026-11-20 23:23 · CAMBIADO `tipo2_set_cueva`: status=sin probar, note=el juego nace como Polilla (tipo 2); de ahí se cambia a RDA (tipo 6) o Na'vi (tipo 1) en vivo
+- 2026-11-20 23:23 · CAMBIADO `tipo2_set_cueva`: enabled=True
+- 2026-11-20 23:23 · CAMBIADO `tipo2_set_sitio`: status=sin probar, note=el juego nace como Polilla (tipo 2); de ahí se cambia a RDA (tipo 6) o Na'vi (tipo 1) en vivo
+- 2026-11-20 23:23 · CAMBIADO `tipo2_set_sitio`: enabled=True
+- 2026-11-20 23:23 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=1, tipo2_sitio=1, tipo2_set_cueva=1, tipo2_set_sitio=1, tipo6_limite=1, tipo6_tabla=1, tipo6_equipo=1
+- 2026-11-20 23:39 · CAMBIADO `tipo6_equipo`: enabled=False
+- 2026-11-20 23:39 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=1, tipo2_sitio=1, tipo2_set_cueva=1, tipo2_set_sitio=1, tipo6_limite=1, tipo6_tabla=1, tipo6_equipo=0
+- 2026-11-21 00:04 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=1, tipo2_sitio=1, tipo2_set_cueva=1, tipo2_set_sitio=1, tipo6_limite=1, tipo6_tabla=1, tipo6_equipo=0

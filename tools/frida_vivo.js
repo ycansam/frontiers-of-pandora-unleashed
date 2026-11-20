@@ -1,5 +1,5 @@
 // Script ligero para pruebas en vivo del jugador RDA (sin ganchos pesados). Ordenes: work/frida_vivo_cmd.txt; registro: work/frida_vivo.txt
-//   localizar | tipo <n> | estado | piel [indice] | navi on|off
+//   rda | navi! | polilla (atajos) | localizar | tipo <n> | estado | piel [indice] | navi on|off
 var base = Process.enumerateModules()[0].base, t0 = Date.now(), lines = [];
 var W = 'C:/Users/yeray/Documents/Proyectos/avatar-fop-mod/work/', OUT = W + 'frida_vivo.txt', CMD = W + 'frida_vivo_cmd.txt';
 function log(s){ lines.push('[' + (Date.now() - t0) + '] ' + s); if(lines.length > 300) lines.shift(); try{ var f = new File(OUT, 'w'); f.write(lines.join('\n') + '\n'); f.close(); }catch(e){} }
@@ -27,6 +27,27 @@ function orden(l){
   var a = l.trim().split(/\s+/), c = a[0]; if(!c) return; log('> ' + l.trim());
   if(c === 'localizar') return localizar();
   if(c === 'navi'){ var s = A(0x3819efa); Memory.protect(s, 8, 'rwx'); if(a[1] === 'on'){ if(!parcheado) parcheado = s.readByteArray(8); s.writeByteArray([0x8b, 0x02, 0x48, 0x8b, 0xfa, 0x48, 0x8b, 0xd9]); log('navi on'); } else if(parcheado){ s.writeByteArray(parcheado); log('navi off'); } return; }
+  if(c === 'pf'){   // pf <tipo> <desp> <largo>: vuelca bytes del perfil de ese tipo (tipo 1 = +0xc88 mujer/jugador)
+    var t = parseInt(a[1], 10), pp = ajustes().add(t === 1 ? 0xc88 : 8 + t * 0x280).add(parseInt(a[2]));
+    return log('pf' + t + '+' + a[2] + ': ' + hexdump(pp, {length: parseInt(a[3]), ansi: false}));
+  }
+  if(c === 'poke'){ var q = A(parseInt(a[1])); Memory.protect(q, 1, 'rwx'); q.writeU8(parseInt(a[2], 16)); return log('poke ' + a[1] + ' = ' + a[2]); }
+  if(c === 'rva'){ return log('rva ' + a[1] + ': ' + hexdump(A(parseInt(a[1])), {length: parseInt(a[2]), ansi: false})); }
+  if(c === 'mem'){ try{ return log('mem ' + a[1] + ': ' + hexdump(ptr(a[1]), {length: parseInt(a[2]), ansi: false})); }catch(e){ return log('ERR ' + e); } }
+  if(c === 'piezas'){   // piezas <ruta>|<ruta>...: lista myAdditionalGraphObjects del perfil 6 (entradas de 16 B = cadenas del motor)
+    var rs = l.trim().substring(6).split('|').map(function(x){ return x.trim(); }), lst = Memory.alloc(16 * Math.max(rs.length, 1)); keep.push(lst);
+    rs.forEach(function(r, i){ setStr(lst.add(16 * i), r); });
+    var q = ajustes().add(8 + 6 * 0x280); q.add(0x30).writePointer(lst); q.add(0x38).writeU32(rs.length); q.add(0x3c).writeU32(rs.length);
+    return log('piezas perfil 6: ' + rs.length);
+  }
+  if(c === 'grafo'){   // grafo <ruta>: myGraphObject del perfil 6
+    setStr(ajustes().add(8 + 6 * 0x280 + 0x260), l.trim().substring(6).trim()); return log('grafo perfil 6 = ' + l.trim().substring(6).trim());
+  }
+  if(c === 'tabla6'){   // tabla6 mount|solo: entrada 6 de la tabla de SetCharacterType -> 0x3819ff5 (monta) o 0x3819ffd
+    var e = A(0x381a03c); Memory.protect(e, 4, 'rwx'); e.writeS32((a[1] === 'mount' ? 0x3819ff5 : 0x3819ffd) - 0x2d6a4b0 * 0 - 0); return log('tabla6 ' + a[1]);
+  }
+  if(c === 'rda'){ setStr(ajustes().add(8 + 6 * 0x280 + 0x260), 'blue/graph objects/character/rda_amp_pilot_01_m.mgraphobject'); a = ['tipo', '6']; c = 'tipo'; }
+  else if(c === 'navi!'){ a = ['tipo', '1']; c = 'tipo'; } else if(c === 'polilla'){ a = ['tipo', '2']; c = 'tipo'; }
   if(!P) return log('primero: localizar');
   try{
     if(c === 'tipo'){ var n = parseInt(a[1], 10), b = Memory.alloc(4); keep.push(b); b.writeS32(n); pend.push(function(){ fTipo(P, b); log('SetCharacterType(' + n + ') -> +0x200=' + P.add(0x200).readS32()); }); }
