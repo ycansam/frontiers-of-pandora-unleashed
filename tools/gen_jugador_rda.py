@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 import sys
 from pathlib import Path
 
@@ -25,10 +26,12 @@ HUMAN_MMB = ART + "npc/human/body/male/hmn_body_01_m/hmn_body_01_m.mmb"
 RIGS = "blue/baked/animation/rigs/"
 TP_ANIMSYS = "baked_animsys/blue/animation/player_third_person_animsystem.manimsysbin"
 ASH_ANIMSYS = "baked_animsys/dlc3/animation/npc_navi_ash_body_animsystem.manimsysbin"
+HYBRID_KEY = ART + "player/body/rnf_body_01_m_player.mmb"   # esqueleto hibrido (--esqueleto-hibrido), ruta nueva solo del jugador
 CAMERA_BONE = "CameraMarker"      # hueso de camara del esqueleto Na'vi
 CAMERA_HUMAN = "Do_Not_Delete"    # nodo raiz libre del esqueleto humano que hace de hueso de camara
 EYE_ABOVE_HEAD = 0.04             # ojos sobre la articulacion C_head (m)
 TOL = 0.012
+CONTROL_MESH = "res_torso_base_01_m"   # malla de g_res_torso_base_01_m.mmb (--control-pieza)
 
 
 def _len(v) -> float:
@@ -121,7 +124,7 @@ def rename_camera(clip: A.Clip, human: dict) -> str:
 def clip_ops_and_files(navi: dict, human: dict) -> tuple[list[dict], dict, dict]:
     strings = bv2.strings((ORIG / TP_ANIMSYS).read_bytes())
     shared = {s.lower() for s in bv2.strings((ORIG / ASH_ANIMSYS).read_bytes()) if s.lower().endswith(".anim")}
-    rt, files, report = Retargeter(navi, human, "--navi" in sys.argv), {}, {"ok": 0, "otro_rig": 0, "falta": 0, "compartido": 0,
+    rt, files, report = Retargeter(navi, human, "--navi" in sys.argv or "--esqueleto-hibrido" in sys.argv), {}, {"ok": 0, "otro_rig": 0, "falta": 0, "compartido": 0,
                                                        "error": 0, "camara_ok": 0, "camara_sin_hueco": 0, "pista_sin_rango": 0}
     out_dir = MOD / "files" / "anim"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -198,6 +201,9 @@ def graph_patches() -> list[dict]:
         if sex == "m":   # el grafo masculino usa la malla femenina para Tailhair
             ops.insert(1, rs(ART + "npc/rnf/default/body/female/rnf_body_01_f/rnf_body_01_f.mmb",
                              UPPER_MMB))
+        if "--cuerpo-rnf" in sys.argv:   # R1: sin malla RDA; el grafo conserva las mallas rnf_body_01 (Body, Tailhair)
+            rnf = ART + f"npc/rnf/default/body/{'female' if sex == 'f' else 'male'}/rnf_body_01_{sex}/rnf_body_01_{sex}.mmb"
+            ops = [rs("blue/baked/characterart/Player/hair/Shared/kuru_lowpoly_01.mmb", rnf), rs("KuruLowpoly", "Body")]
         bodies.append({"asset": f"blue/graph objects/gear/p_body_01_{sex}.mgraphobject", "ops": ops})
     return [rig, animsys, *bodies]
 
@@ -404,11 +410,137 @@ def main() -> int:
     if "--navi" in sys.argv:   # rig y animsys Na'vi intactos
         spec["patches"] = [p for p in spec["patches"] if not p["asset"].endswith("p_body_01_m_rig.mgraphobject")
                            and p["asset"] != TP_ANIMSYS]
+    if "--rig-nino" in sys.argv:   # RIG1: grafo minimo del nino servido como rig del adulto (implica esqueleto hibrido, sin parche del rig adulto)
+        rig_key = "blue/graph objects/character/p_body_01_m_rig.mgraphobject"
+        spec["patches"] = [p for p in spec["patches"] if p["asset"] != TP_ANIMSYS and p["asset"] != rig_key]
+        nino = "blue/baked/Animation/Rigs/Player/"
+        spec["patches"].append({"asset": "blue/graph objects/character/p_child_character_01.mgraphobject", "to": rig_key, "ops": [
+            rs("blue/animation/Player_Third_Person_Child_AnimSystem.manimsys", "blue/animation/player_third_person_animsystem.manimsys"),
+            rs("Player_Third_Person_Child_AnimSystem", "Player_Third_Person_Animsystem"),
+            rs("blue/animation/Player_First_Person_Child.manimsys", "blue/animation/Player_First_Person_Animsystem.manimsys"),
+            rs("Player_First_Person_Child", "Player_First_Person_Animsystem"),
+            rs(nino + "Third_Person_Child/Player_Third_Person_Child_Reflex.mreflex", "blue/baked/animation/rigs/player/Third_Person/Player_Third_Person_Reflex.mreflex"),
+            rs("Player_Third_Person_Child_Reflex", "Player_Third_Person_Reflex"),
+            rs(nino + "First_Person_Child/First_Person_Child_Reflex.mreflex", nino + "First_Person/Player_First_Person_Reflex.mreflex"),
+            rs("First_Person_Child_Reflex", "Player_First_Person_Reflex"),
+            rs("blue/baked/characterart/player/body/child/p_child_body_01_fp_m/p_child_body_01_fp_m.mmb", "blue/baked/characterart/player/body/male/p_body_01_m/p_body_01_fp_m.mmb"),
+            rs("blue/baked/characterart/NPC/rnf/child/body/male/rnf_child_body_01_m/workfiles/rnf_child_body_01_m.mmb", HYBRID_KEY),
+        ]})
+        hybrid = MOD / "files" / "rnf_body_01_m_player.mmb"
+        if not hybrid.exists():
+            print(f"ERROR: falta {hybrid}", file=sys.stderr)
+            return 2
+        files[HYBRID_KEY] = "files/" + hybrid.name
+    if "--esqueleto-hibrido" in sys.argv:   # el rig solo cambia la ruta del esqueleto de 3a persona; sin reflex/animsys/solver humanos
+        rig_old = ART + "NPC/RNF/default/body/male/rnf_body_01_m/rnf_body_01_m.mmb"
+        spec["patches"] = [p for p in spec["patches"] if p["asset"] != TP_ANIMSYS]
+        for p in spec["patches"]:
+            if p["asset"].endswith("p_body_01_m_rig.mgraphobject"):
+                p["ops"] = [rs(rig_old, HYBRID_KEY)]
+        hybrid = MOD / "files" / "rnf_body_01_m_player.mmb"
+        if not hybrid.exists():
+            print(f"ERROR: falta {hybrid} (tools/mmb_huesos.py hibrido)", file=sys.stderr)
+            return 2
+        files[HYBRID_KEY] = "files/" + hybrid.name
     if "--invisible" in sys.argv:   # cuerpo Na'vi invisible: solo cambia los shaders
         for p in spec["patches"]:
             if p["asset"].rsplit("/", 1)[-1] in ("p_body_01_f.mgraphobject", "p_body_01_m.mgraphobject"):
                 p["ops"] = [rs("blue/shaders/px_character_skin_player.mshader", "blue/shaders/px_invisible.mshader"),
                             rs("blue/shaders/px_hair2_3color_tousle.mshader", "blue/shaders/px_invisible.mshader")]
+    if "--rda-sin-kuru" in sys.argv or "--rda-solo-body" in sys.argv:   # R2/R3: RDA solo en Body y Tailhair (ruta _f); KuruLowpoly intacto
+        rda_f = UPPER + "g_rda_tro_upperbody_02_f.mmb"
+        served = MOD / "files" / "g_rda_tro_upperbody_02_m_navi.mmb"
+        if "--esqueleto-hibrido" in sys.argv and ("--rda-solo-body" in sys.argv or "--rda-sin-kuru" in sys.argv):   # R4: matrices del esqueleto hibrido
+            import mmb_huesos as H
+            served = MOD / "files" / "g_rda_tro_upperbody_02_m_hibrido.mmb"
+            tmp = MOD / "files" / "_tmp_upperbody_parcheado.mmb"
+            hybrid_mmb = MOD / "files" / "rnf_body_01_m_player.mmb"
+            if H.cmd_parchear([str(ORIG / UPPER_MMB), str(tmp)]) or H.cmd_injertar([str(tmp), str(hybrid_mmb), str(served)]):
+                print("ERROR: no se pudo generar el torso hibrido", file=sys.stderr)
+                return 2
+            tmp.unlink()
+        if not served.exists():
+            print(f"ERROR: falta {served}", file=sys.stderr)
+            return 2
+        files[rda_f] = "files/" + served.name
+        for p in spec["patches"]:
+            name = p["asset"].rsplit("/", 1)[-1]
+            if name not in ("p_body_01_f.mgraphobject", "p_body_01_m.mgraphobject"):
+                continue
+            sex = name[len("p_body_01_")]
+            p["ops"] = [rs(ART + f"npc/rnf/default/body/{'female' if sex == 'f' else 'male'}/rnf_body_01_{sex}/rnf_body_01_{sex}.mmb", rda_f)]
+            if sex == "m":   # Tailhair del grafo m usa la cadena rnf_body_01_f
+                p["ops"].append(rs(ART + "npc/rnf/default/body/female/rnf_body_01_f/rnf_body_01_f.mmb", rda_f))
+            p["ops"] += [rs("Body", "Body_mesh")]
+            if "--rda-solo-body" not in sys.argv:   # R3: sin op Tailhair -> Vest_Mesh
+                p["ops"] += [rs("Tailhair", "Vest_Mesh")]
+            if "--rda-body-mat" in sys.argv and ("--rda-solo-body" in sys.argv or "--rda-sin-kuru" in sys.argv):   # R4: material RDA propio en el hueco Body
+                # el grafo RDA solo cita PX_Character_RDA_Human; ningun vx_* -> vx_rda null, VX_PlayerShearing intacto
+                tex = f"blue/baked/characterart/Player/body/{'female' if sex == 'f' else 'male'}/p_body_01_{sex}/textures/p_body_01_{sex}_"
+                p["ops"] += [rs("blue/shaders/px_character_skin_player.mshader", RDA_SHADER),
+                             rs(tex + "d.dds", UPPER + "Textures/g_rda_tro_upperbody_02_d.dds"),
+                             rs(tex + "n.dds", UPPER + "Textures/g_rda_tro_upperbody_02_n.dds"),
+                             rs(tex.replace("/Player/", "/player/") + "m.dds" if sex == "m" else tex + "m.dds",
+                                UPPER + "Textures/g_rda_tro_upperbody_02_m.dds")]
+    if "--rda-body-mat" in sys.argv and not ("--rda-solo-body" in sys.argv or "--rda-sin-kuru" in sys.argv):
+        print("ERROR: --rda-body-mat requiere --rda-solo-body o --rda-sin-kuru", file=sys.stderr)
+        return 2
+    if "--tailhair-invisible" in sys.argv:   # tambien vuelve invisible el pelo de KuruLowpoly (misma cadena)
+        for p in spec["patches"]:
+            if p["asset"].rsplit("/", 1)[-1] in ("p_body_01_f.mgraphobject", "p_body_01_m.mgraphobject"):
+                p["ops"].append(rs("blue/shaders/px_hair2_3color_tousle.mshader", "blue/shaders/px_invisible.mshader"))
+    if "--rda-parche" in sys.argv or "--rda-piernas" in sys.argv or "--control-rnf" in sys.argv:   # malla RDA con huesos parcheados, servida por la ruta del kuru
+        legs = "--rda-piernas" in sys.argv   # L1: piernas RDA en lugar del torso
+        kuru = "blue/baked/characterart/player/hair/shared/kuru_lowpoly_01.mmb"
+        kuru_new = "blue/baked/characterart/Player/hair/Shared/kuru_lowpoly_01.mmb"
+        control_rnf = "--control-rnf" in sys.argv   # C2: malla Na'vi original rnf_body_01_f por la ruta del kuru
+        if control_rnf:
+            patched = MOD / "files" / "rnf_body_01_f.mmb"
+            shutil.copyfile(ORIG / ART / "npc/rnf/default/body/female/rnf_body_01_f/rnf_body_01_f.mmb", patched)
+        else:
+            patched = MOD / "files" / ("g_rda_tro_lowerbody_02_m_navi.mmb" if legs else "g_rda_tro_upperbody_02_m_navi.mmb")
+        if not patched.exists():
+            print(f"ERROR: falta {patched}", file=sys.stderr)
+            return 2
+        for p in spec["patches"]:
+            if p["asset"].rsplit("/", 1)[-1] in ("p_body_01_f.mgraphobject", "p_body_01_m.mgraphobject"):
+                for o in p["ops"]:
+                    if o["new"] == UPPER_MMB:
+                        o["new"] = kuru_new
+                    if legs and o["new"] in ("Body_mesh", "Vest_Mesh", "Accesories"):
+                        o["new"] = LOWER_MESH
+                if legs:
+                    p["ops"] = [o for o in p["ops"] if not o["old"].endswith((".mshader", ".dds"))]
+                p["ops"] = [o for o in p["ops"] if o["old"].lower() != kuru_new.lower()]
+                if control_rnf:   # Body->Body, Tailhair->Tailhair (sin op), KuruLowpoly->Body; sin shader/texturas
+                    p["ops"] = [o for o in p["ops"] if not o["old"].endswith((".mshader", ".dds"))
+                                and o["new"] not in ("Body_mesh", "Vest_Mesh")]
+                    for o in p["ops"]:
+                        if o["new"] == "Accesories":
+                            o["new"] = "Body"
+        files[kuru] = "files/" + patched.name
+        if "--control-pieza" in sys.argv:   # control: la pieza original g_res_torso_base_01_m por la ruta del kuru
+            piece = ORIG / ART / "gear/player/res/torso/base/g_res_torso_base_01/g_res_torso_base_01_m.mmb"
+            shutil.copyfile(piece, MOD / "files" / piece.name)
+            files[kuru] = "files/" + piece.name
+            for p in spec["patches"]:
+                if p["asset"].rsplit("/", 1)[-1] in ("p_body_01_f.mgraphobject", "p_body_01_m.mgraphobject"):
+                    p["ops"] = [o for o in p["ops"] if not o["old"].endswith((".mshader", ".dds"))]
+                    for o in p["ops"]:
+                        if o["new"] in ("Body_mesh", "Vest_Mesh", "Accesories"):
+                            o["new"] = CONTROL_MESH
+    if "--equipo-invisible" in sys.argv:   # pelo, equipo, cabezas y kuru: todos los px_*.mshader -> px_invisible
+        invisible = "blue/shaders/px_invisible.mshader"
+        for p in spec["patches"]:
+            name = p["asset"].rsplit("/", 1)[-1]
+            if not p["asset"].startswith(GEAR_DIR) or name.startswith("p_body"):
+                continue
+            p["ops"] = [o for o in p["ops"] if not o["old"].lower().startswith("blue/shaders/px_")]
+            p["ops"] += [rs(v, invisible) for v in dict.fromkeys(_values(p["asset"]))
+                         if v.lower().startswith("blue/shaders/px_") and v.lower() != invisible]
+        kuru_graph = "blue/graph objects/prop/p_kuru_01_graph.mgraphobject"
+        spec["patches"].append({"asset": kuru_graph, "ops": [rs(v, invisible) for v in dict.fromkeys(_values(kuru_graph))
+                                if v.lower().startswith("blue/shaders/px_") and v.lower() != invisible]})
     report.update(gear_report, cabezas=len(head_patches()))
     skip = set(sys.argv[sys.argv.index("--sin") + 1].split(",")) if "--sin" in sys.argv else set()
     if skip:   # variantes de prueba: quitar un bloque para localizar el que cuelga la carga
@@ -449,6 +581,9 @@ def main() -> int:
             for key in [k for k in files if k.endswith(".anim")]:
                 files.pop(key)
         report["sin"] = sorted(skip)
+    report["variante"] = [a for a in sys.argv[1:] if a.startswith("--")]
+    report["ops_p_body_01_f"] = next((p["ops"] for p in spec["patches"] if p["asset"].endswith("/p_body_01_f.mgraphobject")), None)
+    report["vx_rda"] = None
     (MOD / "mod.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
     print(json.dumps(report, indent=1))
     return 0

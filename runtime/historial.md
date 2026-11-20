@@ -37,3 +37,19 @@ Una línea por cambio: fecha · evento. Lo escribe `kit rt` solo (añadir, cambi
 - 2026-11-09 23:26 · CAMBIADO `vida_infinita`: status=inutil
 - 2026-11-09 23:26 · CAMBIADO `vida_cueva`: status=inutil
 - 2026-11-09 23:26 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0
+- 2026-11-17 21:26 · AÑADIDO `tipo6_cueva` base+0x340B6E0 [sin probar] cueva: si tipo==1 -> 6 (perfil myNPCMaleSettings)
+- 2026-11-17 21:26 · AÑADIDO `tipo6_sitio` base+0x36A81E6 [sin probar] salto a la cueva tipo6
+- 2026-11-17 21:26 · CAMBIADO `tipo6_cueva`: enabled=True
+- 2026-11-17 21:26 · CAMBIADO `tipo6_sitio`: enabled=True
+- 2026-11-17 21:26 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=1, tipo6_sitio=1
+- 2026-11-17 21:31 · CAMBIADO `tipo6_sitio`: enabled=False
+- 2026-11-17 21:31 · CAMBIADO `tipo6_cueva`: enabled=False
+- 2026-11-18 22:12 · AÑADIDO `tipo2_cueva` base+0x340B700 [sin probar] cueva: tipo de creacion del jugador 1 -> 2 (rama Polilla sin montaje de piezas)
+- 2026-11-18 22:12 · AÑADIDO `tipo2_sitio` base+0x372E070 [sin probar] salto a tipo2_cueva (activar siempre juntos, cueva primero)
+- 2026-11-18 22:12 · CAMBIADO `tipo2_cueva`: enabled=True
+- 2026-11-18 22:12 · CAMBIADO `tipo2_sitio`: enabled=True
+- 2026-11-18 22:13 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=1, tipo2_sitio=1
+- 2026-11-18 22:17 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=1, tipo2_sitio=1
+- 2026-11-18 22:20 · AÑADIDO `tipo2_set_cueva` base+0x340B720 [sin probar] 
+- 2026-11-18 22:21 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=1, tipo2_sitio=1, tipo2_set_cueva=1, tipo2_set_sitio=1
+- 2026-11-20 23:03 · DLL INSTALADA con ignorar_zona_segura=1, zona_segura_falso=1, balas_reserva=0, balas_cargador=0, balas_contador=0, balas_reserva_real=1, balas_cargador_real=1, vida_cueva=0, vida_infinita=0, tipo6_cueva=0, tipo6_sitio=0, tipo2_cueva=0, tipo2_sitio=0, tipo2_set_cueva=0, tipo2_set_sitio=0, tipo6_limite=1, tipo6_tabla=1, tipo6_equipo=1

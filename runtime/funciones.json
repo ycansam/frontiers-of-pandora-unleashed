@@ -87,6 +87,41 @@
       "nombre": "Impacto_9a5e60",
       "rva": "0x9a5e60",
       "nota": "Disparo del jugador: una llamada por disparo (~10/s con fusil), rdx = tirador ([+0x514]==2 jugador). Sale si [+0x4d8]!=0, [+0x514]!=2 o zona segura. No es el impacto recibido ni resta vida."
+    },
+    {
+      "nombre": "cam_a",
+      "rva": "0x433a7c0",
+      "nota": "camara 1a persona"
+    },
+    {
+      "nombre": "cam_b",
+      "rva": "0x4373e60",
+      "nota": "camara 1a persona"
+    },
+    {
+      "nombre": "cam_c",
+      "rva": "0x4336bd0",
+      "nota": "camara 1a persona"
+    },
+    {
+      "nombre": "cam_d",
+      "rva": "0x436ed70",
+      "nota": "camara 1a persona"
+    },
+    {
+      "nombre": "cam_e",
+      "rva": "0x421f1e0",
+      "nota": "camara 1a persona"
+    },
+    {
+      "nombre": "cam_f",
+      "rva": "0x40bbb90",
+      "nota": "usa settings+0x1ab8"
+    },
+    {
+      "nombre": "cam_g",
+      "rva": "0x40bbda0",
+      "nota": "usa settings+0x1ab8"
     }
   ]
 }

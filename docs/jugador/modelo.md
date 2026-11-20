@@ -1,7 +1,7 @@
 # Jugador: cuerpo, esqueleto y animación (jugador como soldado RDA)
 
 Elementos y rutas: `docs/mapa/jugador.md`, `docs/mapa/jugador-rig.md`. Formato de clips: `docs/formatos/anim.md`.
-Mod vigente: `docs/mods/jugador-rda.md`.
+Soldado RDA vigente: `tipo-rda.md`.
 
 ## Cómo se monta el jugador
 1. **Rig** `p_body_01_m_rig` (los dos sexos): dos ranuras de animación.
@@ -51,4 +51,4 @@ Mod vigente: `docs/mods/jugador-rda.md`.
 |---|---|
 | Cambiar solo la malla del cuerpo en `p_body_01_f` (malla humana sobre esqueleto Na'vi) | La carga se queda al 18 % |
 | `myStandHeight` / `myCrouchHeight` para bajar la cámara | Cambia la cápsula, no la vista |
-| `jugador_rda` completo (rig humano + cuerpo, cabeza y equipo) | «Continuar» se queda en la pantalla de carga (el arranque y el menú sí funcionan); variante culpable sin determinar |
+| Reemplazo del rig Na'vi por rig humano al crear (mod `jugador_rda`, retirado) | «Continuar» se queda en la pantalla de carga (el arranque y el menú sí funcionan); variante culpable sin determinar |

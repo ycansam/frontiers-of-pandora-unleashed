@@ -12,6 +12,9 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 - [mapa/npc.md](mapa/npc.md) — archivos de NPC, IA, facciones y animación.
 - [mapa/jugador.md](mapa/jugador.md) — grafos, animsys, reflex y controlador del jugador; equivalentes del soldado RDA.
 - [mapa/jugador-rig.md](mapa/jugador-rig.md) — esqueletos, huesos, longitudes y familias de clips (jugador y RDA).
+- [mapa/jugador-modelo.md](mapa/jugador-modelo.md) — modelo visible del jugador: rig, cuerpo y 1ª persona; hijos: [cabeza-pelo](mapa/jugador-modelo-cabeza-pelo.md), [equipo](mapa/jugador-modelo-equipo.md), [carga](mapa/jugador-modelo-carga.md).
+- [mapa/jugador-esqueletos.md](mapa/jugador-esqueletos.md) — familias de huesos rnf / humano / 1ª / RDA; hijo: [bind](mapa/jugador-esqueletos-bind.md) (matrices comunes).
+- [mapa/jugador-rigs-alternativos.md](mapa/jugador-rigs-alternativos.md) — rigs de niño y bebé (esqueletos, animsys, reflex, ragdoll) y receta de un rig de jugador; hijo: [uso](mapa/jugador-rigs-alternativos-uso.md) (quién los elige, otros rigs, soldados RDA).
 - [mapa/memoria.md](mapa/memoria.md) — campos de objetos en memoria y funciones de `afop.exe`.
 
 ## NPC (mecanismos)
@@ -27,13 +30,14 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 
 ## Mods (recetas vigentes)
 - [mods/navi-hostiles.md](mods/navi-hostiles.md) — mod `navi_hostiles` (Na'vi arqueros): qué cambia cada campo.
-- [mods/jugador-rda.md](mods/jugador-rda.md) — mods `jugador_rda` y `jugador_humano` (jugador como soldado RDA): qué cambia cada bloque.
+- [mods/jugador-humano.md](mods/jugador-humano.md) — mod `jugador_humano`: velocidad y cápsula de humano.
 
 ## Jugador
-- [jugador/modelo.md](jugador/modelo.md) — cómo se monta el cuerpo del jugador: rig, piezas, animsys, cámara, cápsula e hitbox.
-- [jugador/zona-segura.md](jugador/zona-segura.md) — cómo funciona la zona segura y el parche que la anula.
-- [jugador/armas-y-municion.md](jugador/armas-y-municion.md) — armas modulares, munición como moneda, parches.
-- [jugador/vida.md](jugador/vida.md) — vida del jugador, modo dios: qué se sabe y qué no funciona.
+- [jugador/tipo-rda.md](jugador/tipo-rda.md) — jugador RDA como tipo 6 intercambiable en vivo: receta, parches, grafos probados y límites.
+- [jugador/montaje.md](jugador/montaje.md) — `SetCharacterType`, carga y promoción del grafo, equipo y sitios del tipo 2.
+- [jugador/vivo.md](jugador/vivo.md) — pruebas en vivo con Frida y capturas de la ventana del juego.
+- [jugador/modelo.md](jugador/modelo.md) — rig, piezas, animsys, cámara, cápsula e hitbox del jugador; hijos: [tipos](jugador/tipos-de-personaje.md) (enum, selector y perfiles), [consumidores](jugador/perfil-consumidores.md) (campos del perfil y quién los lee).
+- [jugador/zona-segura.md](jugador/zona-segura.md) · [armas y munición](jugador/armas-y-municion.md) · [vida](jugador/vida.md) — zona segura y su parche; armas y munición; vida y modo dios.
 
 ## Motor (`afop.exe`)
 - [motor/exe.md](motor/exe.md) — análisis del volcado, Frida, tabla de funciones (RVA).

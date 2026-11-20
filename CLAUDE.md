@@ -17,13 +17,15 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Uso: `README.md`; índic
 ## Proactividad
 - Si algo no funciona, **busca tú cómo**: datos, exe, memoria, comandos. No lo des por imposible.
 - No pidas pruebas al usuario si se puede medir: `kit probar`, conteos de Frida, log `[OVERRIDE]`.
-  **No hagas capturas de pantalla** para comprobar: las pruebas visuales y de juego las hace el usuario;
-  al entregar, dile exactamente qué observar y qué hipótesis descarta.
-- Un «no funciona» es un dato: hipótesis y siguiente prueba. Si piden algo grande, investiga y avanza.
+  Las capturas de la ventana del juego (`tools/captura.ps1`, funciona en segundo plano) están permitidas para comprobar el aspecto;
+  las pruebas de juego las hace el usuario: dile qué observar y qué hipótesis descarta.
+- **Instalar y arrancar lo haces tú** (`kit install <mod>`; juego: `cmd /c start "" steam://rungameid/2840770`, no `kit probar`, que lo cierra). El usuario solo juega.
+- **Logger de cuelgues siempre activo:** cada vez que el juego se inicie (yo o el usuario) en una sesión de desarrollo, `tools\colgado.py vigilar` (`colgado.bat`) debe estar abierto antes; si lo lanzo yo, lo arranco primero en segundo plano. Capturas en `work\colgado_*.txt`.
+- **Frida para el jugador RDA:** engancha solo `tools/frida_vivo.js` (REA `start_frida_session` attach + `load_frida_script`); los registradores pesados bajan los fps (`docs/jugador/vivo.md`). Rutas con `/` y `File` en modo `'w'`.
+- Un «no funciona» es un dato: hipótesis y siguiente prueba; si piden algo grande, investiga y avanza.
 
 ## Reglas
-- **No tocar `afop.exe` en disco.** Lógica nativa: probar con `kit rt script`, registrar con `kit rt add`.
-- **Solo un jugador.**
+- **Solo un jugador. No tocar `afop.exe` en disco.** Lógica nativa: probar con `kit rt script`, registrar con `kit rt add`.
 - **Mallas, texturas y animaciones: `blue/`.** Sin DLC3 faltan sus mallas y texturas; sus datos, animsys y
   clips sí cargan.
 - **Referencias de NPC: soldados base, nunca jefes ni élites** (vida, atributos, armadura, aturdimiento,
@@ -37,9 +39,8 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Uso: `README.md`; índic
 - **Lo extraído está indexado:** antes de extraer o barrer, `kit indice buscar`; tras extraer en masa,
   `kit indice build`.
 - Toda función de la ventana existe como comando y viceversa (`python -I tools\kit.py -h`).
-- No compartir ni subir `work/key.txt`. No versionar archivos del juego.
-- Código de terceros: en `_descargas/`, con barrido de seguridad antes de usarlo.
-- No editar `runtime/historial.md` (lo escribe el kit). Registro del kit: `work/kit_log.txt`.
+- No compartir `work/key.txt` ni versionar archivos del juego. Registro del kit: `work/kit_log.txt`.
+- Código de terceros: en `_descargas/`, con barrido de seguridad. No editar `runtime/historial.md`.
 
 ## Si vas a hacer X, lee Y
 | Tarea | Leer |
@@ -52,19 +53,12 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Uso: `README.md`; índic
 | Arco, flecha y campos de un arquero (ficha Ash) | `docs/combate/arquero-ash.md` |
 | Puntería de un NPC | `docs/combate/punteria.md` |
 | Daño, vida, armadura y muerte de un NPC | `docs/combate/dano-y-vida.md` |
-| Bandos y hostilidad | `docs/npc/facciones.md` |
+| Bandos y hostilidad; mod `navi_hostiles` | `docs/npc/facciones.md`, `docs/mods/navi-hostiles.md` |
 | Crear, clonar o convertir un NPC; cierre al cargar | `docs/npc/datos.md` |
-| Tocar el mod `navi_hostiles` | `docs/mods/navi-hostiles.md` |
-| Zonas seguras | `docs/jugador/zona-segura.md` |
-| Armas o munición del jugador | `docs/jugador/armas-y-municion.md` |
-| Vida o modo dios | `docs/jugador/vida.md` |
-| Analizar el exe o medir con Frida | `docs/motor/exe.md` |
-| Crear o instalar un parche de memoria | `docs/motor/parches-memoria.md` |
-| Consola, trampas, atajos | `docs/motor/consola-y-atajos.md` |
+| Jugador como soldado RDA, cambio de tipo en vivo | `docs/jugador/tipo-rda.md`, `docs/jugador/montaje.md`, `docs/jugador/vivo.md` |
+| Zonas seguras, armas y munición, vida del jugador | `docs/jugador/zona-segura.md`, `docs/jugador/armas-y-municion.md`, `docs/jugador/vida.md` |
+| Analizar el exe, Frida, parches de memoria, consola | `docs/motor/exe.md`, `docs/motor/parches-memoria.md`, `docs/motor/consola-y-atajos.md` |
 | Extraer assets, clave, modloader, override | `docs/formatos/paquetes.md` |
-| Editar Juice, binjuice o capas | `docs/formatos/juice.md` |
-| Leer o parchear un BV2 | `docs/formatos/bv2.md` |
-| Textos visibles y otros binarios | `docs/formatos/otros.md` |
-| Comandos del kit, índice, entorno | `docs/herramientas/kit.md` |
-| Escribir un `mod.json`, `kit probar` | `docs/herramientas/mods.md` |
+| Juice, BV2, textos y otros binarios | `docs/formatos/juice.md`, `docs/formatos/bv2.md`, `docs/formatos/otros.md` |
+| Comandos del kit, índice, `mod.json`, `kit probar` | `docs/herramientas/kit.md`, `docs/herramientas/mods.md` |
 | Avatar: The Game | `docs/juegos/avatar-the-game.md` |

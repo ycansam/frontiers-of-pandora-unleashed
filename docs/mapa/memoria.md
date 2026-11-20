@@ -19,6 +19,7 @@ Funciones con nombre: `docs/motor/exe.md`. Parches: `docs/motor/parches-memoria.
 | Entidad | `+0x4d8` | `0x9a5e60` sale si `!= 0` | Escribir 1 cerró el juego | sin fiabilidad |
 | Objeto de animación | `+0x2808` / `+0x2828` | Variables `InSafeZone` / `ShouldIgnoreSafeZone` | Las escribe código nativo | visto |
 | Registro de impacto | 0x1f0 bytes | Elemento que recorre `0x9ed509` | — | visto |
+| Apariencia del jugador | `+0x5e8` / `+0x5ec` | `PlayerCharacterType` (1 = Adult) / es hombre; constructor `0x36a8110` | Elige el perfil (`jugador/tipos-de-personaje.md`) | visto en el volcado |
 
 ## Globales y registros
 | Qué | RVA | Nota |
@@ -28,6 +29,11 @@ Funciones con nombre: `docs/motor/exe.md`. Parches: `docs/motor/parches-memoria.
 | Registro de `Agent.IsInSafeZone` | `0x1d64b51` | — |
 | Registro de `myShouldIgnoreSafeZone` | `0x2820c9d` | — |
 | Registro de variables de animación | `0x3e2ce48` / `0x3e2ce5e` | `InSafeZone` / `ShouldIgnoreSafeZone` |
+| Selector de perfil del jugador | `0xf594650` (trampolín `0x2a6e240`) | `ajustes + 8 + tipo*0x280`; mujer adulta `+0xc88` |
+| `GlobalCharacterSettings` | `[[0x98adbb8]+0xd0]` | Lector de campos `0xf5e2410`; campos del perfil `0x2bb8800` |
+| Clase del personaje jugador | vtable `0x6193a80`, constructor `0x36a3d70` | Slot 25 `0x3773340`: «grafo listo», monta el visual; tipo `+0x200`, sexo `+0x204`, apariencia `+0xa88` |
+| `SetCharacterType` | `0x3819ef0` | `(personaje, &tipo)`; solo remonta con tipos 1, 3, 4 |
+| Búsqueda de widget bajo el cursor | `0x194d7a0`, recursión `0x19f1430` | Lo que ejecuta el hilo principal en la pantalla de carga |
 | Cadena `console.cmd` | `0x60c7530` | Ficha `0x60c7570`, vtable `0x60c74f8` |
 | Cadena `Rogue.FreezePlayerInputToggle` | `0x61171b8` | — |
 | Rachas de `cc` (>= 44 bytes) | 108; la primera cerca de `0x1055` | Cuevas para código con salto `e9 rel32` (±2 GB) |
