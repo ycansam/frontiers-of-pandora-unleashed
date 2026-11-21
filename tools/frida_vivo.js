@@ -32,6 +32,38 @@ function orden(l){
     return log('pf' + t + '+' + a[2] + ': ' + hexdump(pp, {length: parseInt(a[3]), ansi: false}));
   }
   if(c === 'poke'){ var q = A(parseInt(a[1])); Memory.protect(q, 1, 'rwx'); q.writeU8(parseInt(a[2], 16)); return log('poke ' + a[1] + ' = ' + a[2]); }
+  if(c === 'equipo6'){   // cuenta llamadas del montador de equipo y alta de piezas durante el cambio
+    var cnt = {};
+    [[0x4207320,'montadorEquipo'],[0x36f09d0,'altaPieza'],[0x3817e60,'3817e60'],[0x36a8230,'ctorApariencia'],[0x381b510,'montaje']].forEach(function(x){
+      cnt[x[1]] = 0;
+      try{ Interceptor.attach(A(x[0]), {onEnter: function(){ cnt[x[1]]++; log('LLAMADA ' + x[1] + ' (' + cnt[x[1]] + ')'); }}); }catch(e){ log('no gancho ' + x[1] + ' ' + e); }
+    });
+    return log('equipo6: contadores activos');
+  }
+  if(c === 'reset'){ P = null; return log('personaje olvidado: reenganchar con localizar al cargar'); }
+  if(c === 'montador'){   // registra los argumentos del montador de equipo 0x4207320 (se llama al crear al jugador)
+    Interceptor.attach(A(0x4207320), {onEnter: function(args){
+      this.t = Date.now(); var ra = this.returnAddress;
+      log('MONTADOR rcx=' + args[0] + ' rdx=' + args[1] + ' r8=' + args[2] + ' ret=' + ra.sub(base) + ' tid=' + this.threadId);
+      try{ log('rcx[0..0x60]: ' + hexdump(args[0], {length: 0x60, ansi: false}).split(String.fromCharCode(10)).slice(1).join(' | ')); }catch(e){}
+      try{ log('rdx[0..0x40]: ' + hexdump(args[1], {length: 0x40, ansi: false}).split(String.fromCharCode(10)).slice(1).join(' | ')); }catch(e){}
+      try{ log('r8[0..0x40]: ' + hexdump(args[2], {length: 0x40, ansi: false}).split(String.fromCharCode(10)).slice(1).join(' | ')); }catch(e){}
+    }});
+    return log('montador: gancho puesto');
+  }
+  if(c === 'cabeza'){   // mide el montaje de la cabeza (item de personalizacion): montador ampliado y 0x41fb430
+    var NL = String.fromCharCode(10);
+    Interceptor.attach(A(0x4207320), {onEnter: function(args){
+      try{ var S = args[0], ent = S.add(0xa8).readPointer(); var e2 = ent.isNull() ? ptr(0) : ent.add(0x28).readPointer();
+        log('MONT2 S=' + S + ' f0=' + S.add(0xf0).readU32() + ' f8=' + S.add(0xf8).readU32() + ' a8=' + ent + ' ent=' + e2 + ' [rdx]=' + args[1].readPointer() + ' b101=' + S.add(0x101).readU8() + ' b102=' + S.add(0x102).readU8() + ' P=' + P + ' a88=' + (P ? P.add(0xa88).readPointer() : 0)); }catch(e){ log('MONT2 err ' + e); }
+    }});
+    Interceptor.attach(A(0x41fb430), {onEnter: function(args){
+      try{ var H = args[1], T = H.add(8).readPointer();
+        log('CUST rcx=' + args[0] + ' item=' + H + ' T=' + T + ' sexo=' + args[2].toInt32());
+        log('T: ' + hexdump(T, {length: 0x200, ansi: false}).split(NL).slice(1).join(' | ')); }catch(e){ log('CUST err ' + e); }
+    }});
+    return log('cabeza: ganchos puestos');
+  }
   if(c === 'rva'){ return log('rva ' + a[1] + ': ' + hexdump(A(parseInt(a[1])), {length: parseInt(a[2]), ansi: false})); }
   if(c === 'mem'){ try{ return log('mem ' + a[1] + ': ' + hexdump(ptr(a[1]), {length: parseInt(a[2]), ansi: false})); }catch(e){ return log('ERR ' + e); } }
   if(c === 'piezas'){   // piezas <ruta>|<ruta>...: lista myAdditionalGraphObjects del perfil 6 (entradas de 16 B = cadenas del motor)
@@ -48,6 +80,7 @@ function orden(l){
   }
   if(c === 'rda'){ setStr(ajustes().add(8 + 6 * 0x280 + 0x260), 'blue/graph objects/character/rda_amp_pilot_01_m.mgraphobject'); a = ['tipo', '6']; c = 'tipo'; }
   else if(c === 'navi!'){ a = ['tipo', '1']; c = 'tipo'; } else if(c === 'polilla'){ a = ['tipo', '2']; c = 'tipo'; }
+  if(c === 'montar'){ if(!P) return log('primero: localizar'); var fM = new NativeFunction(A(0x381b510), 'void', ['pointer']); pend.push(function(){ fM(P); log('montaje llamado a mano'); }); return; }
   if(!P) return log('primero: localizar');
   try{
     if(c === 'tipo'){ var n = parseInt(a[1], 10), b = Memory.alloc(4); keep.push(b); b.writeS32(n); pend.push(function(){ fTipo(P, b); log('SetCharacterType(' + n + ') -> +0x200=' + P.add(0x200).readS32()); }); }

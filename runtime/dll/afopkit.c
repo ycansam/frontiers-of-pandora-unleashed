@@ -52,7 +52,10 @@ static void *volatile g_P;
 static volatile LONG g_want_rda, g_want_navi, g_busy;
 static int g_phase;
 static ULONGLONG g_deadline;
-static DWORD g_wait_ms = 16000;
+static DWORD g_wait_ms = 16000, g_auto_ms = 3000;
+static ULONGLONG g_auto_at;
+static DWORD g_mount_ms = 0;
+static char g_out16b[16];
 static int g_tv[8];
 static char g_out16[16];
 typedef void (*SetTypeFn)(void *, int *);
@@ -103,15 +106,27 @@ static void rda_set_graph(void) {
     ((StrFn)(g_base + 0x32906c0))(g_out16, path);
     memcpy(aj + 0xf08 + 0x260, g_out16, 16);
     say("rda: grafo perfil 6 = %s", path);
+    if (g_mount_ms) { /* cabeza humana como pieza del perfil 6 (la carga la dispara el montaje tras el cambio) */
+        static const char head[] = "blue/graph objects/gear/g_rda_amppilothead_01_cau_m.mgraphobject";
+        ((StrFn)(g_base + 0x32906c0))(g_out16b, head);
+        *(void **)(aj + 0xf08 + 0x30) = g_out16b;
+        *(DWORD *)(aj + 0xf08 + 0x38) = 1;
+        *(DWORD *)(aj + 0xf08 + 0x3c) = 1;
+        say("rda: pieza de cabeza en perfil 6 = %s", head);
+    }
 }
 
 void rda_tick(void *self) {
     if (g_P == NULL) {
         if (!readable(self, 0x208) || *(void **)self != (void *)(g_base + RDA_VT_RVA)) return;
         int tp = *(int *)((BYTE *)self + 0x200);
-        if (tp == 1 || tp == 2 || tp == 6) { g_P = self; say("rda: PERSONAJE %p tipo=%d", self, tp); }
+        if (tp == 1 || tp == 2 || tp == 6) {
+            g_P = self; say("rda: PERSONAJE %p tipo=%d", self, tp);
+            if (g_auto_ms && tp != 6) { g_auto_at = GetTickCount64() + g_auto_ms; say("rda: arranque automatico RDA en %lu ms", g_auto_ms); }
+        }
         else return;
     }
+    if (g_auto_at && GetTickCount64() >= g_auto_at) { g_auto_at = 0; InterlockedExchange(&g_want_rda, 1); }
     if (InterlockedExchange(&g_busy, 1)) return; /* sin reentrada */
     if (InterlockedExchange(&g_want_rda, 0)) {
         say("rda: F7 secuencia RDA (tipo actual=%d)", *(int *)((BYTE *)g_P + 0x200));
@@ -130,6 +145,11 @@ void rda_tick(void *self) {
         if (rda_poke(g_base + 0x36a833d, &six, 1)) say("rda: poke base+0x36a833d = 06");
         rda_set_graph();
         rda_set_type(6);
+        if (g_mount_ms) { g_phase = 2; g_deadline = GetTickCount64() + g_mount_ms; }
+    } else if (g_phase == 2 && GetTickCount64() >= g_deadline) {
+        g_phase = 0;
+        ((void (*)(void *))(g_base + 0x381b510))(g_P);
+        say("rda: montaje 0x381b510 llamado (cabeza)");
     }
     InterlockedExchange(&g_busy, 0);
 }
@@ -144,6 +164,8 @@ static void rda_start(BYTE *base, const char *ini) {
     g_base = base;
     int k_rda = rda_ini_key("tecla_rda", 0x76, ini), k_navi = rda_ini_key("tecla_navi", 0x77, ini);
     g_wait_ms = (DWORD)rda_ini_key("espera_ms", 16000, ini);
+    g_auto_ms = (DWORD)rda_ini_key("auto_ms", 3000, ini);
+    g_mount_ms = (DWORD)rda_ini_key("montar_ms", 0, ini);
     say("rda: teclas rda=0x%X navi=0x%X espera=%lu ms", k_rda, k_navi, g_wait_ms);
     BYTE *vt = base + RDA_VT_RVA;
     int hooked = 0;
