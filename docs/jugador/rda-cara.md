@@ -14,8 +14,8 @@ gorra, cara humana, chaleco y esqueleto de cabeza propio; CharacterPhantom; cont
 | Grafo | Resultado |
 |---|---|
 | `samson_gunner_character` (`rda_jugador_gunner1`) | **Sí.** Cara humana correcta; necesita el manejador de nulos (abajo). Hay linterna y visor `Upperbody_Glass` propios del NPC |
-| `meshpreview_characterobject_rda_male` + piel `hmn_head_01_d` (`rda_cara5a`) | Cara visible pero con costuras y tono naranja (UV de pieza de equipo con `px_basic`); el visor `Upperbody_Glass` se ve como cono |
-| ídem con `Upperbody_Glass` -> `Upperbody_Accessories` (`rda_cara5c`) | Quita el cono; la piel sigue mal |
+| `meshpreview_characterobject_rda_male` + piel `hmn_head_01_d` | Cara visible pero con costuras y tono naranja (UV de pieza de equipo con `px_basic`); el visor `Upperbody_Glass` se ve como cono |
+| ídem con `Upperbody_Glass` -> `Upperbody_Accessories` | Quita el cono; la piel sigue mal |
 | `human_character_01` | Cierra el juego (`0x43143c9`, nodo `Agent:*` ausente) |
 
 ## Componentes de agente ausentes (DLL `veh_nulo`)
@@ -25,5 +25,4 @@ Un grafo de NPC lee componentes que el jugador no tiene. El manejador (`AddVecto
 - Un manejador que salta la instrucción cada vez no vale: el segundo fallo se repite por fotograma y agota cualquier tope.
 
 ## Herramientas (`tools/`)
-- `salta_nulo.js` (mismo manejador por Frida, registra en `work/salta_nulo.txt`), `excepcion.js` (registra dirección y pila del fallo).
-- `trace_piezas.js` y `cabeza_fake.js`: mediciones del registro de piezas (0x3737d40); cada `SetCharacterType` repite 18 registros y un `aplicar`.
+- `salta_nulo.js`: el mismo manejador por Frida (registra en `work/salta_nulo.txt`). Cada `SetCharacterType` repite 18 registros de pieza (0x3737d40) y un `aplicar`.
