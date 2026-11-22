@@ -42,7 +42,10 @@ munición ilimitada y Na'vi hostiles.
    jugador (el grafo usa `rda_animsystem` de NPC), animación de apuntar, cámara a altura humana, tecla de cambio en la DLL, `myGraphObject`
    del perfil 6 por datos (hoy por Frida) y el interior hueco del casco. El reemplazo por rig humano al crear cuelga la carga al 18 %.
 
-## Jugador RDA, en curso (2026-11-20)
+## Jugador RDA, en curso (2026-11-22)
+- **Cara humana resuelta** (grafo `samson_gunner`, manejador de nulos en la DLL): `jugador/rda-cara.md`. Quedan animaciones, puntería y cámara.
+
+## Jugador RDA (2026-11-20)
 - Hecho en vivo (Frida + 3 parches de la DLL `tipo6_*`, sin probar tras reiniciar): `tipo 6` <-> `tipo 1`, soldado RDA con casco de respirador y
   el equipo Na'vi oculto; control de adulto con arma. Mecanismo: `jugador/montaje.md`; método de prueba: `jugador/vivo.md`.
 - Siguiente: cámara, animaciones y puntería (`jugador/tipo-rda.md`, «Limites conocidos»); luego el perfil 6 por datos y la tecla en la DLL.

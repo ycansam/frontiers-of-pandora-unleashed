@@ -1,0 +1,105 @@
+{
+  "nota": "meshpreview + piel hmn_head_01: costuras naranja; sustituido por rda_gunner",
+  "patches": [
+    {
+      "asset": "blue/graph objects/character/meshpreview_characterobject_rda_male.mgraphobject",
+      "to": "blue/graph objects/character/rda_jugador_cara5a.mgraphobject",
+      "ops": [
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_grey_d.dds",
+          "new": "blue/baked/characterart/NPC/shared/textures/skin/hmn_head_01_d.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/snowdrop/dev/assets/textures/flat/sd_flat_normal_128_n.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_n.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_rough_plastic_m.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_m.dds"
+        }
+      ]
+    },
+    {
+      "asset": "blue/graph objects/character/meshpreview_characterobject_rda_male.mgraphobject",
+      "to": "blue/graph objects/character/rda_jugador_cara5b.mgraphobject",
+      "ops": [
+        {
+          "op": "replace_string",
+          "old": "blue/shaders/px_basic.mshader",
+          "new": "blue/shaders/px_character_skin_human_face.mshader"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_grey_d.dds",
+          "new": "blue/baked/characterart/NPC/shared/textures/skin/hmn_head_01_d.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/snowdrop/dev/assets/textures/flat/sd_flat_normal_128_n.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_n.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_rough_plastic_m.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_m.dds"
+        }
+      ]
+    },
+    {
+      "asset": "blue/graph objects/character/meshpreview_characterobject_rda_male.mgraphobject",
+      "to": "blue/graph objects/character/rda_jugador_cara5c.mgraphobject",
+      "ops": [
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_grey_d.dds",
+          "new": "blue/baked/characterart/NPC/shared/textures/skin/hmn_head_01_d.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/snowdrop/dev/assets/textures/flat/sd_flat_normal_128_n.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_n.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_rough_plastic_m.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_m.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "Upperbody_Glass",
+          "new": "Upperbody_Accessories"
+        }
+      ]
+    },
+    {
+      "asset": "blue/graph objects/character/meshpreview_characterobject_rda_male.mgraphobject",
+      "to": "blue/graph objects/character/rda_jugador_cara5d.mgraphobject",
+      "ops": [
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_grey_d.dds",
+          "new": "blue/baked/characterart/NPC/shared/textures/skin/hmn_head_01_d.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/snowdrop/dev/assets/textures/flat/sd_flat_normal_128_n.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_n.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_rough_plastic_m.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_m.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "Upperbody_Glass",
+          "new": "Upperbody_Arms"
+        }
+      ]
+    }
+  ],
+  "estado": "inutil"
+}

@@ -1,0 +1,32 @@
+{
+  "nota": "grafo cara3/cara4 con malla humana sobre meshpreview: cuello roto; sustituido por rda_gunner",
+  "patches": [
+    {
+      "asset": "blue/graph objects/character/meshpreview_characterobject_rda_male.mgraphobject",
+      "to": "blue/graph objects/character/rda_jugador_cara4.mgraphobject",
+      "ops": [
+        {
+          "op": "replace_string",
+          "old": "blue/baked/characterart/Gear/npc/rda/trooper/head/g_rda_tro_head_01/g_rda_tro_head_01_m.mmb",
+          "new": "blue/baked/characterart/NPC/human/head/male/hmn_head_01_m/hmn_head_01_m.mmb"
+        },
+        {
+          "op": "replace_string",
+          "old": "head_01_m",
+          "new": "head"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/sd_gn_default_grey_d.dds",
+          "new": "blue/baked/characterart/NPC/shared/textures/skin/hmn_head_01_d.dds"
+        },
+        {
+          "op": "replace_string",
+          "old": "snowdrop/baked/snowdrop/dev/assets/textures/flat/sd_flat_normal_128_n.dds",
+          "new": "blue/baked/characterart/NPC/human/head/female/hmn_head_01_f/textures/hmn_head_01_f_n.dds"
+        }
+      ]
+    }
+  ],
+  "estado": "inutil"
+}

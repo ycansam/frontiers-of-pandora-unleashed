@@ -34,6 +34,7 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 
 ## Jugador
 - [jugador/tipo-rda.md](jugador/tipo-rda.md) — jugador RDA como tipo 6 intercambiable en vivo: receta, parches, grafos probados y límites.
+- [jugador/rda-cara.md](jugador/rda-cara.md) — grafo `samson_gunner` como jugador RDA con cara humana; manejador de componentes nulos; grafos probados.
 - [jugador/montaje.md](jugador/montaje.md) — `SetCharacterType`, carga y promoción del grafo, equipo y sitios del tipo 2.
 - [jugador/vivo.md](jugador/vivo.md) — pruebas en vivo con Frida y capturas de la ventana del juego.
 - [jugador/modelo.md](jugador/modelo.md) — rig, piezas, animsys, cámara, cápsula e hitbox del jugador; hijos: [tipos](jugador/tipos-de-personaje.md) (enum, selector y perfiles), [consumidores](jugador/perfil-consumidores.md) (campos del perfil y quién los lee).

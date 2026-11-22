@@ -8,7 +8,7 @@ var VT = A(0x6193a80), SETTINGS = A(0x98adbb8);
 var fTipo = new NativeFunction(A(0x3819ef0), 'void', ['pointer', 'pointer']);     // SetCharacterType(personaje, &tipo)
 var fTex = new NativeFunction(A(0x381a770), 'void', ['pointer', 'int']);           // texturas de la apariencia: (apariencia, indice)
 var fStr = new NativeFunction(A(0x32906c0), 'pointer', ['pointer', 'pointer']);    // cadena del motor (16 B) desde char*
-var keep = [], pend = [], P = null, parcheado = null;
+var keep = [], pend = [], P = null, parcheado = null, G3;
 function ajustes(){ var g = SETTINGS.readPointer(); return g.add(0xd0).readPointer(); }
 function perfil(){ var t = P.add(0x200).readS32(); return ajustes().add((t === 1 && !P.add(0x204).readU8()) ? 0xc88 : 8 + t * 0x280); }
 function setStr(p, s){ var c = Memory.allocUtf8String(s); keep.push(c); var nb = Memory.alloc(16); keep.push(nb); fStr(nb, c); Memory.copy(p, nb, 16); }
@@ -63,6 +63,156 @@ function orden(l){
         log('T: ' + hexdump(T, {length: 0x200, ansi: false}).split(NL).slice(1).join(' | ')); }catch(e){ log('CUST err ' + e); }
     }});
     return log('cabeza: ganchos puestos');
+  }
+  if(c === 'cadena'){   // cuenta las funciones de montaje con su pila de llamadas (RVA) durante una recarga de partida
+    [[0x3737d40,'gear3737d40'],[0x3817e60,'3817e60'],[0x36f09d0,'altaPieza'],[0x3737ff0,'3737ff0'],[0x36f2bf0,'36f2bf0'],[0x4207320,'montador'],[0x381b510,'montaje'],[0x37abbe0,'37abbe0'],[0x3818250,'3818250'],[0x381a770,'381a770']].forEach(function(x){
+      try{ Interceptor.attach(A(x[0]), {onEnter: function(args){
+        var bt = Thread.backtrace(this.context, Backtracer.FUZZY).slice(0, 6).map(function(a){ return a.sub(base).toString(16); }).join(' < ');
+        log('FN ' + x[1] + ' rcx=' + args[0] + ' bt=' + bt);
+      }}); }catch(e){ log('no gancho ' + x[1]); }
+    });
+    return log('cadena: ganchos puestos');
+  }
+  if(c === 'items'){   // 0x3737d40(apariencia, item, 0): registra la ruta de grafo de cada item de equipo montado
+    var seen = {};
+    Interceptor.attach(A(0x3737d40), {onEnter: function(args){
+      try{
+        var H = args[1], T = H.add(8).readPointer(), found = '';
+        for(var o = 0; o < 0x300 && !found; o += 8){
+          try{ var q = T.add(o).readPointer(); if(q.compare(ptr(0x10000)) < 0) continue; var st = q.readUtf8String(60); if(st && st.indexOf('blue/') === 0) found = o.toString(16) + ':' + q.readUtf8String(110); }catch(e){}
+        }
+        if(!seen[H]){ seen[H] = 1; log('ITEM app=' + args[0] + ' H=' + H + ' T=' + T + ' ' + found); }
+      }catch(e){ log('ITEM err ' + e); }
+    }});
+    return log('items: gancho puesto');
+  }
+  if(c === 'tstr'){   // tstr <T>...: cadenas apuntadas desde un objeto (itemtype)
+    a.slice(1).forEach(function(t){
+      var T = ptr(t), out = [];
+      for(var o = 0; o < 0x200; o += 8){
+        try{ var q = T.add(o).readPointer(); if(q.compare(ptr(0x10000)) < 0) continue; var st = q.readUtf8String(100);
+          if(st && st.length > 5 && /^[ -~]+$/.test(st)) out.push(o.toString(16) + '=' + st); }catch(e){}
+      }
+      log('TSTR ' + t + ': ' + out.join(' ; '));
+    });
+    return;
+  }
+  if(c === 'rutas'){   // engancha [vtable_item+0x10] (devuelve la ruta del grafo del item) y registra lo que devuelve
+    var hooked = {};
+    Interceptor.attach(A(0x3737d40), {onEnter: function(args){
+      try{
+        var H = args[1], vt = H.readPointer(), fn = vt.add(0x10).readPointer();
+        if(hooked[fn]) return; hooked[fn] = 1;
+        log('ITEMVT vt=' + vt.sub(base) + ' fn=' + fn.sub(base));
+        Interceptor.attach(fn, {onEnter: function(a){ this.h = a[0]; this.sx = a[1].toInt32() & 0xff; }, onLeave: function(r){
+          try{ var sp = r, s0 = ''; var cap = sp.add(0xf).readU8();
+            s0 = cap ? sp.readPointer().readUtf8String(120) : sp.readUtf8String(15);
+            log('RUTA vt=' + vt.sub(base) + ' item=' + this.h + ' sexo=' + this.sx + ' -> ' + s0); }catch(e){ log('RUTA err ' + e); }
+        }});
+      }catch(e){ log('rutas err ' + e); }
+    }});
+    return log('rutas: gancho puesto');
+  }
+  if(c === 'tabla'){   // volcado de las ranuras de equipo montadas en la apariencia actual (A+0xc0+idx*0x28) y su cabecera
+    if(!P) return log('primero: localizar');
+    var Ap = P.add(0xa88).readPointer(), outs = [];
+    for(var i = 0; i <= 32; i++){
+      try{ var e = Ap.add(0xc0 + i * 0x28), sp = e.add(0xf).readU8() ? e.readPointer().readUtf8String(100) : e.readUtf8String(15);
+        if(sp) outs.push(i + '=' + sp + ' T=' + e.add(0x10).readPointer()); }catch(x){}
+    }
+    log('TABLA tipo=' + P.add(0x200).readS32() + ' A=' + Ap + ' b99=' + Ap.add(0x99).readU8() + ' n_piezas=' + Ap.add(0x18).readU32() + ' :: ' + outs.join(' ; '));
+    return;
+  }
+  if(c === 'cabeza2'){   // monta la cabeza humana sobre la apariencia ACTUAL [P+0xa88] (item de cabeza del jugador con la ruta cambiada en su vtable)
+    if(!P) return log('primero: localizar');
+    var ruta = l.trim().substring(8).trim() || 'blue/graph objects/gear/g_rda_amppilothead_01_cau_m.mgraphobject';
+    var rp = Memory.allocUtf8String(ruta); keep.push(rp);
+    var fIt = new NativeFunction(A(0x28d3de0), 'pointer', ['pointer', 'pointer']);
+    var fMt = new NativeFunction(A(0x3737d40), 'void', ['pointer', 'pointer', 'int']);
+    var fFin = new NativeFunction(A(0x3737ff0), 'void', ['pointer']);
+    var fLoad = new NativeFunction(A(0x36f2bf0), 'void', ['pointer']);
+    var vfn = new NativeCallback(function(it, sx, v){ return rp; }, 'pointer', ['pointer', 'uint', 'uint']); keep.push(vfn);
+    pend.push(function(){
+      var Ap = P.add(0xa88).readPointer(), E = P.add(0x210).readPointer(), hi = Memory.alloc(4); keep.push(hi); hi.writeS32(16);
+      var item = fIt(E, hi); log('cabeza2: A=' + Ap + ' E=' + E + ' item=' + item);
+      if(item.isNull()) return log('cabeza2: sin item de cabeza');
+      var ov = item.readPointer(), hv = Memory.alloc(8 * 66); keep.push(hv);
+      Memory.copy(hv, ov.sub(8), 8 * 66); hv.add(8 * 3).writePointer(vfn);
+      var n48 = item.add(0x48).readU32(); item.add(0x48).writeU32(0);
+      item.writePointer(hv.add(8));
+      try{ fMt(Ap, item, 0); fFin(Ap); }catch(e){ log('cabeza2 err ' + e); }
+      item.writePointer(ov); item.add(0x48).writeU32(n48);
+      log('cabeza2: montado en A; cargando piezas'); try{ fLoad(Ap); }catch(e){ log('cabeza2 load err ' + e); }
+    });
+    return;
+  }
+  if(c === 'piezas2'){   // entradas de piezas de la apariencia actual: [A+0x10]+0x10 + i*0xf0, cuenta en A+0x18
+    if(!P) return log('primero: localizar');
+    var A2 = P.add(0xa88).readPointer(), cnt = A2.add(0x18).readU32(), base0 = A2.add(0x10).readPointer().add(0x10), res = [];
+    for(var i2 = 0; i2 < cnt && i2 < 40; i2++){
+      var en = base0.add(i2 * 0xf0), nm = '';
+      try{ nm = en.add(0xf).readU8() ? en.readPointer().readUtf8String(70) : en.readUtf8String(15); }catch(x){}
+      res.push(i2 + ':' + nm + ' d0=' + en.add(0xd0).readU8() + ' d2=' + en.add(0xd2).readU8() + ' a4=' + en.add(0xa4).readU32());
+    }
+    log('PIEZAS tipo=' + P.add(0x200).readS32() + ' A=' + A2 + ' n=' + cnt + ' :: ' + res.join(' | '));
+    return;
+  }
+  if(c === 'cabeza3' || c === 'cabeza0'){   // cabeza3: vtable del item cambiada de forma persistente; cabeza0: restaura
+    if(!P) return log('primero: localizar');
+    if(c === 'cabeza0'){ pend.push(function(){ if(G.item){ G.item.writePointer(G.ov); G.item.add(0x48).writeU32(G.n48); log('cabeza0: restaurado'); } }); return; }
+    var G = (typeof G3 !== 'undefined') ? G3 : (G3 = {});
+    var rutaN = l.trim().substring(8).trim() || 'blue/graph objects/gear/g_rda_amppilothead_01_cau_m.mgraphobject';
+    if(!G.buf){ G.buf = Memory.alloc(300); keep.push(G.buf); }
+    G.buf.writeUtf8String(rutaN); var rp3 = G.buf; log('cabeza3 ruta=' + rutaN);
+    var fIt3 = new NativeFunction(A(0x28d3de0), 'pointer', ['pointer', 'pointer']);
+    var fMt3 = new NativeFunction(A(0x3737d40), 'void', ['pointer', 'pointer', 'int']);
+    var fFin3 = new NativeFunction(A(0x3737ff0), 'void', ['pointer']);
+    var fLoad3 = new NativeFunction(A(0x36f2bf0), 'void', ['pointer']);
+    var vfn3 = new NativeCallback(function(it, sx, v){ return rp3; }, 'pointer', ['pointer', 'uint', 'uint']); keep.push(vfn3);
+    pend.push(function(){
+      var Ap = P.add(0xa88).readPointer(), E = P.add(0x210).readPointer(), hi = Memory.alloc(4); keep.push(hi); hi.writeS32(16);
+      var item = fIt3(E, hi); if(item.isNull()) return log('cabeza3: sin item');
+      if(!G.item){ G.item = item; G.ov = item.readPointer(); G.n48 = item.add(0x48).readU32();
+        var mb = Process.enumerateModules()[0], cur = G.ov;
+        if(cur.compare(mb.base) < 0 || cur.compare(mb.base.add(mb.size)) >= 0){   // vtable fuera del exe: viene de un script descargado; copiar la de otro item (ranura 14)
+          var h14 = Memory.alloc(4); keep.push(h14); h14.writeS32(14); var it14 = fIt3(E, h14);
+          if(!it14.isNull()){ G.ov = it14.readPointer(); G.n48 = it14.add(0x48).readU32(); log('cabeza3: vtable original recuperada de la ranura 14 n48=' + G.n48); } }
+        G.hv = Memory.alloc(8 * 66); keep.push(G.hv); Memory.copy(G.hv, G.ov.sub(8), 8 * 66); G.hv.add(8 * 3).writePointer(vfn3); }
+      item.add(0x48).writeU32(0); item.writePointer(G.hv.add(8));
+      try{ fMt3(Ap, item, 0); fFin3(Ap); fLoad3(Ap); log('cabeza3: montada en A=' + Ap + ' (vtable persistente)'); }catch(e){ log('cabeza3 err ' + e); }
+    });
+    return;
+  }
+  if(c === 'expr'){   // alta de piezas del perfil Na'vi en la apariencia actual: 0x36f09d0(A, {ptr lista, cuenta}) y carga 0x36f2bf0(A)
+    if(!P) return log('primero: localizar');
+    var rs2 = l.trim().substring(5).split('|').map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+    if(!rs2.length) rs2 = ['blue/graph objects/gear/p_eyeexpression.mgraphobject'];
+    var arr = Memory.alloc(16 * rs2.length), hdr = Memory.alloc(16); keep.push(arr); keep.push(hdr);
+    rs2.forEach(function(r, i){ setStr(arr.add(16 * i), r); });
+    hdr.writePointer(arr); hdr.add(8).writeU32(rs2.length); hdr.add(12).writeU32(rs2.length);
+    var fAlta = new NativeFunction(A(0x36f09d0), 'void', ['pointer', 'pointer']), fL2 = new NativeFunction(A(0x36f2bf0), 'void', ['pointer']);
+    pend.push(function(){ var Ap = P.add(0xa88).readPointer(); try{ fAlta(Ap, hdr); fL2(Ap); log('expr: alta ' + rs2.join(',') + ' en A=' + Ap + ' n=' + Ap.add(0x18).readU32()); }catch(e){ log('expr err ' + e); } });
+    return;
+  }
+  if(c === 'marca'){ return log('MARCA ' + a.slice(1).join(' ')); }
+  if(c === 'trazar'){   // traza de alta/baja/carga de piezas con sus rutas
+    function cs(p){ try{ return p.readUtf8String(110); }catch(e){ return '?'; } }
+    [[0x36f0b50, 2, 'REG'], [0x37fe9c0, 1, 'DEL'], [0x3818d40, 2, 'g3818d40'], [0x3818500, 2, 'g3818500'], [0x38173f0, 2, 'g38173f0'], [0x36f0ce0, 3, 'tex36f0ce0']].forEach(function(x){
+      try{ Interceptor.attach(A(x[0]), {onEnter: function(args){ log('TR ' + x[2] + ' ' + cs(args[x[1]])); }}); }catch(e){ log('no gancho ' + x[2]); }
+    });
+    [[0x36f09d0, 'altaPiezas'], [0x3817e60, '3817e60'], [0x3737ff0, '3737ff0'], [0x36f2bf0, 'cargaPiezas'], [0x381b510, 'montaje'], [0x4207320, 'montador'], [0x41fb430, 'custom41fb430'], [0x3737d40, 'equipo3737d40']].forEach(function(x){
+      try{ Interceptor.attach(A(x[0]), {onEnter: function(args){ log('TR ' + x[1]); }}); }catch(e){ log('no gancho ' + x[1]); }
+    });
+    return log('trazar: ganchos puestos');
+  }
+  if(c === 'vts'){   // vtables de los items de las ranuras 0..20 del jugador (RVA) para identificar clases; 'vts fix' copia la de la ranura 18 (pelo, personalizacion) a la 16
+    if(!P) return log('primero: localizar');
+    var fI = new NativeFunction(A(0x28d3de0), 'pointer', ['pointer', 'pointer']), Ev = P.add(0x210).readPointer(), outv = [];
+    for(var si = 0; si <= 20; si++){ var hh = Memory.alloc(4); hh.writeS32(si); var it = fI(Ev, hh); if(!it.isNull()){ var vv = it.readPointer(); outv.push(si + ':' + (vv.compare(base) >= 0 && vv.compare(base.add(0xa000000)) < 0 ? vv.sub(base).toString(16) : 'HEAP' + vv) + ' n48=' + it.add(0x48).readU32()); } }
+    log('VTS ' + outv.join(' | '));
+    if(a[1] === 'fix'){ var h16 = Memory.alloc(4); h16.writeS32(16); var h18 = Memory.alloc(4); h18.writeS32(18); var i16 = fI(Ev, h16), i18 = fI(Ev, h18);
+      if(!i16.isNull() && !i18.isNull()){ i16.writePointer(i18.readPointer()); log('vts: vtable de la ranura 16 = la de la 18 (' + i18.readPointer().sub(base).toString(16) + ')'); } }
+    return;
   }
   if(c === 'rva'){ return log('rva ' + a[1] + ': ' + hexdump(A(parseInt(a[1])), {length: parseInt(a[2]), ansi: false})); }
   if(c === 'mem'){ try{ return log('mem ' + a[1] + ': ' + hexdump(ptr(a[1]), {length: parseInt(a[2]), ansi: false})); }catch(e){ return log('ERR ' + e); } }

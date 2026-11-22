@@ -1,0 +1,27 @@
+{
+ "nota": "Jugador RDA con el grafo del soldado samson_gunner (cara humana montada, CharacterPhantom). gunner1 igual; gunner2 con shader de piel humana",
+ "patches": [
+  {
+   "asset": "blue/graph objects/character/samson_gunner_character.mgraphobject",
+   "to": "blue/graph objects/character/rda_jugador_gunner1.mgraphobject",
+   "ops": [
+    {
+     "op": "replace_string",
+     "old": "blue/shaders/px_character_navi_npc_face.mshader",
+     "new": "blue/shaders/px_character_navi_npc_face.mshader"
+    }
+   ]
+  },
+  {
+   "asset": "blue/graph objects/character/samson_gunner_character.mgraphobject",
+   "to": "blue/graph objects/character/rda_jugador_gunner2.mgraphobject",
+   "ops": [
+    {
+     "op": "replace_string",
+     "old": "blue/shaders/px_character_navi_npc_face.mshader",
+     "new": "blue/shaders/px_character_skin_human_face.mshader"
+    }
+   ]
+  }
+ ]
+}

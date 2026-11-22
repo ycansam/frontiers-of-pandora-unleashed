@@ -55,7 +55,7 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Uso: `README.md`; índic
 | Daño, vida, armadura y muerte de un NPC | `docs/combate/dano-y-vida.md` |
 | Bandos y hostilidad; mod `navi_hostiles` | `docs/npc/facciones.md`, `docs/mods/navi-hostiles.md` |
 | Crear, clonar o convertir un NPC; cierre al cargar | `docs/npc/datos.md` |
-| Jugador como soldado RDA, cambio de tipo en vivo | `docs/jugador/tipo-rda.md`, `docs/jugador/montaje.md`, `docs/jugador/vivo.md` |
+| Jugador como soldado RDA, cambio de tipo en vivo | `docs/jugador/tipo-rda.md`, `docs/jugador/rda-cara.md`, `docs/jugador/montaje.md`, `docs/jugador/vivo.md` |
 | Zonas seguras, armas y munición, vida del jugador | `docs/jugador/zona-segura.md`, `docs/jugador/armas-y-municion.md`, `docs/jugador/vida.md` |
 | Analizar el exe, Frida, parches de memoria, consola | `docs/motor/exe.md`, `docs/motor/parches-memoria.md`, `docs/motor/consola-y-atajos.md` |
 | Extraer assets, clave, modloader, override | `docs/formatos/paquetes.md` |

@@ -97,8 +97,9 @@ static void rda_navi_on(void) {
     if (rda_poke(g_base + 0x3819efa, on, 8)) say("rda: navi on");
 }
 
+static char g_rda_grafo[260] = "blue/graph objects/character/rda_amp_pilot_01_m.mgraphobject";
 static void rda_set_graph(void) {
-    static const char path[] = "blue/graph objects/character/rda_amp_pilot_01_m.mgraphobject";
+    const char *path = g_rda_grafo;
     BYTE *g = *(BYTE **)(g_base + 0x98adbb8);
     if (!g || !readable(g + 0xd0, 8)) { say("rda: ajustes no disponibles (global nulo)"); return; }
     BYTE *aj = *(BYTE **)(g + 0xd0);
@@ -116,6 +117,89 @@ static void rda_set_graph(void) {
     }
 }
 
+/* ---- Cabeza humana del jugador RDA ---- */
+static int g_cab = 1, g_cab_poke = 0, g_cab_tex = 0, g_cab_navi = 0;
+static DWORD g_cab_reload_ms = 0;
+static char g_cabeza_ruta[260] = "blue/graph objects/gear/g_rda_amppilothead_01_cau_m.mgraphobject";
+static char g_tmp16[16];
+static void *g_hvt[65];
+
+static const char *rda_head_vfn(void *it, unsigned sx, unsigned v) { (void)it; (void)sx; (void)v; return g_cabeza_ruta; }
+
+/* texto de una cadena motor de 16 B (en linea o puntero); NULL si no legible */
+static const char *rda_s16(const BYTE *e) {
+    if (!e || !readable(e, 16)) return NULL;
+    const char *p = e[0xf] ? *(const char **)e : (const char *)e;
+    if (!p || !readable(p, 1)) return NULL;
+    for (int i = 0; i < 260; i++) {
+        if (!readable(p + i, 1)) return NULL;
+        if (!p[i]) return p;
+    }
+    return NULL;
+}
+
+static void rda_cabeza(int desmontar) {
+    BYTE *P = (BYTE *)g_P;
+    if (!P || !readable(P + 0xa88, 8) || !readable(P + 0x210, 8)) { say("rda: cabeza: personaje no legible"); return; }
+    BYTE *A = *(BYTE **)(P + 0xa88), *E = *(BYTE **)(P + 0x210);
+    if (!A || !E || !readable(A, 0x6b0) || !readable(E, 8)) { say("rda: cabeza: A=%p E=%p no legibles", (void *)A, (void *)E); return; }
+    int hidx = -1; BYTE *hT = NULL;
+    for (int idx = 0; idx <= 32; idx++) {
+        BYTE *e = A + 0xc0 + idx * 0x28;
+        const char *t = rda_s16(e);
+        if (!t || !t[0]) continue;
+        BYTE *T = *(BYTE **)(e + 0x10);
+        say("rda: cabeza: ranura %d T=%p '%s'", idx, (void *)T, t);
+        if (hidx < 0 && strstr(t, "gear/p_head_")) { hidx = idx; hT = T; }
+    }
+    if (hidx < 0) { say("rda: cabeza: item no encontrado (sin ranura gear/p_head_)"); return; }
+    BYTE *item = ((BYTE *(*)(void *, int *))(g_base + 0x28d3de0))(E, &hidx);
+    int ok = item && readable(item, 0x50) && *(BYTE **)(item + 8) == hT && hT && readable(hT, 0x134) && *(int *)(hT + 0x130) == hidx;
+    if (!ok) {
+        item = NULL;
+        for (int s = 0; s <= 32 && !item; s++) {
+            int si = s;
+            BYTE *it = ((BYTE *(*)(void *, int *))(g_base + 0x28d3de0))(E, &si);
+            if (it && readable(it, 0x50) && *(BYTE **)(it + 8) == hT) item = it;
+        }
+    }
+    if (!item) { say("rda: cabeza: item no encontrado"); return; }
+    say("rda: cabeza: ranura cabeza idx=%d item=%p", hidx, (void *)item);
+    if (desmontar) {
+        for (int idx = 0; idx <= 32; idx++) {
+            if (idx == hidx) continue;
+            const char *t = rda_s16(A + 0xc0 + idx * 0x28);
+            if (!t || !t[0]) continue;
+            int ii = idx;
+            void *ret = ((void *(*)(void *, void *, int *))(g_base + 0x377c4f0))(A, g_tmp16, &ii);
+            const char *rt = rda_s16((BYTE *)ret);
+            if (rt) {
+                char buf[272];
+                strncpy(buf, rt, sizeof buf - 1); buf[sizeof buf - 1] = 0;
+                ((void (*)(void *, const char *))(g_base + 0x37fe9c0))(A, buf);
+            }
+            ((void (*)(void *))(g_base + 0x3296fb0))(g_tmp16);
+            say("rda: cabeza: desmontada ranura %d", idx);
+        }
+    }
+    void **ov = *(void ***)item;
+    int cnt = 65;
+    while (cnt > 4 && !readable(ov - 1, (size_t)cnt * 8)) cnt--;
+    if (!readable(ov - 1, (size_t)cnt * 8)) { say("rda: cabeza: vtable no legible"); return; }
+    memset(g_hvt, 0, sizeof g_hvt);
+    memcpy(g_hvt, ov - 1, (size_t)cnt * 8);
+    g_hvt[1 + 2] = (void *)rda_head_vfn;
+    DWORD n = *(DWORD *)(item + 0x48);
+    *(void ***)item = &g_hvt[1];
+    if (!g_cab_tex) *(DWORD *)(item + 0x48) = 0;
+    ((void (*)(void *, void *, int))(g_base + 0x3737d40))(A, item, 0);
+    ((void (*)(void *))(g_base + 0x3737ff0))(A);
+    *(void ***)item = ov;
+    *(DWORD *)(item + 0x48) = n;
+    const char *res = rda_s16(A + 0xc0 + hidx * 0x28);
+    say("rda: cabeza: ranura %d ahora '%s' (%s)", hidx, res ? res : "?", res && !strcmp(res, g_cabeza_ruta) ? "OK" : "distinta");
+}
+
 void rda_tick(void *self) {
     if (g_P == NULL) {
         if (!readable(self, 0x208) || *(void **)self != (void *)(g_base + RDA_VT_RVA)) return;
@@ -129,6 +213,14 @@ void rda_tick(void *self) {
     if (g_auto_at && GetTickCount64() >= g_auto_at) { g_auto_at = 0; InterlockedExchange(&g_want_rda, 1); }
     if (InterlockedExchange(&g_busy, 1)) return; /* sin reentrada */
     if (InterlockedExchange(&g_want_rda, 0)) {
+        if (g_cab && g_cab_navi) {
+            say("rda: cabeza: F7 solo cabeza (cabeza_navi=1)");
+            rda_cabeza(0);
+            BYTE *A = *(BYTE **)((BYTE *)g_P + 0xa88);
+            if (A && readable(A, 8)) { ((void (*)(void *))(g_base + 0x36f2bf0))(A); say("rda: cabeza: 0x36f2bf0 llamado"); }
+            InterlockedExchange(&g_busy, 0);
+            return;
+        }
         say("rda: F7 secuencia RDA (tipo actual=%d)", *(int *)((BYTE *)g_P + 0x200));
         rda_navi_on();
         rda_set_type(1);
@@ -140,12 +232,27 @@ void rda_tick(void *self) {
         rda_navi_on();
         rda_set_type(1);
     } else if (g_phase == 1 && GetTickCount64() >= g_deadline) {
-        static const BYTE six = 0x06;
+        static const BYTE six = 0x06, two = 0x02;
         g_phase = 0;
+        if (g_cab) {
+            const BYTE *v = g_cab_poke ? &six : &two;
+            if (rda_poke(g_base + 0x36a833d, v, 1)) say("rda: poke base+0x36a833d = %02X", *v);
+            rda_set_graph();
+            rda_cabeza(!g_cab_poke);
+            rda_set_type(6);
+            if (g_cab_reload_ms) { g_phase = 3; g_deadline = GetTickCount64() + g_cab_reload_ms; say("rda: cabeza: recarga en %lu ms", g_cab_reload_ms); }
+            InterlockedExchange(&g_busy, 0);
+            return;
+        }
         if (rda_poke(g_base + 0x36a833d, &six, 1)) say("rda: poke base+0x36a833d = 06");
         rda_set_graph();
         rda_set_type(6);
         if (g_mount_ms) { g_phase = 2; g_deadline = GetTickCount64() + g_mount_ms; }
+    } else if (g_phase == 3 && GetTickCount64() >= g_deadline) {
+        g_phase = 0;
+        BYTE *A = *(BYTE **)((BYTE *)g_P + 0xa88);
+        if (A && readable(A, 8)) { ((void (*)(void *))(g_base + 0x36f2bf0))(A); say("rda: cabeza: recarga 0x36f2bf0 llamada"); }
+        else say("rda: cabeza: recarga omitida (A no legible)");
     } else if (g_phase == 2 && GetTickCount64() >= g_deadline) {
         g_phase = 0;
         ((void (*)(void *))(g_base + 0x381b510))(g_P);
@@ -160,12 +267,34 @@ static int rda_ini_key(const char *name, int def, const char *ini) {
     return b[0] ? (int)strtol(b, NULL, 0) : def;
 }
 
+/* ---- Grafos de NPC como jugador: componentes de agente ausentes ----
+   El motor lee [[obj+0x28]+0x690] (0x36f355c) y [[obj+0x740]+0x3e50] (0x1c75493) sin comprobar nulo.
+   0x36f355c: salta a la salida que el propio codigo usa si [obj+0x28] es nulo (0x36f35ad).
+   0x1c75493: apunta [obj+0x740] a un bloque de ceros y reintenta (el codigo ya trata [..+0x3e50]==0). */
+static BYTE g_ceros[0x6000];
+static LONG CALLBACK veh_nulo(PEXCEPTION_POINTERS ep) {
+    if (ep->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || !g_base) return EXCEPTION_CONTINUE_SEARCH;
+    CONTEXT *c = ep->ContextRecord; DWORD64 rip = c->Rip, b = (DWORD64)g_base;
+    if (rip == b + 0x36f355c && c->Rcx == 0) { c->Rip = b + 0x36f35ad; return EXCEPTION_CONTINUE_EXECUTION; }
+    if (rip == b + 0x1c75493 && c->Rax == 0 && c->Rsi > 0x10000) { *(void **)(c->Rsi + 0x740) = g_ceros; c->Rax = (DWORD64)g_ceros; return EXCEPTION_CONTINUE_EXECUTION; }
+    return EXCEPTION_CONTINUE_SEARCH;
+}
+
 static void rda_start(BYTE *base, const char *ini) {
     g_base = base;
+    AddVectoredExceptionHandler(1, veh_nulo); say("rda: manejador de componentes nulos instalado");
     int k_rda = rda_ini_key("tecla_rda", 0x76, ini), k_navi = rda_ini_key("tecla_navi", 0x77, ini);
     g_wait_ms = (DWORD)rda_ini_key("espera_ms", 16000, ini);
     g_auto_ms = (DWORD)rda_ini_key("auto_ms", 3000, ini);
+    { char r[260]; GetPrivateProfileStringA("rda", "grafo", "", r, sizeof r, ini); if (r[0]) { strncpy(g_rda_grafo, r, sizeof g_rda_grafo - 1); g_rda_grafo[sizeof g_rda_grafo - 1] = 0; } say("rda: grafo=%s", g_rda_grafo); }
     g_mount_ms = (DWORD)rda_ini_key("montar_ms", 0, ini);
+    g_cab = rda_ini_key("cabeza", 1, ini);
+    g_cab_poke = rda_ini_key("cabeza_poke", 0, ini);
+    g_cab_tex = rda_ini_key("cabeza_texturas", 0, ini);
+    g_cab_reload_ms = (DWORD)rda_ini_key("cabeza_recarga_ms", 0, ini);
+    g_cab_navi = rda_ini_key("cabeza_navi", 0, ini);
+    { char r[260]; GetPrivateProfileStringA("rda", "cabeza_ruta", "", r, sizeof r, ini); if (r[0]) strcpy(g_cabeza_ruta, r); }
+    say("rda: cabeza=%d poke=%d texturas=%d recarga=%lu navi=%d ruta=%s", g_cab, g_cab_poke, g_cab_tex, g_cab_reload_ms, g_cab_navi, g_cabeza_ruta);
     say("rda: teclas rda=0x%X navi=0x%X espera=%lu ms", k_rda, k_navi, g_wait_ms);
     BYTE *vt = base + RDA_VT_RVA;
     int hooked = 0;
