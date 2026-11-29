@@ -9,6 +9,16 @@
      "op": "replace_string",
      "old": "blue/shaders/px_character_navi_npc_face.mshader",
      "new": "blue/shaders/px_character_navi_npc_face.mshader"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/nodes/compounds/human_character_base_skeleton_01.mcompoundnode",
+     "new": "blue/nodes/compounds/human_character_base_skeleton_01_codex.mcompoundnode"
+    },
+    {
+     "op": "replace_string",
+     "old": "human_character_base_skeleton_01",
+     "new": "human_character_base_skeleton_01_codex"
     }
    ]
   },
@@ -20,6 +30,16 @@
      "op": "replace_string",
      "old": "blue/shaders/px_character_navi_npc_face.mshader",
      "new": "blue/shaders/px_character_skin_human_face.mshader"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/nodes/compounds/human_character_base_skeleton_01.mcompoundnode",
+     "new": "blue/nodes/compounds/human_character_base_skeleton_01_codex.mcompoundnode"
+    },
+    {
+     "op": "replace_string",
+     "old": "human_character_base_skeleton_01",
+     "new": "human_character_base_skeleton_01_codex"
     }
    ]
   }

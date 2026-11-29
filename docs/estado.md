@@ -10,6 +10,7 @@ munición ilimitada y Na'vi hostiles.
 | Na'vi enemigos en el mapa | Hecho, probado | Mod `navi_hostiles` (facción) | `npc/facciones.md` |
 | Na'vi que atacan con arco y animación | Hecho, probado: tensan, apuntan, sueltan, corren con el arco, flechas de tamaño normal; te disparan y te matan | Mod `navi_hostiles` (clon del Ash + animsys del Ash) | `mods/navi-hostiles.md` |
 | Na'vi con combate normal (reciben daño, reaccionan, mueren, fallan, se cubren) | En prueba. Probado: reciben daño y mueren con vida de soldado base. Sin comprobar: daño de flecha y cadencia | Ver «Qué falta» 1 | `combate/dano-y-vida.md` |
+| Jugador RDA con animaciones del Na'vi (capas, saltos, agachado) | En prueba, mejor resultado hasta ahora; faltan manos, brazos y algunas transiciones | `kit install rda_animsys` + `afopkit.ini [rda] clips_humanos` | `jugador/rda-animaciones.md` |
 | Vida infinita | No conseguido | Falta localizar la resta de vida | `jugador/vida.md` |
 | Consola / menú de trampas | No conseguido | Datos presentes; despachador protegido | `motor/consola-y-atajos.md` |
 | Crear NPC desde la DLL | No conseguido | Función de creación sin localizar; no hace falta | `npc/datos.md` |
@@ -43,6 +44,7 @@ munición ilimitada y Na'vi hostiles.
    del perfil 6 por datos (hoy por Frida) y el interior hueco del casco. El reemplazo por rig humano al crear cuelga la carga al 18 %.
 
 ## Jugador RDA, en curso (2026-11-22)
+- **Pendiente (pedido del usuario):** el cambio Na'vi <-> RDA debe ser directo y en vivo, sin pasar por la Polilla: hoy el juego nace Polilla (`tipo2_*`) y la secuencia pasa por Na'vi real antes de tipo 6 (`jugador/tipo-rda.md`).
 - **Cara humana resuelta** (grafo `samson_gunner`, manejador de nulos en la DLL): `jugador/rda-cara.md`. Quedan animaciones, puntería y cámara.
 
 ## Jugador RDA (2026-11-20)

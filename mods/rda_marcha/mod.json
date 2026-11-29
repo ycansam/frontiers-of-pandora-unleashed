@@ -1,0 +1,19 @@
+{
+  "nota": "sustituido: el animsys del Na'vi con clips humanizados usa las velocidades originales",
+  "patches": [
+    {
+      "asset": "blue/game system data/juice/controller/controllersettings.juice",
+      "ops": [
+        {
+          "op": "set",
+          "key": "mySpeed",
+          "value": "7.5",
+          "scope": [
+            "myOnGroundFastSprintMovementSpeedSettings"
+          ]
+        }
+      ]
+    }
+  ],
+  "estado": "inutil"
+}

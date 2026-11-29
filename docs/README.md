@@ -1,7 +1,6 @@
 # Documentación — índice
 
-Un archivo = un tema del juego o del kit, con su estado vigente. Sin crónica.
-Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo comprueba junto con los enlaces).
+Un archivo = un tema, con su estado vigente, sin crónica. Límite ~60 líneas y ~6 KB (`python -I tools\check_docs.py`).
 
 ## General
 - [estado.md](estado.md) — objetivos, qué está instalado y qué falta (todos los pendientes). Leer al empezar una sesión.
@@ -29,12 +28,12 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 - [combate/arquero-ash.md](combate/arquero-ash.md) — ficha del arquero Ash: `.mnpc`, arco, flecha, árbol.
 
 ## Mods (recetas vigentes)
-- [mods/navi-hostiles.md](mods/navi-hostiles.md) — mod `navi_hostiles` (Na'vi arqueros): qué cambia cada campo.
-- [mods/jugador-humano.md](mods/jugador-humano.md) — mod `jugador_humano`: velocidad y cápsula de humano.
+- [mods/navi-hostiles.md](mods/navi-hostiles.md) (Na'vi arqueros) · [mods/jugador-humano.md](mods/jugador-humano.md) (velocidad y cápsula de humano) — qué cambia cada campo.
 
 ## Jugador
 - [jugador/tipo-rda.md](jugador/tipo-rda.md) — jugador RDA como tipo 6 intercambiable en vivo: receta, parches, grafos probados y límites.
 - [jugador/rda-cara.md](jugador/rda-cara.md) — grafo `samson_gunner` como jugador RDA con cara humana; manejador de componentes nulos; grafos probados.
+- [jugador/rda-animaciones.md](jugador/rda-animaciones.md) — animaciones del RDA: animsys del Na'vi con clips humanizados en memoria; qué no funciona; medición.
 - [jugador/montaje.md](jugador/montaje.md) — `SetCharacterType`, carga y promoción del grafo, equipo y sitios del tipo 2.
 - [jugador/vivo.md](jugador/vivo.md) — pruebas en vivo con Frida y capturas de la ventana del juego.
 - [jugador/modelo.md](jugador/modelo.md) — rig, piezas, animsys, cámara, cápsula e hitbox del jugador; hijos: [tipos](jugador/tipos-de-personaje.md) (enum, selector y perfiles), [consumidores](jugador/perfil-consumidores.md) (campos del perfil y quién los lee).
@@ -49,14 +48,13 @@ Límite: ~60 líneas y ~6 KB por archivo (`python -I tools\check_docs.py` lo com
 - [formatos/paquetes.md](formatos/paquetes.md) — SDF, clave, Galanthus, extractor, modloader y `[OVERRIDE]`.
 - [formatos/juice.md](formatos/juice.md) — Juice de texto, binjuice, capas Lua y variables de pizarra.
 - [formatos/bv2.md](formatos/bv2.md) — binario BV2: cabecera, cadenas, cola, qué se puede editar.
+- [formatos/animdatas.md](formatos/animdatas.md) — estructura `animDatas` del animsys (duración, distancia, velocidad por clip) y su codificación de floats.
 - [formatos/anim.md](formatos/anim.md) — clip `.anim` (ACL: constantes y rangos editables) y nodos del `.mmb`.
 - [formatos/otros.md](formatos/otros.md) — localización (`.locpackbin`) y resto de binarios.
 
 ## Herramientas
-- [herramientas/kit.md](herramientas/kit.md) — comandos del kit por tarea, índice de lo extraído, entorno.
-- [herramientas/mods.md](herramientas/mods.md) — `mod.json`: operaciones, `kit probar`, errores de carga.
+- [herramientas/kit.md](herramientas/kit.md) (comandos, índice, entorno) · [herramientas/mods.md](herramientas/mods.md) (`mod.json`, `kit probar`, errores de carga).
 
 ## Otros juegos
 - [juegos/avatar-the-game.md](juegos/avatar-the-game.md) — Avatar: The Game (2009): desempaquetado y formatos Dunia.
-
 No tocar: `runtime/historial.md` (lo escribe el kit).

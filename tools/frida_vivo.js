@@ -8,7 +8,7 @@ var VT = A(0x6193a80), SETTINGS = A(0x98adbb8);
 var fTipo = new NativeFunction(A(0x3819ef0), 'void', ['pointer', 'pointer']);     // SetCharacterType(personaje, &tipo)
 var fTex = new NativeFunction(A(0x381a770), 'void', ['pointer', 'int']);           // texturas de la apariencia: (apariencia, indice)
 var fStr = new NativeFunction(A(0x32906c0), 'pointer', ['pointer', 'pointer']);    // cadena del motor (16 B) desde char*
-var keep = [], pend = [], P = null, parcheado = null, G3;
+var keep = [], pend = [], P = null, parcheado = null, G3, CLIPSAV = {}, CLIPBLOB = null;
 function ajustes(){ var g = SETTINGS.readPointer(); return g.add(0xd0).readPointer(); }
 function perfil(){ var t = P.add(0x200).readS32(); return ajustes().add((t === 1 && !P.add(0x204).readU8()) ? 0xc88 : 8 + t * 0x280); }
 function setStr(p, s){ var c = Memory.allocUtf8String(s); keep.push(c); var nb = Memory.alloc(16); keep.push(nb); fStr(nb, c); Memory.copy(p, nb, 16); }
@@ -112,6 +112,42 @@ function orden(l){
       }catch(e){ log('rutas err ' + e); }
     }});
     return log('rutas: gancho puesto');
+  }
+  if(c === 'clipswap' || c === 'cliprest'){   // clipswap [paquete]: apunta +0x80 de cada clip tpp registrado a su versión humana (work/rda_clips_humanos.bin); cliprest: restaura
+    var fBus2 = new NativeFunction(A(0x180b870), 'pointer', ['pointer', 'pointer']);
+    if(c === 'cliprest'){ pend.push(function(){ var nr = 0; Object.keys(CLIPSAV).forEach(function(k){ ptr(k).add(0x80).writePointer(CLIPSAV[k]); nr++; }); CLIPSAV = {}; log('cliprest: ' + nr + ' clips restaurados'); }); return; }
+    var pq = l.trim().substring(9).trim() || 'C:/Users/yeray/Documents/Proyectos/avatar-fop-mod/work/rda_clips_humanos.bin';
+    if(!CLIPBLOB){ var ab = File.readAllBytes(pq); CLIPBLOB = Memory.alloc(ab.byteLength); CLIPBLOB.writeByteArray(ab); keep.push(CLIPBLOB); log('clipswap: paquete leído ' + ab.byteLength + ' B'); }
+    var BL = CLIPBLOB;
+    pend.push(function(){
+      var n = BL.add(4).readU32(), p = 8, ok = 0, ya = 0, noreg = 0, mal = 0;
+      for(var i = 0; i < n; i++){
+        var lr = BL.add(p).readU16(); p += 2; var rt = BL.add(p).readUtf8String(lr); p += lr;
+        var off = BL.add(p).readU32(), ln = BL.add(p + 4).readU32(); p += 8; var data = BL.add(p); p += ln;
+        var sl = fBus2(A(0x8de3ae8), Memory.allocUtf8String(rt)); if(sl.isNull()){ noreg++; continue; }
+        var obj = sl.readPointer(), cur = obj.add(0x80).readPointer(), nq = data.add(off);
+        if(cur.add(8).readU32() !== 0xac10ac10 || nq.add(8).readU32() !== 0xac10ac10 || cur.readU32() !== nq.readU32()){ mal++; continue; }
+        if(CLIPSAV[obj.toString()]){ ya++; continue; }
+        CLIPSAV[obj.toString()] = cur; obj.add(0x80).writePointer(nq); ok++;
+      }
+      log('clipswap: ' + ok + ' cambiados, ' + ya + ' ya cambiados, ' + noreg + ' no registrados, ' + mal + ' incoherentes de ' + n);
+    });
+    return;
+  }
+  if(c === 'clip'){   // clip <ruta>: busca el clip en el registro del motor (0x180b870 sobre la tabla 0x8de3ae8) y localiza los campos que apuntan a sus datos ACL
+    var rutaC = l.trim().substring(5).trim(), sC = Memory.allocUtf8String(rutaC); keep.push(sC);
+    var fBus = new NativeFunction(A(0x180b870), 'pointer', ['pointer', 'pointer']);
+    pend.push(function(){
+      var slot = fBus(A(0x8de3ae8), sC); log('clip ' + rutaC + ' slot=' + slot);
+      if(slot.isNull()) return log('clip: NO registrado');
+      var obj = slot.readPointer(); log('clip obj=' + obj + ' fmt(+70,+74,+78)=' + obj.add(0x70).readU32() + ',' + obj.add(0x74).readU32() + ',' + obj.add(0x78).readU32());
+      log(hexdump(obj, { length: 0x100, ansi: false }));
+      for(var o = 0; o < 0x100; o += 8){
+        try{ var q = obj.add(o).readPointer(); if(q.compare(ptr('0x10000')) < 0) continue; if(!Process.findRangeByAddress(q)) continue;
+          var tag = q.add(8).readU32(); if(tag === 0xac10ac10) log('  F=0x' + o.toString(16) + ': ACL en q=' + q + ' size=' + q.readU32() + ' hash=' + q.add(4).readU32() + ' hdr=' + hexdump(q.add(8), { length: 16, header: false, ansi: false }).split('\n')[0]);
+        }catch(e){} }
+    });
+    return;
   }
   if(c === 'tabla'){   // volcado de las ranuras de equipo montadas en la apariencia actual (A+0xc0+idx*0x28) y su cabecera
     if(!P) return log('primero: localizar');

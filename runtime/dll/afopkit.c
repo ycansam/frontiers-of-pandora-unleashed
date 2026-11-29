@@ -117,6 +117,62 @@ static void rda_set_graph(void) {
     }
 }
 
+/* ---- Clips de animacion con proporciones humanas (jugador RDA) ----
+   El animsys del jugador pide sus clips tpp* al registro global de clips residentes (0x180b870 sobre la tabla 0x8de3ae8): ruta -> objeto.
+   El objeto guarda en +0x80 el puntero al bloque ACL (tamano, hash, etiqueta 10 ac 10 ac); el decodificador lo lee en cada muestreo.
+   Paquete work/rda_clips_humanos.bin (tools/gen_rda_animsys.py): por clip, ruta, desplazamiento ACL y .anim convertido a proporciones humanas.
+   Tipo 6: se apunta +0x80 a la version humana; tipo 1: se restaura el puntero original. Los bloques tienen el mismo tamano y formato. */
+#define CLIP_TABLA 0x8de3ae8
+#define CLIP_BUSCA 0x180b870
+#define CLIP_MAX 1400
+static BYTE *g_clipblob;
+static BYTE *g_clip_obj[CLIP_MAX], *g_clip_orig[CLIP_MAX];
+static int g_clip_n, g_clip_on;
+
+static void rda_clips_load(const char *ini) {
+    char path[MAX_PATH];
+    GetPrivateProfileStringA("rda", "clips_humanos", "", path, sizeof path, ini);
+    if (!path[0]) { say("rda: clips humanos: sin clave clips_humanos en [rda]"); return; }
+    HANDLE h = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (h == INVALID_HANDLE_VALUE) { say("rda: clips humanos: no se abre %s", path); return; }
+    DWORD sz = GetFileSize(h, NULL), got = 0;
+    BYTE *m = (BYTE *)VirtualAlloc(NULL, sz, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    if (m && ReadFile(h, m, sz, &got, NULL) && got == sz && !memcmp(m, "RDAC", 4)) { g_clipblob = m; say("rda: clips humanos cargados: %lu bytes, %lu clips", sz, *(DWORD *)(m + 4)); }
+    else say("rda: clips humanos: lectura incorrecta de %s", path);
+    CloseHandle(h);
+}
+
+static void rda_clips_swap(int on) {
+    if (!g_clipblob) return;
+    typedef void *(*FindFn)(void *, const char *);
+    FindFn find = (FindFn)(g_base + CLIP_BUSCA);
+    if (!on) {
+        int r = 0;
+        for (int i = 0; i < g_clip_n; i++) if (readable(g_clip_obj[i] + 0x80, 8)) { *(BYTE **)(g_clip_obj[i] + 0x80) = g_clip_orig[i]; r++; }
+        g_clip_n = 0; g_clip_on = 0; say("rda: clips: %d restaurados (Na'vi)", r);
+        return;
+    }
+    if (g_clip_on) return;
+    DWORD n = *(DWORD *)(g_clipblob + 4); BYTE *p = g_clipblob + 8; int ok = 0, noreg = 0, mal = 0;
+    g_clip_n = 0;
+    for (DWORD i = 0; i < n; i++) {
+        WORD lr = *(WORD *)p; char ruta[300]; if (lr >= sizeof ruta) break;
+        memcpy(ruta, p + 2, lr); ruta[lr] = 0; p += 2 + lr;
+        DWORD off = *(DWORD *)p, ln = *(DWORD *)(p + 4); BYTE *data = p + 8; p += 8 + ln;
+        void *slot = find(g_base + CLIP_TABLA, ruta);
+        if (!slot || !readable(slot, 8)) { noreg++; continue; }
+        BYTE *obj = *(BYTE **)slot;
+        if (!obj || !readable(obj, 0x100)) { noreg++; continue; }
+        BYTE *cur = *(BYTE **)(obj + 0x80), *nq = data + off;
+        if (!cur || !readable(cur, 16) || *(DWORD *)(cur + 8) != 0xac10ac10 || *(DWORD *)(nq + 8) != 0xac10ac10 || *(DWORD *)cur != *(DWORD *)nq) { mal++; continue; }
+        if (g_clip_n >= CLIP_MAX) break;
+        g_clip_obj[g_clip_n] = obj; g_clip_orig[g_clip_n] = cur; g_clip_n++;
+        *(BYTE **)(obj + 0x80) = nq; ok++;
+    }
+    g_clip_on = 1;
+    say("rda: clips: %d cambiados a humano, %d no registrados, %d incoherentes de %lu", ok, noreg, mal, (unsigned long)n);
+}
+
 /* ---- Cabeza humana del jugador RDA ---- */
 static int g_cab = 1, g_cab_poke = 0, g_cab_tex = 0, g_cab_navi = 0;
 static DWORD g_cab_reload_ms = 0;
@@ -224,6 +280,7 @@ void rda_tick(void *self) {
         say("rda: F7 secuencia RDA (tipo actual=%d)", *(int *)((BYTE *)g_P + 0x200));
         rda_navi_on();
         rda_set_type(1);
+        rda_clips_swap(0);
         g_phase = 1;
         g_deadline = GetTickCount64() + g_wait_ms;
     } else if (InterlockedExchange(&g_want_navi, 0)) {
@@ -231,6 +288,7 @@ void rda_tick(void *self) {
         g_phase = 0;
         rda_navi_on();
         rda_set_type(1);
+        rda_clips_swap(0);
     } else if (g_phase == 1 && GetTickCount64() >= g_deadline) {
         static const BYTE six = 0x06, two = 0x02;
         g_phase = 0;
@@ -239,6 +297,7 @@ void rda_tick(void *self) {
             if (rda_poke(g_base + 0x36a833d, v, 1)) say("rda: poke base+0x36a833d = %02X", *v);
             rda_set_graph();
             rda_cabeza(!g_cab_poke);
+            rda_clips_swap(1);
             rda_set_type(6);
             if (g_cab_reload_ms) { g_phase = 3; g_deadline = GetTickCount64() + g_cab_reload_ms; say("rda: cabeza: recarga en %lu ms", g_cab_reload_ms); }
             InterlockedExchange(&g_busy, 0);
@@ -246,6 +305,7 @@ void rda_tick(void *self) {
         }
         if (rda_poke(g_base + 0x36a833d, &six, 1)) say("rda: poke base+0x36a833d = 06");
         rda_set_graph();
+        rda_clips_swap(1);
         rda_set_type(6);
         if (g_mount_ms) { g_phase = 2; g_deadline = GetTickCount64() + g_mount_ms; }
     } else if (g_phase == 3 && GetTickCount64() >= g_deadline) {
@@ -288,6 +348,7 @@ static void rda_start(BYTE *base, const char *ini) {
     g_auto_ms = (DWORD)rda_ini_key("auto_ms", 3000, ini);
     { char r[260]; GetPrivateProfileStringA("rda", "grafo", "", r, sizeof r, ini); if (r[0]) { strncpy(g_rda_grafo, r, sizeof g_rda_grafo - 1); g_rda_grafo[sizeof g_rda_grafo - 1] = 0; } say("rda: grafo=%s", g_rda_grafo); }
     g_mount_ms = (DWORD)rda_ini_key("montar_ms", 0, ini);
+    rda_clips_load(ini);
     g_cab = rda_ini_key("cabeza", 1, ini);
     g_cab_poke = rda_ini_key("cabeza_poke", 0, ini);
     g_cab_tex = rda_ini_key("cabeza_texturas", 0, ini);

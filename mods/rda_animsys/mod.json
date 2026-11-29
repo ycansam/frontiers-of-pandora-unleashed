@@ -1,0 +1,121 @@
+{
+ "nota": "Animsys por capas del jugador RDA: copia del player_third_person_animsystem (estructura por capas) con TODOS los clips, esqueleto maestro, solver y ragdoll cambiados por RDA/humanos (rda_anim_tabla.py --aplicar). Compuesto _codex solo para el gunner del jugador (los soldados NPC no lo usan).",
+ "patches": [
+  {
+   "asset": "baked_animsys/blue/animation/player_third_person_animsystem.manimsysbin",
+   "to": "baked_animsys/blue/animation/rda_jugador_animsystem.manimsysbin",
+   "ops": [
+    {
+     "op": "replace_string",
+     "old": "blue/baked/Animation/Rigs/Player/Third_Person/Player_BionIk_Solver_Rig.biksolver",
+     "new": "blue/baked/animation/rigs/human/human_bionik_solver_rig.biksolver"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/Animation/Rigs/Player/Third_Person/Player_Third_Person_Ragdoll.mragdoll",
+     "new": "blue/baked/animation/rigs/human/human_ragdoll.mragdoll"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_body_animation(1).partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_animation(1).partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_body_ragdoll(1).partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_ragdoll(1).partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_body_partial(1).partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_partial(1).partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_player_fullmotors.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_full_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_body_death_partial.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_partial_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_kuru_loose(2).partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_kuru_animation(1).partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_body_partial_rider.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_kuru_flight.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_locomotion_kuru_partialragdoll.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_tail.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_player_paperdoll.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_player_kuru_partialragdoll.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_ragdoll_player_tail_partialragdoll.partialragdollprofile",
+     "new": "blue/animation/human_ragdoll_rda_zero_motor.partialragdollprofile"
+    },
+    {
+     "op": "replace_string",
+     "old": "CameraMarker",
+     "new": "Do_Not_Delete"
+    },
+    {
+     "op": "replace_string",
+     "old": "FlinchAngle",
+     "new": "StrafeAngle"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/animation/player_third_person_animsystem.manimsys",
+     "new": "blue/animation/rda_jugador_animsystem.manimsys"
+    }
+   ]
+  },
+  {
+   "asset": "blue/nodes/compounds/human_character_base_skeleton_01_codex.mcompoundnode",
+   "ops": [
+    {
+     "op": "replace_string",
+     "old": "blue/animation/rda_animsystem.manimsys",
+     "new": "blue/animation/rda_jugador_animsystem.manimsys"
+    },
+    {
+     "op": "replace_string",
+     "old": "RDA_Soldier",
+     "new": "Rda_Jugador_Animsystem"
+    }
+   ]
+  }
+ ]
+}

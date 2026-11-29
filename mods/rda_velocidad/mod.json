@@ -1,0 +1,40 @@
+{
+  "nota": "con el animsys del Na'vi (clips originales) el ritmo de pasos va a la velocidad original; bajar velocidades lo desajusta",
+  "patches": [
+    {
+      "asset": "blue/game system data/juice/controller/controllersettings.juice",
+      "ops": [
+        {
+          "op": "set",
+          "key": "mySpeed",
+          "value": "3.2",
+          "scope": [
+            "myOnGroundWalkMovementSpeedSettings"
+          ]
+        },
+        {
+          "op": "set",
+          "key": "mySpeed",
+          "value": "5.0",
+          "scope": [
+            "myOnGroundSlowSprintMovementSpeedSettings"
+          ]
+        },
+        {
+          "op": "set",
+          "key": "mySpeed",
+          "value": "6.5",
+          "scope": [
+            "myOnGroundFastSprintMovementSpeedSettings"
+          ]
+        },
+        {
+          "op": "set",
+          "key": "myRestrictedMovementWalkSpeed",
+          "value": "1.8"
+        }
+      ]
+    }
+  ],
+  "estado": "inutil"
+}
