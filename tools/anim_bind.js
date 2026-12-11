@@ -4,7 +4,7 @@ var SL = [[12, "SYNC_ANIM_VAR"], [12, "NO_SYNC"], [56, "MotionTypeMode"], [72, "
 var f = new File('C:/Users/yeray/Documents/Proyectos/avatar-fop-mod/work/anim_bind.txt', 'w'), t0 = Date.now(), G = {};
 var VER = ['MovementSpeed','IsZoomingIn','ToolIsZooming','StandingAim','LookEffectsMultiplier','LookAtVector','AimVector','GroundState','IsAlreadyDead','RateOfTurn'];
 function L(s){ f.write('[' + (Date.now() - t0) + '] ' + s + '\n'); f.flush(); }
-Interceptor.attach(B.add(0x3e2b610), { onEnter: function(a){ this.th = a[0]; this.tb = a[1]; },
+Interceptor.attach(B.add(0x3e2b5f0), { onEnter: function(a){ this.th = a[0]; this.tb = a[1]; },
   onLeave: function(r){
     var th = this.th, tb = this.tb, ok = [], no = [];
     G.th = th; G.tb = tb; G.idx = {};

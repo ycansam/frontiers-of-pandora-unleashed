@@ -30,6 +30,12 @@
 2. Que el jugador pueda apuntarles y reciban daño: `docs/combate/dano-y-vida.md`.
 3. Que ataquen exige comportamiento: `docs/npc/acciones.md`. Receta: `docs/mods/navi-hostiles.md`.
 
+## Soldados aliados (en vivo)
+`tools/rda_bando.js` (Frida, con soldados cerca): apunta la facción del jugador (`+0x488` de sus objetos
+`0x6193a80` y `0x5975c38`) a la RDA. Es la versión en vivo de pasar `myIsPlayerFaction` a `RDAFaction`.
+Dura mientras el script esté cargado y se restaura al descargarlo. Objeto de facción: nombre en `+0x10`.
+Anular la hostilidad en `0x1dabab0` no basta: los soldados siguen atacando.
+
 ## No funciona
 - Solo relaciones de facción: los Na'vi no cambian de conducta (mod `transfusion_rda`, inútil).
 - Dentro de la aldea, con solo datos de NPC, el jugador no puede golpear: hace falta el parche de zona

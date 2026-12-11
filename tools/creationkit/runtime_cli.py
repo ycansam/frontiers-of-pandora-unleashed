@@ -5,7 +5,7 @@ from .config import Config
 from .runtime_dll import RuntimeDll
 from .runtime_patches import Patch, frida_script
 
-ACTIONS = ("list", "add", "enable", "disable", "mark", "build", "install", "uninstall", "status", "script")
+ACTIONS = ("list", "add", "enable", "disable", "mark", "build", "mod", "install", "uninstall", "status", "script")
 
 
 def add_parser(sub) -> None:
@@ -43,6 +43,8 @@ def run(config: Config, args: argparse.Namespace) -> int:
     elif action == "mark":
         _need(args, "state")
         store.update(args.name, status=args.state, **({"note": args.note} if args.note else {}))
+    elif action == "mod":
+        dll.build_mod()
     elif action == "build":
         dll.build()
     elif action == "install":

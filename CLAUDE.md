@@ -19,7 +19,8 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Uso: `README.md`; índic
 - No pidas pruebas al usuario si se puede medir: `kit probar`, conteos de Frida, log `[OVERRIDE]`.
   Las capturas de la ventana del juego (`tools/captura.ps1`, funciona en segundo plano) están permitidas para comprobar el aspecto;
   las pruebas de juego las hace el usuario: dile qué observar y qué hipótesis descarta.
-- **Instalar y arrancar lo haces tú** (`kit install <mod>`; juego: `cmd /c start "" steam://rungameid/2840770`, no `kit probar`, que lo cierra). El usuario solo juega.
+- **El juego no se cierra ni se reinicia (regla obligatoria, todo el proyecto).** Todo cambio entra en vivo por DLL: `python -I tools/rda.py aplicar`
+  (`rda_mod.dll`: código, parches, paquetes y `[rda]`). Si algo exige reiniciar, pídelo antes y espera. Lo que solo exista como mod de datos, llévalo a la DLL.
 - **Logger de cuelgues siempre activo:** cada vez que el juego se inicie (yo o el usuario) en una sesión de desarrollo, `tools\colgado.py vigilar` (`colgado.bat`) debe estar abierto antes; si lo lanzo yo, lo arranco primero en segundo plano. Capturas en `work\colgado_*.txt`.
 - **Frida para el jugador RDA:** engancha solo `tools/frida_vivo.js` (REA `start_frida_session` attach + `load_frida_script`); los registradores pesados bajan los fps (`docs/jugador/vivo.md`). Rutas con `/` y `File` en modo `'w'`.
 - Un «no funciona» es un dato: hipótesis y siguiente prueba; si piden algo grande, investiga y avanza.
@@ -49,6 +50,7 @@ Modding de *Avatar: Frontiers of Pandora* (un jugador). Uso: `README.md`; índic
 | Algo no responde; decidir mod o DLL | `docs/metodo.md` |
 | Buscar qué archivo controla algo | `docs/mapa/datos.md`, `docs/mapa/npc.md`, `docs/mapa/memoria.md` |
 | Cambiar la conducta o el combate de un NPC | `docs/npc/acciones.md` |
+| Animación del RDA con clips Dunia, ACL, poses dinámicas | `docs/jugador/rda-dinamico.md`, `docs/jugador/rda-retarget-dunia.md`, `docs/formatos/acl13.md`, `docs/jugador/rda-intentos-fallidos.md` |
 | Animación, arma visible o postura de un NPC | `docs/npc/animaciones.md` |
 | Arco, flecha y campos de un arquero (ficha Ash) | `docs/combate/arquero-ash.md` |
 | Puntería de un NPC | `docs/combate/punteria.md` |

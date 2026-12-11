@@ -38,7 +38,7 @@ for b in RDA:
             pass
 VALID |= {x for x in FORZAR if x in RDA}
 
-N = {"ST": "rda_un_st_cas_idle_01", "AL": "rda_rif_st_alert_01", "CR": "rda_rif_cr_com_idle_01",
+N = {"ST": "rda_rif_st_cas_idle_01", "AL": "rda_rif_st_alert_01", "CR": "rda_rif_cr_com_idle_01",
      "AIM": "rda_rif_st_aim_01", "CRAIM": "rda_rif_cr_com_idle_aim_01", "UN": "rda_un_st_cas_idle_01"}
 N["AIR"] = N["AL"]
 
@@ -106,6 +106,12 @@ def vel_navi(b):
     import rda_anim_medidas as M
     m = M.medir(f"blue/baked/snowdrop/animation/{b}.anim")
     return m["vel"] if m and m["dist"] > 0.3 else None
+
+
+def r_ok(a, rows, mot):
+    """Un .anim solo se sustituye si es maestro/bindpose (familia 'maestro') o un clip de los motivos pedidos."""
+    low = a.lower()
+    return any(r["clip_navi"].lower() == low and (r["familia"] == "maestro" or r["motivo"] in mot) for r in rows) or low.endswith("skeleton_master.anim")
 
 
 def classify(b):
@@ -278,6 +284,8 @@ def classify(b):
             else:
                 d = "rda_rif_st_com_strafe_fw_01"
             return pick(d, N["ST"]), "direccional", 1, False, f"strafe theta {th}"
+        if re.search(r"bwd|_bw\d|bw180", b):
+            return pick("rda_rif_st_com_strafe_bw_01", N["ST"]), "atras", 1, False, "atras"
         if vel is None:
             vel = 8 if "sprint" in b else (5 if "loping" in b else (3 if "jog" in b else 1.5))
         gait = "walk" if vel < 1.8 else ("jog" if vel < 3.5 else ("run" if vel < 6.5 else "sprint"))
@@ -333,8 +341,12 @@ def main():
         anim = [x for x in m["patches"] if x.get("to", "").endswith("rda_jugador_animsystem.manimsysbin")][0]
         if "--sin-clips" in sys.argv:        # V1: clips tpp originales (la DLL los cambia en memoria a version humana); solo maestro/solver/ragdoll/variables
             vistos, ops1 = set(), []
-            for a, b2 in EXTRA:
-                if not a.lower().endswith(".anim") and a.lower() not in vistos:      # replace_string ignora mayusculas: una sola op por cadena
+            mot = set(sys.argv[sys.argv.index("--motivos") + 1].split(",")) if "--motivos" in sys.argv else set()
+            cr = lambda p: re.search(r"(^|_)cr(_|$)", p.lower().rsplit("/", 1)[-1])
+            pares = list(EXTRA) + [(r["clip_navi"], r["clip_rda"]) for r in rows if r["clip_rda"] and
+                                   (r["familia"] == "maestro" or (r["motivo"] in mot and not cr(r["clip_navi"])))]
+            for a, b2 in pares:                                    # replace_string ignora mayusculas: una sola op por cadena
+                if (not a.lower().endswith(".anim") or r_ok(a, rows, mot)) and a.lower() not in vistos:
                     vistos.add(a.lower()); ops1.append({"op": "replace_string", "old": a, "new": b2})
             anim["ops"] = ops1
             p.write_text(json.dumps(m, indent=1), encoding="utf8")

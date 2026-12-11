@@ -39,6 +39,7 @@ Origen de material (armas, mecánicas) para Frontiers. Motor Dunia (el de Far Cr
 | `.xbt` | Textura: `.dds` con cabecera XBT | Separar la cabecera |
 | `.xbg` | Modelo 3D por bloques con etiquetas de 4 letras al revés | Sin lector |
 | `.lua` | Scripts | Texto |
+| `.mab`, `.skeleton` | Animación y esqueleto (994 `.mab` del RDA) | `tools/mab.py`; `docs/formatos/mab.md` |
 
 Bloques de `.xbg`: `HSEM` = MESH, `LTMR` = materiales (rutas a `.xbm`), `EDON` = nodos, `DIKS` / `DNKS` =
 esqueleto, `SULC` = clústeres, `SDOL` = LOD, `XOBB` = caja envolvente.

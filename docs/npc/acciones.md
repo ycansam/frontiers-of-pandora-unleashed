@@ -44,7 +44,7 @@ comportamiento, arma, LOD o personalidad no reaccionan. Receta completa: `docs/m
 | `VAHasAnyMoveBaseOrders` | 17.820 en 200 s | 0 |
 | `AgentGetClosestValidHostile` | 0 | ≈50/s |
 | `DetectionHitRegistered`, `HasAgentTarget`, `SetAlertLevel` | 0 | > 0 |
-| `IsHostile` (`0x1daba90`) | 331.469 verdadero / 12.549 falso en 120 s | igual |
+| `IsHostile` (`0x1dabab0`) | 331.469 verdadero / 12.549 falso en 120 s | igual |
 
 Un mod de datos **sí cambia el árbol que corre el motor**. RVA y uso: `docs/motor/exe.md`.
 

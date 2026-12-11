@@ -26,6 +26,8 @@ El animsys de la copia no puede cambiar nombres de clip: un nombre no registrado
 | Forzar `MovementSpeed` en la tabla | El motor lo reescribe cada fotograma |
 | Bajar velocidades del jugador (`rda_velocidad`, `rda_marcha`) | Con clips Na'vi el ritmo de pasos va a la velocidad original: se desinstalan |
 
+Animación Dunia del soldado RDA original: `docs/jugador/rda-dinamico.md`, `docs/jugador/rda-retarget-dunia.md`. Intentos fallidos: `docs/jugador/rda-intentos-fallidos.md`.
+
 ## Medir sin pedir pruebas
 - `tools/grabar.py` y `tools/guion_grabar.py` graban la ventana del juego con las teclas pulsadas (solo leen teclas) y montan hojas de contacto; `tools/trocear.py` parte volcados grandes.
 - `tools/rda_anim_medidas.py`: desplazamiento, velocidad y ángulo de la pelvis de cada clip (calibrado contra `animDatas`: mediana 1,000).
@@ -35,4 +37,28 @@ El animsys de la copia no puede cambiar nombres de clip: un nombre no registrado
 - Manos: los dedos de los clips son del Na'vi (4 dedos); el humano tiene `*_fingerRing*` y `*_fingerThumbBase_01` sin pista.
 - Brazos: reposo y agarre de arma con medidas Na'vi (`C_weaponMain`, IK de manos).
 - Transiciones: agachado↔de pie, aterrizaje, arranque/parada.
-- Aura naranja nocturna del grafo `samson_gunner` (la linterna se conserva): candidatos `fx_gameplay_HearViz_Soldier`, `npc_status_effect_visualization`.
+- Aura naranja nocturna y linterna: `rda-luces.md`.
+
+## Piernas del soldado en el grafo Na'vi (en vivo)
+`python -I tools/rda_trasplante.py --locomocion --familias "reposo,reposo arma,atras" --seg --fop-ciclo --pelvis-fk
+--solo-rot --huesos-fop` -> `work/rda_total.bin` (`[rda] clips_humanos=`, `motor=0`). 68 clips; sin ver en juego.
+Volver: `clips_humanos=work/rda_clips_humanos.bin` y `python -I tools/rda.py aplicar`.
+
+## Soldado RDA en la DLL (`rda_mod.dll`, al arrancar, sin teclas)
+`afopkit.ini [rda]`: `grafo=...samson_gunner_character`, `tecla_rda=0`, `tecla_navi=0`.
+- `rda_piloto.c` (`piloto=1`): variables del animsys según las teclas; tabla captada con un desvío de `0x3e2b5f0`.
+- `rda_velocidad.c` (`velocidad=1`, `vel_normal/sprint/rapido/andar`): `mySpeed`, aceleración y frenada en memoria.
+- `rda_bando.c` (`pacifico=1`): soldados RDA aliados (desvío de la hostilidad `0x1dabab0`).
+`jugar.bat`: vigilante de cuelgues y juego.
+
+## Sistema propio del soldado en el jugador (en vivo)
+`[rda] grafo=blue/graph objects/character/samson_gunner_character.mgraphobject` y `remontar=1` -> `rda.py aplicar`:
+el jugador usa `rda_animsystem`. Velocidad de autor de sus clips (m/s): andar 1,29; trote 2,63; carrera 5,69;
+esprint 7,07; desplazamiento con arma en cualquier dirección 2,50.
+
+Variables que en un NPC pone la IA: `tools/anim_piloto.js` (Frida) las escribe según las teclas; engancha el enlazador
+`0x3e2b5f0` y capta la tabla al montar el personaje (`remontar=1` con el script ya cargado). El piloto de la DLL
+(`runtime/dll/rda_piloto.c`, `[rda] piloto=1`) no encuentra la tabla buscando desde el personaje (60.000 objetos).
+Arranques, paradas y giros del NPC son estados que pide el planificador (`animdata_human.bpanimations`): sin vía.
+Visto en el jugador con `work/piloto_teclas.js` (Frida): reposo, correr, esprintar, apuntar y desplazamiento lateral
+usan el sistema del soldado. `NPC Position` = 1 es agachado quieto. Teclas: botón derecho apunta, C agacha.

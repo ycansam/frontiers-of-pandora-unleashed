@@ -1,5 +1,5 @@
 // Piloto del animsys RDA del jugador (tipo 6). Los valores vivos de las variables del animsys estan en memoria: tabla de variables `tb`
-// (2o argumento del enlazador 0x3e2b610), array en tb+0x98, 0x20 B por variable, valor en +0 (comprobado: speed idx5 y IsAiming idx23 coinciden con el controlador).
+// (2o argumento del enlazador 0x3e2b5f0), array en tb+0x98, 0x20 B por variable, valor en +0 (comprobado: speed idx5 y IsAiming idx23 coinciden con el controlador).
 // Aqui se escriben las que el controlador nunca escribe: NPCState(6,int) NPC Position(8,int) CanStrafe(15,bool) StrafeAngle(18,float) NPC Weapon(19,int).
 // Ordenes en work/piloto_cmd.json (se relee cada 500 ms): {"tb":"0x..","estado":-1,"arma":2,"pos":0,"strafe":-1,"angulo":1000}; -1/1000 = automatico.
 // Registro work/piloto.txt. Solo lee teclas (GetAsyncKeyState); no envia ninguna.
@@ -14,7 +14,7 @@ var TB = null, ARR = null, SPD = 0, AIM = 0;
 function esTablaRda(t) { try { var a = t.add(0x98).readPointer(); return (a.add(6 * 0x20 + 0x1e).readU16() & 0xfff) === 2 && (a.add(18 * 0x20 + 0x1e).readU16() & 0xfff) === 3; } catch (e) { return false; } }
 function fijar(t) { if (esTablaRda(t)) { TB = t; ARR = t.add(0x98).readPointer(); L('tabla RDA ' + t + ' arr=' + ARR); return true; } L('tabla no valida ' + t); return false; }
 // RDA: [ctrl+0x2f0]==5 en el enlazador -> el 2o argumento es la tabla
-Interceptor.attach(B.add(0x3e2b610), { onEnter: function (a) { this.th = a[0]; this.tb = a[1]; },
+Interceptor.attach(B.add(0x3e2b5f0), { onEnter: function (a) { this.th = a[0]; this.tb = a[1]; },
     onLeave: function () { try { if (this.th.add(0x2f0).readS32() === 5 && this.th.add(0x330).readS32() === 9) fijar(this.tb); } catch (e) {} } });
 function angulo() {
     var x = (key(0x44) ? 1 : 0) - (key(0x41) ? 1 : 0), y = (key(0x57) ? 1 : 0) - (key(0x53) ? 1 : 0);
@@ -38,7 +38,7 @@ function tick() {
         ARR.add(8 * 0x20).writeS32(pos);
         ARR.add(15 * 0x20).writeU8(st);
         ARR.add(18 * 0x20).writeFloat(ang);
-        ARR.add(19 * 0x20).writeS32(arm);
+        if (P.arma >= 0) ARR.add(19 * 0x20).writeS32(arm);      // sin orden, el arma no se toca (forzar fusil daba pose en T)
         var n = Date.now();
         if (n - last > 1000) { last = n; L('spd=' + SPD.toFixed(2) + ' aim=' + AIM + ' estado=' + est + ' strafe=' + st + ' ang=' + ang + ' arma=' + arm + ' pos=' + pos); }
     } catch (e) { L('err ' + e); ARR = null; }

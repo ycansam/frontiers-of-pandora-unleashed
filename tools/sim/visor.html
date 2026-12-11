@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador del motor de pose RDA</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 13px system-ui, sans-serif; background: #202124; color: #e8e8e8; }
+  body { display: flex; flex-direction: column; }
+  .barra { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 10px; background: #2b2c30; }
+  .barra label { display: flex; gap: 5px; align-items: center; }
+  .barra b { min-width: 3.5em; display: inline-block; }
+  button, select { font: inherit; padding: 2px 8px; }
+  #escena { flex: 1; min-height: 0; position: relative; }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  .rotulo { position: absolute; top: 8px; color: #111; font-weight: 600; pointer-events: none; }
+  #medidas { position: absolute; right: 8px; bottom: 8px; background: rgba(32,33,36,.88); padding: 6px 8px; border-radius: 4px; }
+  #medidas td { padding: 0 6px; }
+  .mal { color: #ff8a80; } .bien { color: #9ccc65; }
+  #linea { flex: 1; min-width: 200px; }
+</style>
+</head>
+<body>
+<div class="barra">
+  <label>Estado <select id="estado"></select></label>
+  <label>v <input id="v" type="range" min="0" max="8" step="0.1"><b id="v_n"></b></label>
+  <label>pitch <input id="pitch" type="range" min="-60" max="60" step="5"><b id="pitch_n"></b></label>
+  <label>angulo <input id="angulo" type="range" min="-180" max="180" step="5"><b id="angulo_n"></b></label>
+  <label><input id="apuntar" type="checkbox">apuntar</label>
+  <label>arma pref. <select id="armapref"><option value="1">stdissue</option><option value="0">nowep</option><option value="2">medwep</option><option value="3">lrgwep</option></select></label>
+</div>
+<div class="barra">
+  <span>Vista</span><button data-vista="frente">frente</button><button data-vista="lado">lado</button><button data-vista="detras">detras</button><button data-vista="manos">manos</button>
+  <label><input id="malla" type="checkbox" checked>malla</label>
+  <label><input id="caja" type="checkbox" checked>arma (C_weaponMain, clip Na'vi)</label>
+  <label><input id="escalar" type="checkbox" checked>Dunia a nuestra talla</label>
+  <span id="aviso"></span>
+</div>
+<div id="escena">
+  <canvas id="lienzo"></canvas>
+  <div class="rotulo" style="left: 8px">RDA (lo que escribe la DLL)</div>
+  <div class="rotulo" style="left: calc(50% + 8px)">Dunia original (.mab)</div>
+  <table id="medidas"></table>
+</div>
+<div class="barra">
+  <button id="play">pausa</button><button id="atras">&lt; paso</button><button id="adelante">paso &gt;</button>
+  <label>velocidad <select id="ritmo"><option value="1">1x</option><option value="0.5">0,5x</option><option value="0.25">0,25x</option><option value="0.1">0,1x</option></select></label>
+  <input id="linea" type="range" min="0" value="0">
+  <span id="info"></span>
+</div>
+<script src="dibujo3d.js"></script>
+<script src="visor.js"></script>
+</body>
+</html>

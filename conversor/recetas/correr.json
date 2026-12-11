@@ -1,0 +1,8 @@
+[
+  {"clip": "tppl_st_jog_fwd_h0_v0_01.anim",
+   "inferior": "locomotion/stand/run/corp_run_+000_lowbody_nowep.mab",
+   "superior": "locomotion/stand/run/corp_run_+000_upbody_safemid_stdissue.mab"},
+  {"clip": "tppl_st_sprint_fw0_7ms_02.anim",
+   "inferior": "locomotion/stand/run/corp_run_+000_lowbody_nowep.mab",
+   "superior": "locomotion/stand/run/corp_run_+000_upbody_safemid_stdissue.mab"}
+]

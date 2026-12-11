@@ -19,6 +19,36 @@
      "op": "replace_string",
      "old": "human_character_base_skeleton_01",
      "new": "human_character_base_skeleton_01_codex"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/particles/fx_gameplay_HearViz_Soldier.mparticles",
+     "new": "blue/particles/fx_gameplay_noise_seed.mparticles"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/particles/lens flares/fx_lensflare_single.mparticles",
+     "new": "blue/particles/fx_gameplay_noise_seed.mparticles"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/nodes/compounds/npc light ss flare.mcompoundnode",
+     "new": "blue/nodes/compounds/npc light ss flare_codex.mcompoundnode"
+    },
+    {
+     "op": "replace_string",
+     "old": "npc light ss flare",
+     "new": "npc light ss flare_codex"
+    },
+    {
+     "op": "replace_string",
+     "old": "prefab:MeshNormal",
+     "new": "prefab:Locator"
+    },
+    {
+     "op": "replace_string",
+     "old": "prefab:Light2",
+     "new": "prefab:Locator"
     }
    ]
   },
@@ -40,6 +70,140 @@
      "op": "replace_string",
      "old": "human_character_base_skeleton_01",
      "new": "human_character_base_skeleton_01_codex"
+    }
+   ]
+  },
+  {
+   "asset": "blue/graph objects/character/samson_gunner_character.mgraphobject",
+   "to": "blue/graph objects/character/rda_jugador_gunner3.mgraphobject",
+   "ops": [
+    {
+     "op": "replace_string",
+     "old": "blue/shaders/px_character_navi_npc_face.mshader",
+     "new": "blue/shaders/px_character_navi_npc_face.mshader"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/nodes/compounds/human_character_base_skeleton_01.mcompoundnode",
+     "new": "blue/nodes/compounds/human_character_base_skeleton_01_codex.mcompoundnode"
+    },
+    {
+     "op": "replace_string",
+     "old": "human_character_base_skeleton_01",
+     "new": "human_character_base_skeleton_01_codex"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/particles/fx_gameplay_HearViz_Soldier.mparticles",
+     "new": "blue/particles/fx_gameplay_noise_seed.mparticles"
+    }
+   ]
+  },
+  {
+   "asset": "blue/nodes/compounds/npc light ss flare.mcompoundnode",
+   "to": "blue/nodes/compounds/npc light ss flare_codex.mcompoundnode",
+   "ops": [
+    {
+     "op": "replace_string",
+     "old": "prefab:Light2",
+     "new": "prefab:Locator"
+    },
+    {
+     "op": "replace_string",
+     "old": "prefab:MeshNormal",
+     "new": "prefab:Locator"
+    }
+   ]
+  },
+  {
+   "asset": "blue/graph objects/character/samson_gunner_character.mgraphobject",
+   "to": "blue/graph objects/character/rda_jugador_gunner5.mgraphobject",
+   "ops": [
+    {
+     "op": "replace_string",
+     "old": "blue/shaders/px_character_navi_npc_face.mshader",
+     "new": "blue/shaders/px_character_navi_npc_face.mshader"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/nodes/compounds/human_character_base_skeleton_01.mcompoundnode",
+     "new": "blue/nodes/compounds/human_character_base_skeleton_01_codex.mcompoundnode"
+    },
+    {
+     "op": "replace_string",
+     "old": "human_character_base_skeleton_01",
+     "new": "human_character_base_skeleton_01_codex"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/particles/fx_gameplay_HearViz_Soldier.mparticles",
+     "new": "blue/particles/fx_gameplay_noise_seed.mparticles"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/particles/lens flares/fx_lensflare_single.mparticles",
+     "new": "blue/particles/fx_gameplay_noise_seed.mparticles"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/nodes/compounds/npc light ss flare.mcompoundnode",
+     "new": "blue/nodes/compounds/npc light ss flare_codex.mcompoundnode"
+    },
+    {
+     "op": "replace_string",
+     "old": "npc light ss flare",
+     "new": "npc light ss flare_codex"
+    },
+    {
+     "op": "replace_string",
+     "old": "prefab:MeshNormal",
+     "new": "prefab:Locator"
+    },
+    {
+     "op": "replace_string",
+     "old": "prefab:Light2",
+     "new": "prefab:Locator"
+    }
+   ]
+  },
+  {
+   "asset": "blue/graph objects/character/samson_gunner_character.mgraphobject",
+   "to": "blue/graph objects/character/rda_jugador_gunner6.mgraphobject",
+   "ops": [
+    {
+     "op": "replace_string",
+     "old": "blue/shaders/px_character_navi_npc_face.mshader",
+     "new": "blue/shaders/px_character_navi_npc_face.mshader"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/particles/fx_gameplay_HearViz_Soldier.mparticles",
+     "new": "blue/particles/fx_gameplay_noise_seed.mparticles"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/particles/lens flares/fx_lensflare_single.mparticles",
+     "new": "blue/particles/fx_gameplay_noise_seed.mparticles"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/nodes/compounds/npc light ss flare.mcompoundnode",
+     "new": "blue/nodes/compounds/npc light ss flare_codex.mcompoundnode"
+    },
+    {
+     "op": "replace_string",
+     "old": "npc light ss flare",
+     "new": "npc light ss flare_codex"
+    },
+    {
+     "op": "replace_string",
+     "old": "prefab:MeshNormal",
+     "new": "prefab:Locator"
+    },
+    {
+     "op": "replace_string",
+     "old": "prefab:Light2",
+     "new": "prefab:Locator"
     }
    ]
   }

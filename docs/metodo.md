@@ -33,6 +33,7 @@ Ante un bloqueo parecido, aplica la misma idea antes de variar campos.
 - La historia de variantes la guarda git; dejar instalada la última que funciona.
 - No barrer la memoria viva ni extraer en masa: índice (`kit indice`), volcado (`tools/exe.py`),
   extracción puntual (`kit get`).
+- Un clip reescrito que hunde o cuelga: comparar con el original **conservando su estructura** (segmentos) antes de culpar al contenido; medir qué clip está activo antes de concluir (`jugador/rda-intentos-fallidos.md`).
 - Antes de programar un extractor, buscar si ya existe para el juego, el motor o el formato.
 - Trabajo largo e iterativo: agente con prompt completo (objetivo, estado, hechos, reglas, entrega).
 

@@ -83,8 +83,46 @@ def duration(S, idx):
         return None
 
 
+def escalar() -> None:
+    """V1: distance (tok14) y speed (tok22) x k en las entradas cuyo clip va en work/rda_clips_humanos.bin (la raiz de esos clips se escalo x k)."""
+    import gen_jugador_rda as G, rda_v1_chequeo as C
+    k = float(sys.argv[2]) if len(sys.argv) > 2 else G.Retargeter(A.skeleton((G.ORIG / G.NAVI_MMB).read_bytes()), A.skeleton((G.ORIG / G.HUMAN_MMB).read_bytes())).k
+    hum = {r.lower() for r, _o, _d in C.paquete()}
+    data = OUT.read_bytes(); doc = bv2.parse(data); base = len(data) - len(doc.tail); tail = bytearray(doc.tail); S = bv2.strings(data); n = 0
+    for toks in entries(bytes(tail), S):
+        i = clip_idx(bytes(tail), toks[0])
+        if i is None or i >= len(S) or S[i].lower() not in hum:
+            continue
+        for t in (toks[14], toks[22]):
+            v = dec_f(struct.unpack_from("<I", tail, t + 1)[0]) if tail[t] == 0x03 else None
+            if v:
+                tail[t + 1:t + 5] = enc_f(v * k); n += 1
+    out = data[:base] + bytes(tail); bv2.parse(out); assert len(out) == len(data); OUT.write_bytes(out)
+    print(f"escalar: k={k:.4f}; valores escalados {n}")
+
+
+def fijar() -> None:
+    """Clips trasplantados (work/rda_trasplante_datos.json: ruta -> [distance, speed] medidos en el clip nuevo): tok14 y tok22 = esos valores."""
+    import json
+    datos = json.loads((ROOT / "work" / "rda_trasplante_datos.json").read_text(encoding="utf8"))
+    data = OUT.read_bytes(); doc = bv2.parse(data); base = len(data) - len(doc.tail); tail = bytearray(doc.tail); S = bv2.strings(data); n = 0
+    for toks in entries(bytes(tail), S):
+        i = clip_idx(bytes(tail), toks[0])
+        if i is None or i >= len(S) or S[i].lower() not in datos:
+            continue
+        for t, v in ((toks[14], datos[S[i].lower()][0]), (toks[22], datos[S[i].lower()][1])):
+            if tail[t] == 0x03 and v > 0:
+                tail[t + 1:t + 5] = enc_f(v); n += 1
+    out = data[:base] + bytes(tail); bv2.parse(out); assert len(out) == len(data); OUT.write_bytes(out)
+    print(f"fijar: valores fijados {n} ({len(datos)} clips)")
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "verificar"
+    if mode == "escalar":
+        return escalar()
+    if mode == "fijar":
+        return fijar()
     path = SRC if mode == "verificar" else (Path(sys.argv[2]) if len(sys.argv) > 2 else OUT)
     data = path.read_bytes()
     doc = bv2.parse(data)

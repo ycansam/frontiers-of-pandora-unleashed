@@ -1,4 +1,4 @@
-param([string]$Salida = "C:\Users\yeray\Documents\Proyectos\avatar-fop-mod\work\capturas\cap.png")
+param([string]$Salida = "C:\Users\yeray\Documents\Proyectos\avatar-fop-mod\work\capturas\cap.png", [string]$Proceso = "afop")
 # Captura la ventana del juego (Avatar: Frontiers of Pandora) aunque este en segundo plano o tapada: PrintWindow con PW_RENDERFULLCONTENT.
 Add-Type -AssemblyName System.Drawing
 Add-Type @"
@@ -17,7 +17,7 @@ public class W {
   [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; } }
 "@
 $dir = Split-Path $Salida; if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force $dir | Out-Null }
-$p = Get-Process afop -ErrorAction SilentlyContinue | Select-Object -First 1
+$p = Get-Process $Proceso -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $p) { Write-Output "sin proceso del juego"; exit 1 }
 $hw = [W]::Mayor([uint32]$p.Id); if ($hw -eq [IntPtr]::Zero) { Write-Output "sin ventana del juego"; exit 1 }
 $r = New-Object W+RECT; [void][W]::GetWindowRect($hw, [ref]$r)

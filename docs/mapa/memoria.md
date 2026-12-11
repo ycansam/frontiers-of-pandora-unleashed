@@ -19,7 +19,10 @@ Funciones con nombre: `docs/motor/exe.md`. Parches: `docs/motor/parches-memoria.
 | Entidad | `+0x4d8` | `0x9a5e60` sale si `!= 0` | Escribir 1 cerró el juego | sin fiabilidad |
 | Objeto de animación | `+0x2808` / `+0x2828` | Variables `InSafeZone` / `ShouldIgnoreSafeZone` | Las escribe código nativo | visto |
 | Registro de impacto | 0x1f0 bytes | Elemento que recorre `0x9ed509` | — | visto |
+| `AnimationDatabaseEntry` (planificador) | `+0x10` | `myState` (texto, no enumeración); lector `0x1f54110`. Quién pide el estado al animsys: sin localizar | — | visto en el volcado |
 | Apariencia del jugador | `+0x5e8` / `+0x5ec` | `PlayerCharacterType` (1 = Adult) / es hombre; constructor `0x36a8110` | Elige el perfil (`jugador/tipos-de-personaje.md`) | visto en el volcado |
+
+| Personaje (`0x6193a80`, `0x5975c38`) | `+0x70` | Posición: x, altura, z (float) | Solo leído | visto en vivo |
 
 ## Globales y registros
 | Qué | RVA | Nota |

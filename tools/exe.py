@@ -19,7 +19,7 @@ import numpy as np
 
 WORK = Path(__file__).resolve().parent.parent / "work"
 DUMP, INDEX = WORK / "afop_mem.bin", WORK / "afop_xref.npz"
-BASE = 0x7FF76A000000  # base de imagen del volcado
+BASE = 0x7ff6def30000  # base de imagen del volcado
 CODE_END = 0x5000000
 
 

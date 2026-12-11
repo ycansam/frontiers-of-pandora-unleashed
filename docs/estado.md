@@ -43,6 +43,10 @@ munición ilimitada y Na'vi hostiles.
    jugador (el grafo usa `rda_animsystem` de NPC), animación de apuntar, cámara a altura humana, tecla de cambio en la DLL, `myGraphObject`
    del perfil 6 por datos (hoy por Frida) y el interior hueco del casco. El reemplazo por rig humano al crear cuelga la carga al 18 %.
 
+## Animaciones RDA con clips Dunia
+- Hecho: motor de pose en la DLL (`[rda] motor=1`) que reproduce las animaciones del soldado de Avatar: The Game; lógica en `rda_mod.dll`, recargable en vivo (`tools/rda.py`).
+- Pendiente: entrada desde los controles reales (hoy guion o fichero), brazos y manos (IK y arma), agachado y salto. Fallos: `jugador/rda-intentos-fallidos.md`.
+
 ## Jugador RDA, en curso (2026-11-22)
 - **Pendiente (pedido del usuario):** el cambio Na'vi <-> RDA debe ser directo y en vivo, sin pasar por la Polilla: hoy el juego nace Polilla (`tipo2_*`) y la secuencia pasa por Na'vi real antes de tipo 6 (`jugador/tipo-rda.md`).
 - **Cara humana resuelta** (grafo `samson_gunner`, manejador de nulos en la DLL): `jugador/rda-cara.md`. Quedan animaciones, puntería y cámara.

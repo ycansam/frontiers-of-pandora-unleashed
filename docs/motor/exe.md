@@ -36,8 +36,8 @@
 ## Funciones identificadas (RVA)
 | Función | RVA | Nota |
 |---|---|---|
-| `IsHostile` (relación) | `0x1daba90` | `[agente+0x488]+0x30`; hostil si >= 3. Caliente |
-| `IsHostile(a,b)` percepción | `0xd13100` | Llama a la anterior. Caliente |
+| `IsHostile` (relación) | `0x1dabab0` | `[agente+0x488]+0x30`; hostil si >= 3. Caliente |
+| `IsHostile(a,b)` percepción | `0xd13120` | Llama a la anterior. Caliente |
 | `AgentIsHostileNode` | `0xccf780` | Nodo BT; no lo ejecutan los Na'vi |
 | `AgentGetClosestValidHostile` | `0xcceeb0` | Manda petición a `0x2a4c070` |
 | `HasAgentTarget` | `0xcd4f90` | 0 = el NPC no ha elegido objetivo |

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Jugar el soldado RDA (simulador)</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px system-ui, sans-serif; background: #202124; color: #e8e8e8; }
+  body { display: flex; flex-direction: column; }
+  .barra { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 6px 10px; background: #2b2c30; }
+  canvas { flex: 1; min-height: 0; width: 100%; display: block; touch-action: none; }
+</style>
+</head>
+<body>
+<div class="barra">
+  <span><b>WASD</b> mover · <b>Mayús</b> esprintar · <b>Alt</b> andar · <b>C</b> agacharse (en el juego: Ctrl o C) · <b>Espacio</b> saltar · <b>botón derecho</b> o <b>F</b> apuntar · <b>Q/E</b> girar · <b>G</b> guardar/sacar arma (en el juego: F6) · arrastrar: cámara · rueda: zoom</span>
+  <button id="manos">ver manos</button>
+  <label>cámara lenta <select id="ritmo"><option value="1">no</option><option value="0.25">1/4</option><option value="0.1">1/10</option></select></label>
+  <label><input id="malla" type="checkbox" checked>malla</label>
+  <label><input id="maestro" type="checkbox" checked>anular y base del pulgar animados (sin comprobar en el juego)</label>
+</div>
+<canvas id="lienzo"></canvas>
+<div class="barra"><span id="info">cargando...</span></div>
+<script src="dibujo3d.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const BITS = { KeyW: 1, KeyA: 2, KeyS: 4, KeyD: 8, ShiftLeft: 16, ShiftRight: 16, Space: 64, KeyF: 128, KeyC: 512, AltLeft: 1024, KeyG: 2048, F6: 2048 };
+const pulsadas = new Set();
+let reinicio = false, raton = false, piel = null, dib = null, foto = null, resto = 0, antes = performance.now();
+const cam = { guinada: Math.PI, picado: 0.15, distancia: 4.2, manos: false };
+
+async function bajar(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(await r.text());
+  const b = await r.arrayBuffer(), n = new DataView(b).getUint32(0, true);
+  return { cab: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), f: new Float32Array(b, 4 + n) };
+}
+
+function mascara() {
+  let k = raton ? 128 : 0;
+  for (const c of pulsadas) k |= BITS[c] || 0;
+  return k;
+}
+
+function dibujar() {
+  const c = $('lienzo'), w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  if (!foto) return;
+  const { cab, f } = foto;
+  let o = 0;
+  const toma = n => f.subarray(o, o += n);
+  const J = toma(cab.juntas * 3), p = toma(cab.paleta * 12), arma = toma(12), cabeza = toma(3);
+  const junta = i => [J[i * 3], J[i * 3 + 1], J[i * 3 + 2]];
+  let objetivo = [0, 0.92, 0];
+  if (cam.manos) objetivo = [0, 1, 2].map(e => (junta(cab.manos[0])[e] + junta(cab.manos[1])[e]) / 2);
+  dib.preparar(0, 0, w, h, matrizCamara(cam.guinada, cam.picado, cam.distancia, objetivo, w / h));
+  dib.pintar(rejilla(cab.suelo[0], -cab.suelo[1]), true);
+  if (piel && cab.paleta && $('malla').checked) {
+    dib.pintar(piel(p));
+    const cara = [];
+    capsula(cara, Array.from(cabeza), Array.from(cabeza), 0.085, [0.77, 0.59, 0.49]);
+    capsula(cara, junta(cab.cuello), Array.from(cabeza), 0.05, [0.77, 0.59, 0.49]);
+    dib.pintar(cara);
+  } else {
+    const s = [];
+    cab.segmentos.forEach(([a, b, r], i) => capsula(s, junta(a), junta(b), r, cab.colores[i]));
+    dib.pintar(s);
+  }
+  const caja = [];
+  cajaArma(caja, arma);
+  dib.pintar(caja);
+  $('info').textContent = `${cab.estado}   v = ${cab.v} m/s   rumbo = ${cab.angulo}°   altura = ${cab.altura.toFixed(2)} m`;
+}
+
+async function bucle(reiniciar) {
+  const ahora = performance.now();
+  resto += Math.min((ahora - antes) / 1000, 0.2) * 60 * Number($('ritmo').value);
+  antes = ahora;
+  const n = Math.floor(resto);
+  try {
+    if (n >= 1 || reiniciar) {
+      resto -= n;
+      const giro = (pulsadas.has('KeyE') ? 2 : 0) - (pulsadas.has('KeyQ') ? 2 : 0);
+      foto = await bajar(`/vivo?k=${mascara()}&n=${n || 1}&g=${giro}&r=${reiniciar ? 1 : 0}&m=${$('maestro').checked ? 1 : 0}`);
+    }
+    dibujar();
+  } catch (e) {
+    $('info').textContent = 'error: ' + e.message;
+    return;
+  }
+  requestAnimationFrame(() => { const r = reinicio; reinicio = false; bucle(r); });
+}
+
+async function empezar() {
+  dib = crearDibujante($('lienzo'));
+  const { cab, f } = await bajar('/malla');
+  if (cab.nv) {
+    let o = 0;
+    const toma = n => f.subarray(o, o += n);
+    piel = crearPiel({ nv: cab.nv, nt: cab.nt, v: toma(cab.nv * 3), w: toma(cab.nv * 8), p: toma(cab.nv * 8), tri: toma(cab.nt * 3), color: toma(cab.nt * 3) });
+  }
+  antes = performance.now();
+  bucle(true);
+}
+
+addEventListener('keydown', e => { pulsadas.add(e.code); e.preventDefault(); });
+addEventListener('keyup', e => { pulsadas.delete(e.code); e.preventDefault(); });
+addEventListener('blur', () => { pulsadas.clear(); raton = false; });
+$('lienzo').oncontextmenu = e => e.preventDefault();
+$('lienzo').onpointerdown = e => { if (e.button === 2) raton = true; $('lienzo').setPointerCapture(e.pointerId); };
+$('lienzo').onpointerup = e => { if (e.button === 2) raton = false; };
+$('lienzo').onpointermove = e => {
+  if (!(e.buttons & 1)) return;
+  cam.guinada -= e.movementX * 0.01;
+  cam.picado = Math.max(-1.4, Math.min(1.4, cam.picado + e.movementY * 0.01));
+};
+$('lienzo').onwheel = e => { e.preventDefault(); cam.distancia = Math.max(0.4, Math.min(12, cam.distancia * Math.exp(e.deltaY * 0.001))); };
+$('manos').onclick = () => { cam.manos = !cam.manos; cam.distancia = cam.manos ? 1.1 : 4.2; $('manos').blur(); };
+$('maestro').onchange = () => { reinicio = true; $('maestro').blur(); };
+empezar();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Partida frente a simulador</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px system-ui, sans-serif; background: #202124; color: #e8e8e8; }
+  body { display: flex; flex-direction: column; }
+  .barra { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 6px 10px; background: #2b2c30; }
+  .lados { flex: 1; min-height: 0; display: flex; gap: 4px; }
+  .lados > * { flex: 1; min-width: 0; height: 100%; }
+  img { object-fit: contain; background: #000; }
+  canvas { width: 50%; touch-action: none; }
+  #linea { flex: 1; min-width: 200px; }
+</style>
+</head>
+<body>
+<div class="barra">
+  <button id="grabar">grabar 30 s de la partida</button>
+  <button id="cargar">ver la última grabación</button>
+  <span id="aviso">Izquierda: el juego. Derecha: el simulador con las mismas teclas. Tras pulsar «grabar», vuelve al juego y muévete.</span>
+</div>
+<div class="lados"><img id="juego" alt="partida"><canvas id="lienzo"></canvas></div>
+<div class="barra">
+  <button id="play">play</button><button id="atras">&lt;</button><button id="adelante">&gt;</button>
+  <input id="linea" type="range" min="0" value="0"><span id="info"></span>
+</div>
+<script src="dibujo3d.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const cam = { guinada: Math.PI, picado: 0.15, distancia: 3.6 };
+let dib = null, piel = null, n = 0, i = 0, andando = false, foto = null, pedida = -1;
+
+async function bajar(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(await r.text());
+  const b = await r.arrayBuffer(), l = new DataView(b).getUint32(0, true);
+  return { cab: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, l))), f: new Float32Array(b, 4 + l) };
+}
+
+function dibujar() {
+  const c = $('lienzo'), w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  if (!foto) return;
+  const { cab, f } = foto;
+  let o = 0;
+  const toma = k => f.subarray(o, o += k);
+  const J = toma(cab.juntas * 3), p = toma(cab.paleta * 12), arma = toma(12), cabeza = toma(3);
+  const junta = k => [J[k * 3], J[k * 3 + 1], J[k * 3 + 2]];
+  dib.preparar(0, 0, w, h, matrizCamara(cam.guinada, cam.picado, cam.distancia, [0, 0.92, 0], w / h));
+  dib.pintar(rejilla(cab.suelo[0], -cab.suelo[1]), true);
+  if (piel && cab.paleta) {
+    dib.pintar(piel(p));
+    const cara = [];
+    capsula(cara, Array.from(cabeza), Array.from(cabeza), 0.085, [0.77, 0.59, 0.49]);
+    capsula(cara, junta(cab.cuello), Array.from(cabeza), 0.05, [0.77, 0.59, 0.49]);
+    dib.pintar(cara);
+  }
+  const caja = [];
+  cajaArma(caja, arma);
+  dib.pintar(caja);
+  $('info').textContent = `${i + 1}/${n}  ${cab.estado}  v = ${cab.v} m/s  rumbo = ${cab.angulo}°`;
+}
+
+async function ir(k) {
+  if (!n) return;
+  i = (k + n) % n;
+  $('linea').value = i;
+  if (pedida >= 0) return;
+  pedida = i;
+  try {
+    const img = new Image();
+    img.src = `/foto?i=${pedida}&v=${n}`;
+    const [p] = await Promise.all([bajar(`/pose?i=${pedida}`), img.decode()]);
+    foto = p;
+    $('juego').src = img.src;
+  } finally {
+    pedida = -1;
+  }
+}
+
+async function cargar() {
+  $('aviso').textContent = 'preparando...';
+  const r = await (await fetch('/repeticion')).json();
+  if (r.grabando) { $('aviso').textContent = 'grabando: vuelve al juego y muévete...'; setTimeout(cargar, 2000); return; }
+  if (r.error) { $('aviso').textContent = r.error; return; }
+  n = r.n;
+  $('linea').max = n - 1;
+  $('aviso').textContent = 'Izquierda: el juego. Derecha: el simulador. Para en el fotograma donde no coincidan.';
+  ir(0);
+}
+
+function bucle() {
+  if (andando) ir(i + 1);
+  dibujar();
+  setTimeout(() => requestAnimationFrame(bucle), 100);
+}
+
+async function empezar() {
+  dib = crearDibujante($('lienzo'));
+  const { cab, f } = await bajar('/malla');
+  if (cab.nv) {
+    let o = 0;
+    const toma = k => f.subarray(o, o += k);
+    piel = crearPiel({ nv: cab.nv, nt: cab.nt, v: toma(cab.nv * 3), w: toma(cab.nv * 8), p: toma(cab.nv * 8), tri: toma(cab.nt * 3), color: toma(cab.nt * 3) });
+  }
+  bucle();
+}
+
+$('grabar').onclick = async () => { await fetch('/grabar?s=30'); setTimeout(cargar, 1000); };
+$('cargar').onclick = cargar;
+$('play').onclick = () => { andando = !andando; $('play').textContent = andando ? 'pausa' : 'play'; };
+$('atras').onclick = () => ir(i - 1);
+$('adelante').onclick = () => ir(i + 1);
+$('linea').oninput = () => { andando = false; ir(Number($('linea').value)); };
+$('lienzo').onpointermove = e => { if (e.buttons & 1) { cam.guinada -= e.movementX * 0.01; cam.picado = Math.max(-1.4, Math.min(1.4, cam.picado + e.movementY * 0.01)); } };
+$('lienzo').onwheel = e => { e.preventDefault(); cam.distancia = Math.max(0.4, Math.min(12, cam.distancia * Math.exp(e.deltaY * 0.001))); };
+empezar();
+</script>
+</body>
+</html>

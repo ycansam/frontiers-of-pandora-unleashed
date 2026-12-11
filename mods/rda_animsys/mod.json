@@ -7,6 +7,11 @@
    "ops": [
     {
      "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/Player_Third_Person_Skeleton_Master.anim",
+     "new": "dlc3/baked/snowdrop/animation/vh_skelSuit_human_master_Skeleton.anim"
+    },
+    {
+     "op": "replace_string",
      "old": "blue/baked/Animation/Rigs/Player/Third_Person/Player_BionIk_Solver_Rig.biksolver",
      "new": "blue/baked/animation/rigs/human/human_bionik_solver_rig.biksolver"
     },
@@ -99,6 +104,246 @@
      "op": "replace_string",
      "old": "blue/animation/player_third_person_animsystem.manimsys",
      "new": "blue/animation/rda_jugador_animsystem.manimsys"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/p_body_01_m.anim",
+     "new": "blue/baked/snowdrop/animation/hmn_body_01_m.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/pdp_lmg_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/pdp_scr_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/pdp_solek_un_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/pdp_un_st_idle_fidget_04.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/player_third_person_bindpose.anim",
+     "new": "blue/baked/snowdrop/animation/hmn_body_01_m.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tpp_ar_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tpp_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tpp_st_idle_l_foot_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tpp_st_idle_l_foot_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tpp_st_idle_r_foot_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tpp_st_idle_r_foot_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_ar_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_ar_st_idle_fidget_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_breaker_checkgun_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_ar_st_idle_fidget_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_breaker_checkgun_02.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_ar_st_idle_fidget_03.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_breaker_stretch_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_ar_st_idle_fidget_04.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_breaker_sigh_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_heavymachinegun_throw_away_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_rl_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rpg_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_rl_st_idle_fidget_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rpg_st_cas_idle_breaker_checkgun_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_rl_st_idle_fidget_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rpg_st_cas_idle_breaker_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_rl_st_idle_fidget_03.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rpg_st_cas_idle_breaker_stretch_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_casual_lt_idle_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_casual_lt_idlebrk_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_casual_lt_idlefidget_feet_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_casual_rt_idlefidget_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_casual_rt_idlefidget_03.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_casual_rt_to_st_casual_lt_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_casual_rt_to_st_casual_lt_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_heavymachinegun_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_idle_pickup_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_machinegun_lt_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_mqc040_injured_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_mqc040_injured_idle_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_mqc040_injured_idlebreaker_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_mqc040_injured_idlebreaker_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_mqc040_injured_idlebreaker_03.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_st_mqc040_injured_idlebreaker_04.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_stg_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_stg_st_idle_fidget_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_breaker_checkgun_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_stg_st_idle_fidget_02.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_breaker_checkgun_02.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppl_stg_st_idle_fidget_03.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rif_st_cas_idle_breaker_stretch_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppr_rl_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_rpg_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppr_st_idle_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppr_st_idle_pickup_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "blue/baked/snowdrop/animation/tppr_st_idle_reload_01.anim",
+     "new": "blue/baked/snowdrop/animation/rda_un_st_cas_idle_01.anim"
+    },
+    {
+     "op": "replace_string",
+     "old": "MAN_AnimEvalNodeIK",
+     "new": "MAN_AnimEvalNodePassThrough"
+    },
+    {
+     "op": "replace_string",
+     "old": "MAN_AnimEvalNodeUnevenTerrain",
+     "new": "MAN_AnimEvalNodePassThrough"
     }
    ]
   },
@@ -117,5 +362,8 @@
     }
    ]
   }
- ]
+ ],
+ "files": {
+  "dlc3/baked/snowdrop/animation/vh_skelSuit_human_master_Skeleton.anim": "files/vh_master.anim"
+ }
 }

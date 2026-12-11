@@ -74,8 +74,22 @@ class RuntimeDll:
             raise RuntimeError("fallo al compilar la DLL:\n" + result.stderr[-1500:])
         if MARK not in self._dll.read_bytes():
             raise RuntimeError("la DLL compilada no lleva la marca AFOPKIT")
+        self.build_mod()
         log.ok("DLL construida: %s (%d parche(s))", self._dll, len(patches))
         return self._dll
+
+    def build_mod(self) -> Path:
+        """Solo la logica recargable (rda_mod.dll): el juego abierto la recoge sola, sin reiniciar."""
+        self._out.mkdir(parents=True, exist_ok=True)
+        (self._out / "patches.h").write_text(header_text(self.store.all()), encoding="utf-8")
+        out, tmp = self._out / "rda_mod.dll", self._out / "rda_mod.tmp"
+        r = subprocess.run([shutil.which("gcc") or "gcc", "-shared", "-O2", "-s", "-static", "-o", str(tmp),
+                            str(self._c.runtime_dir / "dll" / "rda_mod.c"), "-I", str(self._out)], capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError("fallo al compilar rda_mod.dll:\n" + r.stderr[-1500:])
+        tmp.replace(out)
+        get().ok("modulo recargable construido: %s", out)
+        return out
 
     # ---------- instalar ----------
     def _ours(self) -> bool:

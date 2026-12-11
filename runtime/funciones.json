@@ -2,13 +2,13 @@
   "funciones": [
     {
       "nombre": "IsHostile_relacion",
-      "rva": "0x1daba90",
+      "rva": "0x1dabab0",
       "caliente": true,
       "nota": "Relación de facción entre dos agentes ([agente+0x488]+0x30 -> tabla); hostil si >= 3. Cientos de miles de llamadas por minuto."
     },
     {
       "nombre": "IsHostile_slot268",
-      "rva": "0xd13100",
+      "rva": "0xd13120",
       "caliente": true,
       "nota": "IsHostile(a,b) de la clase de percepción; llama a la anterior y descarta si comparten grupo ([agente+0x690]+0x27b0)."
     },

@@ -2,7 +2,7 @@
   "patches": [
     {
       "name": "ignorar_zona_segura",
-      "rva": "0x2831320",
+      "rva": "0x2831340",
       "expect": "48 8b 81 50 3e 00 00 48 85 c0 75 01 c3 0f b6 80 d6 00 00 00 c3 cc cc cc cc cc cc cc cc cc cc cc",
       "patch": "48 8b 81 50 3e 00 00 48 85 c0 74 0a c6 80 d6 00 00 00 01 b0 01 c3 31 c0 c3",
       "note": "El arma en mano ignora las zonas seguras: pone arma+0xd6 (myShouldIgnoreSafeZone)=1 y devuelve 1. Permite apuntar y disparar dentro.",
@@ -11,7 +11,7 @@
     },
     {
       "name": "zona_segura_falso",
-      "rva": "0x1daabd0",
+      "rva": "0x1daabf0",
       "expect": "80 b9 d8 05 00 00 00 0f 9f c0 c3",
       "patch": "31 c0 c3",
       "note": "IsInSafeZone(entidad) devuelve siempre 0: los NPC dejan de contar como en zona segura (daño y reacción). Sin probar en NPC.",
@@ -20,7 +20,7 @@
     },
     {
       "name": "balas_reserva",
-      "rva": "0x27beb1d",
+      "rva": "0x27beb3d",
       "expect": "e9 0e 00 00 00 33 c0 c3 cc cc cc cc cc cc",
       "patch": "e9 03 00 00 00 33 c0 c3 b8 e7 03 00 00 c3",
       "note": "Reserva de munición del arma en mano = 999 (conserva las comprobaciones de 'sin arma'). Lector: base+0x27beae0.",
@@ -29,7 +29,7 @@
     },
     {
       "name": "balas_cargador",
-      "rva": "0x27a8d4d",
+      "rva": "0x27a8d6d",
       "expect": "e9 4e ff ff ff 33 c0 c3 cc cc cc cc cc cc",
       "patch": "e9 03 00 00 00 33 c0 c3 b8 1e 00 00 00 c3",
       "note": "Cargador del arma en mano = 30 (conserva las comprobaciones de 'sin arma'). Lector: base+0x27a8d10.",
@@ -38,7 +38,7 @@
     },
     {
       "name": "balas_contador",
-      "rva": "0x1d1601e",
+      "rva": "0x1d1603e",
       "expect": "e8 5d 0a 00 00 8b f8",
       "patch": "b8 e7 03 00 00 8b f8",
       "note": "Contador de munición del HUD (nodo GetAmmoCountForLocalPlayerFromAmmoCurrency, base+0x3f59bf0 -> base+0x1d15fe0, único llamador): cantidad = 999 por moneda de munición; conserva la comprobación de componente del jugador.",
@@ -47,7 +47,7 @@
     },
     {
       "name": "balas_reserva_real",
-      "rva": "0x27bec0c",
+      "rva": "0x27bec2c",
       "expect": "0f 4c d8 8b c3",
       "patch": "90 90 90",
       "note": "Reserva de munición = capacidad: quita el min(capacidad, cantidad en cartera) de la función base+0x27beb30 (reserva por moneda y tipo de munición; 29 llamadores, incl. la comprobación de disparar).",
@@ -56,7 +56,7 @@
     },
     {
       "name": "balas_cargador_real",
-      "rva": "0x27a8ce2",
+      "rva": "0x27a8d02",
       "expect": "e8 69 25 bf ff 8b d8",
       "patch": "b8 1e 00 00 00 8b d8",
       "note": "Cargador = 30: sustituye la lectura real en la función base+0x27a8ca0 (cargador por moneda y tipo; 42 llamadores). Conserva las comprobaciones de moneda/componente.",
@@ -65,7 +65,7 @@
     },
     {
       "name": "vida_cueva",
-      "rva": "0x7ffffe",
+      "rva": "0x80001e",
       "expect": "cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc",
       "patch": "83 ba 14 05 00 00 02 0f 85 1b 6d 1a 00 48 8b 82 88 04 00 00 48 85 c0 74 0a 80 78 25 00 0f 85 05 6d 1a 00 e9 8b 5e 1a 00",
       "note": "Cueva del modo dios (40 B en relleno del exe): repite 'objetivo+0x514==2' y sale sin daño si la facción del objetivo (+0x488 -> +0x25) es la del jugador; si no, vuelve a base+0x9a5eb1. Sin gancho no hace nada.",
@@ -74,7 +74,7 @@
     },
     {
       "name": "vida_infinita",
-      "rva": "0x9a5ea4",
+      "rva": "0x9a5ec4",
       "expect": "83 ba 14 05 00 00 02 0f 85 75 0e 00 00",
       "patch": "e9 55 a1 e5 ff 90 90 90 90 90 90 90 90",
       "note": "Gancho en la función de daño base+0x9a5e60: salta a la cueva vida_cueva. El jugador y sus aliados (facción +0x25) no reciben daño.",
@@ -83,7 +83,7 @@
     },
     {
       "name": "tipo6_cueva",
-      "rva": "0x340b6e0",
+      "rva": "0x340b6c0",
       "expect": "cccccccccccccccccccccccccccccccccccccccccccccccccc",
       "patch": "418b0683f8017505b806000000488d8ff0050000e9f7ca2900",
       "note": "cueva: si tipo==1 -> 6 (perfil myNPCMaleSettings)",
@@ -92,7 +92,7 @@
     },
     {
       "name": "tipo6_sitio",
-      "rva": "0x36a81e6",
+      "rva": "0x36a81c6",
       "expect": "418b06488d8ff0050000",
       "patch": "e9f534d6ff9090909090",
       "note": "salto a la cueva tipo6",
@@ -101,7 +101,7 @@
     },
     {
       "name": "tipo2_cueva",
-      "rva": "0x340b700",
+      "rva": "0x340b6e0",
       "expect": "cccccccccccccccccccccccccccccccccccccccccccc",
       "patch": "418b87a002000083f8017505b802000000e96e293200",
       "note": "el juego nace como Polilla (tipo 2); de ahí se cambia a RDA (tipo 6) o Na'vi (tipo 1) en vivo",
@@ -110,7 +110,7 @@
     },
     {
       "name": "tipo2_sitio",
-      "rva": "0x372e07d",
+      "rva": "0x372e05d",
       "expect": "418b87a0020000",
       "patch": "e97ed6cdff9090",
       "note": "el juego nace como Polilla (tipo 2); de ahí se cambia a RDA (tipo 6) o Na'vi (tipo 1) en vivo",
@@ -119,7 +119,7 @@
     },
     {
       "name": "tipo2_set_cueva",
-      "rva": "0x340b720",
+      "rva": "0x340b700",
       "expect": "cccccccccccccccccccccccccccccccccccccccccc",
       "patch": "833a017506c702020000008b02488bfae9cae74000",
       "note": "el juego nace como Polilla (tipo 2); de ahí se cambia a RDA (tipo 6) o Na'vi (tipo 1) en vivo",
@@ -128,7 +128,7 @@
     },
     {
       "name": "tipo2_set_sitio",
-      "rva": "0x3819efa",
+      "rva": "0x3819eda",
       "expect": "8b02488bfa",
       "patch": "e92118bfff",
       "note": "el juego nace como Polilla (tipo 2); de ahí se cambia a RDA (tipo 6) o Na'vi (tipo 1) en vivo",
@@ -137,7 +137,7 @@
     },
     {
       "name": "tipo6_limite",
-      "rva": "0x3819fdf",
+      "rva": "0x3819fbf",
       "expect": "05",
       "patch": "06",
       "note": "SetCharacterType: la tabla de saltos admite el tipo 6 (cmp eax,5 -> 6)",
@@ -146,16 +146,16 @@
     },
     {
       "name": "tipo6_tabla",
-      "rva": "0x381a03c",
+      "rva": "0x381a01c",
       "expect": "cccccccc",
-      "patch": "fd9f8103",
-      "note": "entrada 6 de la tabla de SetCharacterType = 0x3819ffd: descriptor del adulto (cfg+0xaf8) sin montar piezas",
+      "patch": "dd9f8103",
+      "note": "entrada 6 de la tabla de SetCharacterType = 0x3819fdd (RVA absoluto): descriptor del adulto (cfg+0xaf8) sin montar piezas",
       "status": "sin probar",
       "enabled": true
     },
     {
       "name": "tipo6_equipo",
-      "rva": "0x36a833d",
+      "rva": "0x36a831d",
       "expect": "02",
       "patch": "06",
       "note": "constructor de apariencia: la bandera \"es Polilla\" (cmp [r15+0x200],2) pasa a tipo 6: oculta el equipo Na'vi del jugador",
